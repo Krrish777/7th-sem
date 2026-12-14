@@ -1,0 +1,13 @@
+# 7th Semester Exam Notes (B.Tech CSE-IoT, Gurugram University)
+
+Exam-answer-format study notes, written as Obsidian Markdown.
+
+## Neural Networks (`01 Neural Networks/`)
+- **Start here:** `NN - Home.md` and `NN - Exam Analysis and Priorities.md` (topic ranking from two real papers, predicted paper, page budget).
+- **Unit 1-4:** a quick-revision sheet per unit, plus one note per syllabus topic. Each note has a paragraph explanation, a 14-mark answer (7-8 pages), a 7-mark answer, 2-mark answers, text diagrams to draw, and self-check questions.
+- **Papers/:** full solutions to a Gurugram University paper (T-11680) and a college pre-university paper (21-11-2026).
+
+## Data Science (`02 Data Science/`)
+- `_past papers/`: solution to Q9 of paper T-11718.
+
+Numericals were computed and checked in Python. Notes are built from the syllabus textbooks (Sivanandam & Deepa, Zurada, Haykin, Fausett, Kosko). They are not official university material.
