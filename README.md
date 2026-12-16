@@ -10,4 +10,7 @@ Exam-answer-format study notes, written as Obsidian Markdown.
 ## Data Science (`02 Data Science/`)
 - `_past papers/`: solution to Q9 of paper T-11718.
 
+## Organizational Behaviour (`05 Organizational Behaviour/`)
+- **Start here:** `OB - Home.md`. 17 notes over Units 1-4; each is one complete 14-mark answer with an example for every main point. No separate revision sheets or 2-mark answers. Built from the syllabus (no professor's notes available).
+
 Numericals were computed and checked in Python. Notes are built from the syllabus textbooks (Sivanandam & Deepa, Zurada, Haykin, Fausett, Kosko). They are not official university material.
