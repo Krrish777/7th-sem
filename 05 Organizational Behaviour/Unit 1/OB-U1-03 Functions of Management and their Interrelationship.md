@@ -13,8 +13,12 @@ tags:
 
 # Functions of Management and their Interrelationship
 
-> [!question] 14 marks (predicted from the syllabus)
-> Explain the functions of management in detail. How are these functions interrelated?
+> [!question] Asked: 2025 paper (T-11683) Q3(b), 7 marks
+> "Explain in detail the interrelationship between various managerial functions."
+>
+> **For this question write:** the cycle diagram, one line on each function, then section 7 in full.
+>
+> **Also likely (14 marks):** Explain the functions of management and their interrelationship. Use this full note.
 
 ## 1. Introduction
 Functions of management are the activities every manager performs to reach a goal. Fayol listed planning, organizing, commanding, coordinating and controlling. Luther Gulick expanded the list as **POSDCORB**: Planning, Organizing, Staffing, Directing, Coordinating, Reporting, Budgeting. Koontz and O'Donnell's grouping into **five functions** is the one commonly used.
@@ -35,15 +39,16 @@ flowchart LR
 > Planning is deciding in advance what to do, how to do it, when to do it and who is to do it. It bridges the gap from where we are to where we want to go (Koontz and O'Donnell).
 
 **Process**
-1. **Set objectives**, stated so that they can be measured.
-2. **Develop premises**, which are assumptions about the future such as demand, prices and law.
-3. **Identify and evaluate alternatives** on cost, risk and benefit.
-4. **Select the best alternative**, and make supporting plans such as budgets and schedules.
-5. **Implement and follow up.**
+1. **Set objectives:** what is to be achieved, and by when. *200 customers a day within six months.*
+2. **Develop planning premises:** assumptions about the future. *The office park will stay open and rent will rise 5%.*
+3. **Identify alternative courses of action.** *Three possible locations.*
+4. **Evaluate the alternatives** for strengths and weaknesses. *The mall has crowds but high rent.*
+5. **Select the best alternative.** *The office-park site.*
+6. **Implement the plan** by turning it into daily activities. *Sign the lease, order equipment.*
+7. **Follow up** to see that it is working. *Compare customer numbers every week.*
 
 **Why it matters:** it gives direction, reduces uncertainty and sets the standard used later for control.
 **Limitation:** it costs time and may become rigid if conditions change.
-**Example:** the company aims for 200 customers a day within six months, compares three locations and chooses the one near an office park.
 
 ## 3. Organizing
 > [!note] Definition
@@ -61,11 +66,13 @@ flowchart LR
 > Staffing is filling, and keeping filled, the positions in the organization structure with suitable people.
 
 1. **Manpower planning:** how many people and of what type.
-2. **Recruitment:** attracting applicants. It is a *positive* process, since it increases the pool.
-3. **Selection:** choosing the best and rejecting the rest. It is a *negative* process.
-4. **Placement and induction:** the right job, and an introduction to the workplace.
+2. **Recruitment:** attracting applicants.
+3. **Selection:** choosing the best and rejecting the rest.
+4. **Placement and orientation:** the right job, and an introduction to the workplace.
 5. **Training and development:** training is for the present job, development for future growth.
-6. **Appraisal, promotion and pay:** these keep good people in the organization.
+6. **Promotion:** moving capable people to higher posts.
+7. **Performance appraisal:** judging work against expectations.
+8. **Compensation:** fair pay and benefits, so that good people stay.
 
 **Example:** the restaurant needs four cooks and six servers, conducts a cooking trial, and trains servers for a week before opening.
 
@@ -84,38 +91,45 @@ flowchart LR
 
 ## 6. Controlling
 > [!note] Definition
-> Controlling is measuring performance against standards and correcting deviations so that plans are achieved.
+> Controlling is comparing actual performance with standard performance, finding deviations, if any, and taking corrective action.
 
 ```mermaid
 flowchart LR
-  A["Set standards"] --> B["Measure actual<br/>performance"]
-  B --> C["Compare with<br/>standard"]
-  C --> D{"Deviation?"}
-  D -->|"No"| E["Continue"]
-  D -->|"Yes"| F["Find cause and<br/>correct it"]
-  F --> B
+  A["1. Set<br/>standards"] --> B["2. Measure actual<br/>performance"]
+  B --> C["3. Compare with<br/>standard"]
+  C --> D["4. Analyse<br/>deviation"]
+  D --> E["5. Corrective<br/>action"]
+  E -. next cycle .-> A
 ```
 
-Managers should concentrate on **significant** deviations only. This is *management by exception*.
-**Example:** the standard is serving in 15 minutes, but actual time is 25. The cause is one shared oven, so a second oven is bought.
+| Step | In the restaurant |
+|---|---|
+| **1. Set performance standards** | Food should be served in 15 minutes |
+| **2. Measure actual performance** | Service time is noted for a week: 25 minutes |
+| **3. Compare with standards** | 10 minutes slower than planned |
+| **4. Analyse deviations** | The cause is one shared oven, not slow cooks |
+| **5. Take corrective action** | A second oven is bought and time is measured again |
+
+Step 4 is what makes control useful. Without it, the manager would have scolded the cooks and the delay would have continued. Managers should concentrate on **significant** deviations only (*management by exception*).
 
 ## 7. Interrelationship of the functions
-The functions are presented in sequence, but in practice they overlap. Each one supplies something the others need.
+The five functions are studied as a sequence, but they are interlinked, overlapping and interdependent. Each affects the performance of the others.
+
+1. **Overlapping.** Managers rarely perform one function at a time. *Example:* while training a new server (staffing), the floor manager is also guiding (directing) and checking (controlling).
+2. **Interdependent.** Each needs the output of another (see the table).
+3. **Continuous interaction.** Deviations found in control send the manager back to revise the plan. *Example:* the 25-minute service time leads to a new plan with fewer dishes at lunch.
+4. **Common purpose.** All functions serve the same objective, so they must stay coordinated. *Example:* hiring, seating and advertising are all built around 200 customers a day.
+5. **Sequential yet cyclical.** There is a logical order, but the cycle keeps repeating. *Example:* this month's control report is the starting point of next month's plan.
 
 | Link | Why they depend on each other | Example |
 |---|---|---|
-| **Planning and controlling** | Planning gives the standard; control shows whether the plan works. Planning without control is meaningless, and control without planning is blind | The 15-minute target comes from the plan; the delay report changes the next plan |
-| **Planning and organizing** | The structure is built to suit the plan | Adding home delivery creates a delivery section |
-| **Organizing and staffing** | Organizing creates posts; staffing fills them | A post of delivery head needs a person |
-| **Staffing and directing** | Better selection reduces the need for close supervision | Skilled cooks need guidance, not constant checking |
+| **Planning and organising** | The structure is built to suit the plan | Adding home delivery creates a delivery section |
+| **Organising and staffing** | Organising creates posts; staffing fills them | The post of delivery head needs a person |
+| **Staffing and directing** | Only people who have been placed can be directed, and better selection reduces supervision | Skilled cooks need guidance, not constant checking |
 | **Directing and controlling** | Control finds the weakness; directing corrects behaviour | A slow server is coached, not just marked down |
+| **Controlling and planning** | Planning gives the standard; control tests the plan. Planning without control is meaningless, and control without planning is blind | The 15-minute target comes from the plan; the delay report changes the next plan |
 
-Three conclusions follow:
-1. **It is a cycle, not a line.** The end of control is the start of new planning.
-2. **All managers perform all functions**, but in different proportions. Top managers plan more and supervisors direct more.
-3. **A weakness in one spreads to the rest.** If the plan expects 200 customers but only two cooks are hired, good directing cannot save the service.
-
-**Coordination** runs through all five. It is called the **essence of management** because it joins the work of different people and departments.
+**A weakness in one spreads to the rest.** If the plan expects 200 customers but only two cooks are hired, good directing cannot save the service. **Coordination** is what holds the five together, and so it is called the *essence of management*.
 
 ## 8. Conclusion
 Planning decides, organizing arranges, staffing fills, directing activates and controlling corrects. Their value lies in working together as one continuous process.

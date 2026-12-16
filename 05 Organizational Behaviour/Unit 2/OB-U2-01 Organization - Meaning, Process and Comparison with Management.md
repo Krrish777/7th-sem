@@ -28,12 +28,22 @@ The word is used in two senses:
 - **As a structure (noun):** the network of positions and relationships. *Example:* the chart of a bank, from chairman to clerk.
 - **As a process (verb):** the activity of creating that network. *Example:* a new bank branch dividing work among its staff.
 
-**Essential features**
-1. **Two or more people.** Organization begins when effort must be shared.
-2. **Common purpose.** Without it, there is only a crowd. *Example:* passengers on a platform are a crowd; the railway staff are an organization.
-3. **Division of work.** Each person does a part and becomes skilled in it.
-4. **Authority-responsibility relationship.** Each person knows whom to report to and what they can decide.
-5. **Coordination.** The separate parts are joined to give one result.
+**Characteristics**
+1. **People:** two or more, whose efforts are coordinated. *Example:* ten people running a cafe.
+2. **Common objectives.** Without them there is only a crowd. *Example:* passengers on a platform are a crowd; the railway staff are an organization.
+3. **Division of work** by skill and role. *Example:* a hospital has doctors, nurses and pharmacists.
+4. **Coordination**, so that parts do not work at cross-purposes. *Example:* the operation theatre and blood bank follow one schedule.
+5. **Authority and responsibility** attached to positions. *Example:* the head nurse decides the duty chart and answers for it.
+6. **Communication** of information and instructions. *Example:* a shift handover note.
+7. **Rules and procedures** that guide work. *Example:* leave must be applied for in advance.
+8. **Continuity:** it is meant to last beyond one activity. *Example:* a college goes on although each batch leaves.
+9. **Adaptability** to technology, law and competition. *Example:* a bank adds mobile banking.
+
+**Importance**
+- **Clarifies duties and avoids duplication.** *Example:* two clerks do not enter the same bill.
+- **Promotes specialization and efficient use of resources.** *Example:* one printing section serves every department.
+- **Fixes accountability.** *Example:* a late result can be traced to one section.
+- **Facilitates growth.** *Example:* a shop with clear roles can open a second branch by copying them.
 
 ## 3. Process of organizing
 **Running example:** a college is organizing a two-day technical fest.

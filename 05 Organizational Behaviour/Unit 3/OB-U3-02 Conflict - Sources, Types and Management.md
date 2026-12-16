@@ -47,7 +47,8 @@ flowchart LR
 4. **Unclear roles and authority.** Work overlaps or is left undone. *Example:* HR and the team lead both assume the other has informed a candidate.
 5. **Communication problems.** Missing or misread messages create suspicion. *Example:* a short email reading "See me" is taken as anger.
 6. **Personal differences.** Values, personality and age differ. *Example:* one colleague likes detailed planning, another prefers to start at once.
-7. **Unfair treatment.** Unequal reward or status creates resentment. *Example:* one member gets credit for the whole team's work.
+7. **Unfair treatment or competition.** Favouritism, unequal workload or a race for promotion creates resentment. *Example:* one member gets credit for the whole team's work.
+8. **Organizational change.** New technology or reporting lines create uncertainty. *Example:* after a merger, two managers believe they head the same section.
 
 ## 4. Types of conflict
 
@@ -109,10 +110,26 @@ They depend on **assertiveness** (concern for own interest) and **cooperativenes
 3. **Clarify roles and rules.** *Example:* write down who approves what.
 4. **Change the structure.** *Example:* appoint a coordinator between two departments or transfer a person.
 5. **Improve communication.** *Example:* a joint meeting where each side first repeats the other's view.
-6. **Use a third party.** A *mediator* helps both sides reach their own agreement; an *arbitrator* gives a decision. *Example:* a labour dispute over wages.
+6. **Negotiate, or use a third party.** In *negotiation* the parties bargain directly. A *mediator* helps both sides reach their own agreement. A *manager* or arbitrator decides when they cannot agree or safety demands it. *Example:* a labour dispute over wages goes to a mediator.
+7. **Train people** in listening, negotiation and handling emotions. *Example:* a workshop for supervisors who face daily complaints.
+
+**Steps in handling a conflict (using the two team leads)**
+1. **Identify the real issue,** separating facts from accusations. *Both need the developer, but for different work.*
+2. **Let each side explain** without interruption.
+3. **Find common goals.** *Both want their projects delivered this quarter.*
+4. **Generate possible solutions.** *Split weeks, hire a contractor, or train a junior.*
+5. **Evaluate them fairly** on cost and time.
+6. **Agree on an action plan** with duties and dates.
+7. **Follow up.** *After two weeks, check that both projects are on track.*
 
 ### (c) Stimulating useful conflict
 When everyone agrees too quickly, a manager may invite an outsider, appoint a devil's advocate or encourage open criticism of ideas. *Example:* before launch, one member is asked to list every reason the product may fail.
 
-## 7. Conclusion
+## 7. Consequences of unmanaged conflict
+- **Less trust and cooperation:** *Example:* colleagues stop sharing files.
+- **Low morale, stress and absenteeism:** *Example:* people take leave to avoid a hostile meeting.
+- **Poor communication and delay:** *Example:* departments talk only through formal letters.
+- **Lower productivity and higher turnover:** *Example:* a good employee resigns because of one quarrel.
+
+## 8. Conclusion
 Conflict is a normal result of working together. Too little brings stagnation and too much brings disorder. An effective manager finds the source, separates the issue from the person, and chooses a style to suit the situation, with collaboration preferred for important matters.

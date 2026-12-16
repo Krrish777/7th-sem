@@ -31,11 +31,17 @@ A manager closes the office door to finish a report. One employee thinks "busy",
 | Nature | Physical | Mental |
 | Example | Hearing a loud voice | Deciding "he is shouting at me" or "he is excited" |
 
+**Nature of perception**
+- **Selective:** we notice some things and ignore others. *Example:* a parent hears their own child's cry in a noisy hall.
+- **Interpretative:** we add meaning to what we notice. *Example:* a boss's short reply is read as anger.
+- **Subjective:** experience and emotion colour it. *Example:* two students get the same feedback; one sees help, the other criticism.
+- **Influences behaviour:** we act on the meaning. *Example:* the second student stops asking questions.
+
 ## 3. Process of perception
 
 ```mermaid
 flowchart LR
-  A["1. STIMULI<br/>Sights, sounds, events"] --> B["2. SELECTION<br/>Notice some, ignore rest"]
+  A["1. STIMULUS<br/>Sights, sounds, events"] --> B["2. SELECTION<br/>Notice some, ignore rest"]
   B --> C["3. ORGANIZATION<br/>Arrange into a pattern"]
   C --> D["4. INTERPRETATION<br/>Give meaning"]
   D --> E["5. RESPONSE<br/>Attitude, action"]
@@ -65,11 +71,12 @@ flowchart LR
 | Error | Meaning | Example | How to reduce it |
 |---|---|---|---|
 | **Stereotyping** | Judging a person by the group they belong to | "Older staff cannot learn software" | Judge individual evidence |
-| **Halo effect** | One good trait colours the full judgement | Fluent English is taken as technical ability (one bad trait spreading is the *horn effect*) | Rate each quality separately |
+| **Halo effect** | One good trait colours the full judgement | A well-spoken candidate is assumed to be good at everything | Rate each quality separately |
+| **Horns effect** | One bad trait colours the full judgement | One late report and the person is "careless" in all things | Look at the full record |
 | **Selective perception** | Seeing only what fits one's interest | A sales head blames every problem on poor marketing | Ask people from other departments |
 | **Projection** | Assuming others are like oneself | An ambitious manager thinks everyone wants promotion | Ask what the person wants |
 | **Contrast effect** | Judging against the previous person | An average candidate looks brilliant after a weak one | Use fixed standards |
-| **First impression / recency** | Giving too much weight to the first or latest event | An appraisal based only on the last month | Keep records through the year |
+| **First-impression error** | Too much weight on the first meeting | A nervous first day marks a person as weak for a year | Review later evidence |
 
 **Attribution theory (Harold Kelley)** explains how we decide whether behaviour has an *internal* cause (the person) or an *external* cause (the situation). We check three things:
 - **Distinctiveness:** does Ravi come late only to this meeting? If yes, the cause is external.
@@ -79,18 +86,19 @@ flowchart LR
 We often over-blame the person when judging others (*fundamental attribution error*), and credit ourselves for success while blaming luck for failure (*self-serving bias*).
 
 ## 6. Applications in organizations
-1. **Employment interview.** Interviewers form early impressions, so the same questions and a scoring sheet are used for all.
-2. **Performance appraisal.** Measurable targets reduce halo and recency errors. *Example:* number of cases closed, not "seems hardworking".
-3. **Performance expectations.** People often rise or fall to what is expected of them (*self-fulfilling prophecy* or Pygmalion effect). *Example:* a trainee told "you can handle this" tries harder.
-4. **Motivation.** Employees react to *perceived* fairness. *Example:* a fair bonus causes anger if its basis is not explained.
-5. **Communication and customers.** *Example:* careful packaging makes the same product look like better quality.
+1. **Recruitment.** Job-related questions and the same scoring sheet for all reduce bias.
+2. **Performance appraisal.** Evidence replaces personal liking. *Example:* number of cases closed, not "seems hardworking".
+3. **Communication.** The speaker checks how the message was understood. *Example:* asking the team to repeat the deadline.
+4. **Leadership.** Leaders think about how a decision will look. *Example:* explaining the basis of a bonus before paying it.
+5. **Conflict resolution.** Each side states how it sees the matter before solutions are discussed.
+6. **Change management.** *Example:* new software may be seen as a threat to jobs, so its purpose is explained first.
 
 # Part B: Learning (brief)
 
 > [!note] Definition
 > Learning is any relatively permanent change in behaviour that occurs as a result of experience. **(Robbins)**
 
-Three points matter: there must be a **change**, it must be **relatively permanent**, and it must come from **experience**. Growing taller is not learning, and neither is working slowly because of fever.
+**Features:** it involves a **change** in knowledge, skill, attitude or behaviour; the change is **relatively lasting**; it comes from **experience, practice or observation**; and feedback strengthens it. *Example:* an employee who practises a software tool and becomes accurate has learned. Working slowly because of fever is not learning.
 
 | Theory | Main idea | Workplace example |
 |---|---|---|
@@ -100,7 +108,7 @@ Three points matter: there must be a **change**, it must be **relatively permane
 
 **Reinforcement used by managers:** *positive* (praise for good work), *negative* (stopping daily checks once work improves), *punishment* (a fine for a safety violation), *extinction* (ignoring attention-seeking jokes until they stop).
 
-**Link with perception:** past learning shapes how we interpret events, and what we perceive decides what we learn next.
+**Importance of learning:** it improves job skills, helps people adapt to new technology, encourages safe work and passes knowledge from experienced employees to new ones. *Example:* a retiring machine operator trains two juniors for a month.
 
 ## Conclusion
 Perception explains why people see the same workplace differently, and learning explains how their behaviour changes with experience. A manager who checks facts before judging and rewards the right behaviour will make fairer decisions and develop better employees.

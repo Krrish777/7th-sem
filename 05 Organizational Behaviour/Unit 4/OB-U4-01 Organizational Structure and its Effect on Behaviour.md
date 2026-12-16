@@ -12,8 +12,10 @@ tags:
 
 # Organizational Structure and its Effect on Behaviour
 
-> [!question] 14 marks (predicted from the syllabus)
-> What is organizational structure? Explain its types and discuss their effect on human behaviour.
+> [!question] Asked: 2025 paper (T-11683) Q8, 14 marks
+> "Discuss types of organizational structure and their effects on human behaviour."
+>
+> **For this question write:** sections 1-4 and the conclusion. Give every type its effect on behaviour, because the marks are for that link. Section 5 is optional.
 
 ## 1. Introduction
 Put the same employee in a government office and then in a ten-person start-up. In the first they wait for approval; in the second they decide and act. The person is unchanged, but the **structure** around them is different. Structure therefore shapes behaviour as well as work.
@@ -35,31 +37,25 @@ It is shown on an **organization chart**, and is built from six elements:
 
 **Tall and flat structures:** a *tall* structure has many levels and a narrow span, giving close control but slow communication. A *flat* structure has few levels and a wide span, giving speed and freedom but overloaded managers.
 
-**Mechanistic and organic:** a *mechanistic* structure is rigid, centralised and rule-based, and suits stable work such as a railway signalling office. An *organic* structure is flexible and decentralised, and suits changing work such as a software start-up.
-
 ## 3. Types of structure
 
-### (a) Line structure
-Authority flows straight from top to bottom. It is the oldest and simplest form.
+### (a) Simple structure
+The owner decides everything; there are few departments, few rules and a wide span of control.
 
 ```mermaid
 flowchart TD
-  A["General Manager"] --> B["Production Manager"]
-  B --> C["Foreman"]
-  C --> D["Workers"]
+  A["Owner / Manager"] --> B["Employee 1"]
+  A --> C["Employee 2"]
+  A --> D["Employee 3"]
+  A --> E["Employee 4"]
 ```
 
-- **Merits:** simple, quick decisions, clear responsibility and discipline.
-- **Demerits:** overloaded managers and no specialists.
-- **Behaviour:** people know exactly whom to obey, but show little initiative and depend on the boss. *Example:* an army platoon or a small workshop.
+- **Advantages:** quick decisions, direct communication, flexibility.
+- **Limitations:** depends on one person and becomes confused as it grows.
+- **Effect on behaviour:** employees enjoy variety and a personal bond with the owner, but wait for the owner's word and feel insecure when duties are unclear. *Example:* a family restaurant where the waiter also takes phone orders, and work stops when the owner is ill.
 
-### (b) Line and staff structure
-Line managers command, and staff specialists advise.
-- **Merits:** expert advice, with line managers free for main work.
-- **Demerits:** line-staff conflict.
-- **Behaviour:** staff experts feel ignored because they cannot order, while line managers feel that advisers interfere. *Example:* a legal adviser warns a factory manager, who ignores it to meet a target.
+### (b) Functional structure
 
-### (c) Functional structure
 Jobs are grouped by function: production, marketing, finance, HR.
 
 ```mermaid
@@ -70,11 +66,12 @@ flowchart TD
   A --> E["Human Resource"]
 ```
 
-- **Merits:** specialisation and economy, since equipment and staff are not duplicated.
-- **Demerits:** slow coordination between departments.
-- **Behaviour:** people learn deeply from others in their field, but develop "tunnel vision", putting the department above the company. *Example:* finance rejects a useful campaign simply to stay under budget.
+- **Advantages:** specialisation, economies of scale and a clear career path.
+- **Limitations:** slow communication across departments, and conflict over resources.
+- **Effect on behaviour:** people build expertise and a strong professional identity, but loyalty to the department narrows their outlook. *Example:* finance rejects a useful campaign simply to stay under its own budget.
 
-### (d) Divisional structure
+### (c) Divisional structure
+
 Units are formed by product, region or customer, each with its own functions.
 
 ```mermaid
@@ -85,11 +82,12 @@ flowchart TD
   C --> C1["Own production,<br/>marketing, finance"]
 ```
 
-- **Merits:** quick response to the market and clear accountability for results.
-- **Demerits:** duplicated resources.
-- **Behaviour:** gives a feeling of ownership and develops general managers, but divisions may compete and hide information. *Example:* two divisions of one company approach the same retailer separately.
+- **Advantages:** close attention to a product or market, clear responsibility for results, quick local response.
+- **Limitations:** the same functions are duplicated, which raises cost.
+- **Effect on behaviour:** gives a strong feeling of ownership, but also rivalry between divisions. *Example:* two divisions of one company approach the same retailer separately and hide it from each other.
 
-### (e) Matrix structure
+### (d) Matrix structure
+
 It combines function and project, so each employee has **two bosses**.
 
 | | Project A manager | Project B manager |
@@ -97,27 +95,42 @@ It combines function and project, so each employee has **two bosses**.
 | **Engineering head** | Engineers for A | Engineers for B |
 | **Marketing head** | Marketers for A | Marketers for B |
 
-- **Merits:** flexible sharing of experts and better coordination on complex projects.
-- **Demerits:** breaks unity of command and causes power struggles.
-- **Behaviour:** builds skill, variety and teamwork, but also role conflict and stress. *Example:* an engineer is told by the project manager to ship and by the engineering head to keep testing.
+- **Advantages:** specialists are shared, functions coordinate better, and complex projects move faster.
+- **Limitations:** dual reporting causes role ambiguity and power struggles.
+- **Effect on behaviour:** people gain wider skills and contacts, but face stress when two bosses disagree. *Example:* an engineer is told by the project manager to ship and by the engineering head to keep testing.
 
-### (f) Modern forms
+### (e) Team-based structure
+Work is organised around teams, permanent or temporary, that plan and finish a set of tasks.
+- **Advantages:** participation, knowledge sharing, flexibility.
+- **Limitations:** meetings take time; individual accountability may be unclear.
+- **Effect on behaviour:** builds trust and commitment, but also pressure to conform. *Example:* in a small product team, members help each other late at night, yet a person who disagrees with the group may stay silent.
 
-| Form | Idea | Effect on behaviour | Example |
-|---|---|---|---|
-| **Team-based** | Work is done by self-managed teams | High involvement; pressure from peers | Small product teams in a software company |
-| **Virtual / network** | Small core that outsources the rest | Flexibility, but weak loyalty and less control | A clothing brand that designs in-house and contracts out manufacturing |
-| **Boundaryless** | Removes walls between levels and departments | Open sharing; needs trust | Suppliers and engineers working on one shared platform |
+### (f) Network structure
+A small central organisation coordinates outside suppliers, contractors and agencies.
+- **Advantages:** flexibility, access to experts, lower fixed cost.
+- **Limitations:** dependence on partners and less direct control.
+- **Effect on behaviour:** employees must be good at communication and relationships, and may feel unsure about who is responsible. *Example:* a clothing brand designs in-house and contracts out manufacturing, so its staff spend the day persuading people who do not report to them.
+
+### Mechanistic and organic forms
+Any of the above can lean towards one of two forms.
+
+| | Mechanistic | Organic |
+|---|---|---|
+| **Features** | Rigid, centralised, many rules, vertical communication | Flexible, decentralised, few rules, communication in all directions |
+| **Suits** | Stable, routine work | Changing, innovative work |
+| **Effect on behaviour** | Clarity and security, but little initiative | Freedom and creativity, but possible role confusion |
+| **Example** | Railway signalling office | Software start-up |
 
 ## 4. Overall effect on human behaviour
-1. **Job satisfaction.** Freedom and variety usually raise it, and extreme specialisation lowers it. Some people, however, prefer routine and clear rules.
-2. **Motivation and initiative.** Decentralisation makes people feel trusted. *Example:* a shop assistant allowed to replace a faulty item treats the customer with more care.
-3. **Communication.** Tall structures filter messages, while flat ones allow direct talk.
-4. **Stress.** Unclear roles and double reporting increase it.
-5. **Group relations.** People grouped together form strong bonds and may see other departments as "them".
-6. **Creativity.** Rigid rules reduce experimentation, and organic structures support it.
+1. **Role clarity.** Clear structure tells people their duties; a vague one creates conflict. *Example:* two officers each assume the other has booked the hall.
+2. **Communication.** Tall structures delay and filter messages, while flat ones allow direct talk. *Example:* a complaint crossing six levels reaches the top as "minor issue".
+3. **Motivation and satisfaction.** Autonomy raises them, while tight control and repetition lower them. *Example:* a shop assistant allowed to replace a faulty item treats the customer with more care.
+4. **Decision-making.** Centralisation gives uniformity but makes juniors passive; decentralisation gives speed and involvement. *Example:* a branch that can approve small loans itself serves clients the same day.
+5. **Interpersonal relations.** People grouped together bond, and may see other departments as "them". *Example:* sales and production eat at separate tables.
+6. **Creativity.** Flexible structures invite experiments, and rigid procedure discourages them. *Example:* an idea that needs five signatures is never proposed.
+7. **Stress and conflict.** Dual bosses, overload and unclear reporting increase them. *Example:* the matrix engineer above.
 
-**Individual differences matter.** An employee who values security may be happy in a bureaucracy, where an independent person would feel trapped. There is no structure that suits everyone.
+**Individual differences matter.** An employee who values security may be happy in a rule-bound office, where an independent person would feel trapped.
 
 ## 5. What decides the right structure
 - **Strategy:** innovation needs organic, cost-cutting needs mechanistic ("structure follows strategy", Alfred Chandler).

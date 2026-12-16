@@ -11,6 +11,6 @@ Exam-answer-format study notes, written as Obsidian Markdown.
 - `_past papers/`: solution to Q9 of paper T-11718.
 
 ## Organizational Behaviour (`05 Organizational Behaviour/`)
-- **Start here:** `OB - Home.md`. 17 notes over Units 1-4; each is one complete 14-mark answer with an example for every main point. No separate revision sheets or 2-mark answers. Built from the syllabus (no professor's notes available).
+- **Start here:** `OB - Home.md`. 17 notes over Units 1-4; each is one complete 14-mark answer with an example for every main point. No separate revision sheets or 2-mark answers. Follows the teacher's unit notes and answers the 2025 GU paper (T-11683); the Home page maps each paper question to its note.
 
 Numericals were computed and checked in Python. Notes are built from the syllabus textbooks (Sivanandam & Deepa, Zurada, Haykin, Fausett, Kosko). They are not official university material.

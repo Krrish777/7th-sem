@@ -12,8 +12,10 @@ tags:
 
 # Difference between Management and Administration
 
-> [!question] 14 marks (predicted from the syllabus)
-> Distinguish between management and administration. Discuss the different views on their relationship with suitable examples.
+> [!question] Asked: 2025 paper (T-11683) Q3(a), 7 marks
+> "Differentiate between management and administration."
+>
+> **For 7 marks write:** sections 1, 2 and 4, with one case from section 5. Add section 3 and the rest if it comes for 14.
 
 ## 1. Introduction
 Every organization has to **decide** what it wants and then **get it done**. The word *administration* is generally used for the deciding side and *management* for the doing side. Writers disagree on whether these are two separate activities, and that disagreement is the centre of this question.
@@ -48,19 +50,18 @@ flowchart LR
 
 ## 4. Points of difference
 
-| Basis | Administration | Management |
+| Basis | Management | Administration |
 |---|---|---|
-| **Meaning** | Lays down objectives and policies | Carries out those policies |
-| **Nature** | Determinative, a *thinking* function | Executive, a *doing* function |
-| **Central question** | What should be done, and when? | Who will do it, and how? |
-| **Level** | Mainly top level | Mainly middle and lower levels |
-| **Scope** | Major decisions for the whole enterprise | Decisions within the framework set by administration |
-| **Main functions** | Planning and organizing | Directing and controlling |
-| **Skills needed** | Conceptual and human | Technical and human |
-| **Influenced by** | External factors: government, public opinion, law | Internal factors: staff, methods, objectives |
-| **Status** | Owners or their representatives; they invest capital and earn a return | Usually employees who are paid a salary |
-| **Commonly used in** | Government, education, the armed forces, trusts | Business organizations |
-| **Typical titles** | Minister, commissioner, registrar, director | Manager, supervisor, branch head |
+| **Nature of task** | Puts plans and policies into action: *execution*, a doing function | Determines objectives, major policies and plans: a thinking function |
+| **Level** | Middle and lower levels | Top level |
+| **Scope of decisions** | Decides within the framework set by administration | Decides what is to be done, and when |
+| **Applicability** | Mainly business organisations | Mainly government, military, religious and educational bodies |
+| **Main functions** | Planning, organising, staffing, directing, controlling | Legislative and determinative functions |
+| **Skills emphasised** | Technical and human | Conceptual and human |
+| **Whom it represents** | Employees who work for remuneration | Owners who invest capital and earn profit |
+| **Influenced by** | Internal factors: staff, methods, objectives | External factors: government, public opinion, law |
+| **Central question** | Who will do it, and how? | What should be done? |
+| **Example** | A branch manager running a bank branch | The board fixing the bank's lending policy |
 
 ## 5. The differences in practice
 

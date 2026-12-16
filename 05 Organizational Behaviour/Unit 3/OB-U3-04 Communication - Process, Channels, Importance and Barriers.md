@@ -12,8 +12,10 @@ tags:
 
 # Communication - Process, Channels, Importance and Barriers
 
-> [!question] 14 marks (predicted from the syllabus)
-> Define communication and explain its process. Discuss the channels, importance and barriers of communication, and suggest measures to overcome the barriers.
+> [!question] Asked: 2025 paper (T-11683) Q7(b), 7 marks
+> "What are the various channels of communication? Describe the various of communication."
+>
+> The second line is misprinted: a word is missing, most likely "types" or "barriers". **For 7 marks write:** section 2 in short, section 4 (channels and types), then the main barriers from section 6. This answers either reading.
 
 ## 1. Introduction
 Plans, orders, complaints and ideas are useful only when they reach the right person and are **understood**. Sending a message is not the same as communicating. If a manager says "finish it soon" meaning today, and the employee hears "this week", words were exchanged but communication failed.
@@ -86,41 +88,46 @@ It arises from social contact and follows no fixed path.
 |---|---|---|---|
 | **Chain** | Passes along the line of command | Formal orders | Army unit |
 | **Wheel** | Everyone communicates through a central person | Simple, urgent tasks | Supervisor with four workers |
+| **Circle** | Each member talks mainly to neighbours | Equal members, slower work | Shift workers passing on the handover |
 | **All-channel** | Everyone talks to everyone | Complex, creative work | Design team |
 
-### (d) By medium
+### (d) By method or medium
 
-| Medium | Strength | Limitation | Best for |
+| Medium | Strength | Limitation | Example |
 |---|---|---|---|
-| **Oral** | Quick, immediate feedback | No record | Discussion, counselling |
-| **Written** | Permanent, exact | Slow feedback | Policy, contracts |
-| **Non-verbal** | Shows true feelings | Easily misread | Supporting speech: eye contact, tone, posture |
-| **Digital** | Fast over distance | Overload, less personal touch | Remote teams |
+| **Oral** | Quick, immediate clarification | No permanent record | Meeting, phone call, interview |
+| **Written** | Record, exact detail | Slow feedback | Circular, email, manual |
+| **Non-verbal** | Shows true feelings | Easily misread | Eye contact, tone, posture |
+| **Visual** | Makes complex facts easy | Needs explanation | Chart, map, safety sign |
 
-A rich medium, such as face to face, should be used for sensitive matters. *Example:* a layoff should not be announced by text message.
+Sensitive matters need a face-to-face talk. *Example:* a layoff should not be announced by text message.
 
 ## 5. Importance of communication
-1. **Basis of planning and decisions:** managers need correct information. *Example:* a shop-floor report of machine trouble prevents an unrealistic target.
-2. **Coordination:** links departments. *Example:* marketing tells production before announcing an offer.
-3. **Motivation and morale:** people feel valued when informed and heard. *Example:* monthly open meeting with the director.
-4. **Effective leadership:** influence works through communication.
-5. **Smooth change:** explaining the reason reduces fear.
-6. **Good external relations:** *Example:* quickly informing passengers about a delayed train reduces anger.
+1. **Coordination:** *Example:* marketing tells production before announcing an offer.
+2. **Planning, control and decisions:** *Example:* a shop-floor report of machine trouble prevents an unrealistic target.
+3. **Motivation and participation:** people feel valued when informed and heard. *Example:* a monthly open meeting with the director.
+4. **Leadership:** vision works only when it is shared. *Example:* a head explains the year's goal in one clear sentence.
+5. **Relationships and less conflict:** *Example:* one phone call clears a misunderstanding that ten emails had worsened.
+6. **Change management:** *Example:* staff are told why the office is shifting before the date is announced.
+7. **Safety and quality:** *Example:* a clear warning label prevents a chemical accident.
 
 ## 6. Barriers and how to overcome them
 
 | Barrier | What happens | Example | Remedy |
 |---|---|---|---|
-| **Semantic (language)** | Words carry different meanings, or jargon is used | "The API is down" means nothing to a customer | Use simple words suited to the listener |
-| **Psychological** | Emotion, mistrust or selective hearing | An angry employee hears advice as an insult | Wait, listen with empathy |
-| **Organizational** | Too many levels, rigid rules | A complaint takes three weeks to reach the head | Fewer levels, open-door policy |
-| **Status** | Juniors fear seniors | A trainee does not point out the boss's mistake | Encourage questions, informal meetings |
-| **Filtering** | Sender changes facts to please | "Small delay" reported when the project is two months late | Reward honesty, check directly |
-| **Information overload** | Too much to process | An important mail is lost among 200 | Prioritise, send only what is needed |
-| **Physical** | Noise, distance, faulty equipment | Weak network in an online meeting | Better equipment, suitable place |
-| **Cultural** | Same sign, different meaning | A thumbs-up is friendly in some places and rude in others | Cross-cultural awareness |
+| **Physical** | Noise, distance, faulty equipment | Weak network in an online meeting | Check the place and technology first |
+| **Language and semantic** | Jargon or words with many meanings | "The API is down" means nothing to a customer | Simple, specific words |
+| **Psychological and emotional** | Anger, fear or stress blocks listening | An upset employee hears advice as an insult | Wait, listen with empathy |
+| **Perceptual** | The same message is read differently | "We are restructuring" is heard as "layoffs" | Explain what it does and does not mean |
+| **Organizational** | Long chain of command, rigid policy | A complaint takes three weeks to reach the head | Fewer levels, open-door policy |
+| **Status** | Juniors fear seniors | A trainee does not point out the boss's mistake | Safe, informal chances to speak |
+| **Poor listening** | Interrupting or doing other work | A manager types while an employee explains | Active listening |
+| **Information overload** | Too much to process | An important mail is lost among 200 | Prioritise messages |
+| **Cultural differences** | Same sign, different meaning | A thumbs-up is friendly in some places and rude in others | Cultural awareness |
+| **Lack of feedback** | Sender never knows if it was understood | A wrong report is made for a full month | Ask the receiver to repeat the key point |
 
-**General measures:** be clear about the purpose before speaking, match words with actions, choose a suitable medium, listen actively, and always ask for feedback. *Example:* a nurse repeats the doctor's dosage instruction aloud before giving the medicine.
+**Principles that prevent most barriers: the 7 Cs.** A message should be **Clear, Concise, Concrete, Correct, Coherent, Complete and Courteous**.
+*Example:* "Send the thing soon" breaks nearly all of them. "Please send the March sales report, region-wise, to me by Friday 5 pm. Thank you." follows all seven.
 
 ## 7. Conclusion
 Communication is the nervous system of an organization. It succeeds only when the receiver understands the message as the sender intended. Clear encoding, a suitable channel, fewer barriers and regular feedback are what turn talking into understanding.

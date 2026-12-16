@@ -35,18 +35,18 @@ The word comes from the Latin *persona*, the mask worn by actors. In OB it means
 
 ```mermaid
 flowchart TD
-  H["HEREDITY<br/>Body, temperament"] --> P["PERSONALITY"]
-  F["FAMILY<br/>Upbringing, parents"] --> P
-  C["CULTURE<br/>Norms, values"] --> P
-  S["SOCIAL GROUPS<br/>Friends, school, work"] --> P
-  T["SITUATION<br/>Demands of the moment"] --> P
+  H["HEREDITY<br/>Genes, temperament,<br/>energy level"] --> P["PERSONALITY"]
+  E["ENVIRONMENT<br/>Family, education, culture,<br/>friends, community"] --> P
+  S["SITUATION<br/>Demands of the moment"] --> P
 ```
 
-1. **Heredity.** Genes influence physique, energy level and temperament, and so set a broad range within which a person develops. *Example:* identical twins raised apart often show similar temperaments. Heredity is not the full answer, or personality could never change.
-2. **Family.** The child first learns trust, discipline and confidence at home. Parents' behaviour is copied. *Example:* a child allowed to make small decisions often grows into an independent adult; one who is always controlled may wait for instructions at work.
-3. **Culture.** Society teaches what is right, polite or desirable. *Example:* a culture that values the group produces people who avoid open disagreement, while an individualistic culture encourages speaking up.
-4. **Social groups and experience.** School, friends, profession and life events reshape behaviour. *Example:* army training builds discipline; a business failure may make a person more cautious.
-5. **Situation.** The setting decides which side of the personality is shown. *Example:* a joking friend becomes serious in a job interview.
+1. **Heredity (biological factors).** Genes influence physique, temperament and energy level, and so set a broad range within which a person develops. *Example:* identical twins raised apart often show similar temperaments. Genes are not the full answer, or personality could never change.
+2. **Environment.** It shapes values, habits and attitudes through:
+   - **Family:** the child first learns trust and confidence at home. *Example:* a child allowed to make small decisions often grows into an independent adult.
+   - **Education:** *Example:* regular class presentations make a hesitant student a confident speaker.
+   - **Culture:** *Example:* a culture that values the group produces people who avoid open disagreement.
+   - **Friends, social class and community:** *Example:* a person whose friends run businesses may become more willing to take risks.
+3. **Situation.** The setting decides which side of the personality is shown. *Example:* a joking friend becomes formal in a job interview.
 
 **In short:** heredity supplies the raw material, environment shapes it, and the situation decides how it appears.
 
@@ -63,10 +63,7 @@ Research support is strongest for this model, and **conscientiousness** is the m
 | **Agreeableness** | Cooperative, trusting | Nursing, customer service |
 | **Neuroticism** (low = emotionally stable) | Anxious, easily upset | Low scorers suit air traffic control and emergency work |
 
-### (b) Myers-Briggs Type Indicator (MBTI)
-It places people in 16 types using four pairs: Extravert-Introvert, Sensing-Intuitive, Thinking-Feeling, Judging-Perceiving. It is useful for **self-awareness and team discussion**. It should not be used for selection, because evidence that it predicts performance is weak. *Example:* a team learns that its quiet member needs time to think before giving opinions.
-
-### (c) Other traits that affect work behaviour
+### (b) Other traits that affect work behaviour
 
 | Trait | Meaning | Workplace example |
 |---|---|---|
@@ -78,15 +75,14 @@ It places people in 16 types using four pairs: Extravert-Introvert, Sensing-Intu
 | **Type A / Type B** | A: impatient, competitive; B: relaxed, patient | A meets urgent deadlines; B handles long creative work |
 
 ## 5. Applications in organizations
-1. **Selection.** Matching traits with job demands improves performance. *Example:* structured interviews and trait tests for flight crew check calmness under pressure.
-2. **Job fit.** John Holland's theory says satisfaction is highest when personality and occupation match: Realistic, Investigative, Artistic, Social, Enterprising, Conventional. *Example:* an Investigative person is happier in data analysis than in door-to-door sales.
-3. **Team building.** A mix of traits covers more needs. *Example:* one creative member gives ideas, one careful member checks details, one outgoing member presents.
-4. **Motivation.** The same reward does not move everyone. *Example:* public praise delights an extravert and may embarrass an introvert.
-5. **Leadership style.** Managers adapt to the person. *Example:* an internal is given freedom; an external is given clear steps and feedback.
-6. **Conflict and stress handling.** *Example:* a manager avoids placing two highly dominant people as joint heads.
-7. **Training and career planning.** *Example:* a good but shy engineer gets presentation training before becoming team lead.
+1. **Recruitment and selection.** Matching traits with job demands improves fit. *Example:* interviews for flight crew check calmness under pressure. Tests should never be the only method.
+2. **Team formation.** A mix of styles covers more needs. *Example:* a creative member gives ideas, a careful one checks details, an outgoing one presents.
+3. **Leadership.** Leaders adapt support to the person. *Example:* public praise delights an extravert and may embarrass an introvert.
+4. **Career development.** Preferences guide the choice of path. *Example:* a person who enjoys analysis moves towards data work, not door-to-door sales.
+5. **Conflict management.** Knowing differences reduces misunderstanding. *Example:* a manager realises that a quiet member disagrees but will not say so in a meeting.
+6. **Stress management.** People need different ways of coping. *Example:* an anxious employee gets early notice of deadlines.
 
-**Caution:** test answers can be faked, and labelling a person may become a prejudice. Personality should be one input along with skill, experience and performance.
+**Caution:** no single personality is best for every job. Performance also depends on skill, knowledge, motivation and the work environment.
 
 ## 6. Conclusion
 Personality is the stable yet developing pattern that makes each employee different. It comes from heredity, environment and situation together. A wise manager does not look for one "best" personality, but for the best **match** between person, job and team.

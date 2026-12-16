@@ -14,8 +14,12 @@ tags:
 
 # Groups and Teams
 
-> [!question] 14 marks (predicted from the syllabus)
-> Define a group. Explain the stages of group development and the types of groups. What is a team? Discuss its merits and demerits and distinguish it from a group.
+> [!question] Asked: 2025 paper (T-11683) Q6, 14 marks
+> "Differentiate between group and team. Explain the stages of group development."
+>
+> **For this question write:** meaning of group (section 2), meaning of team (section 5), the difference table (section 7), then the stages with diagram (section 4).
+>
+> **Also asked in Q1 (2 marks):** "What are the nature of the Group?" Use the characteristics in section 2.
 
 ## 1. Introduction
 Most work today is too large or too varied for one person. People therefore work together, but simply placing them together does not produce cooperation. Understanding how groups form, and what turns a group into a team, helps a manager get more from the same people.
@@ -24,7 +28,15 @@ Most work today is too large or too varied for one person. People therefore work
 > [!note] Definition
 > "A group is two or more individuals, interacting and interdependent, who have come together to achieve particular objectives." **(Robbins)**
 
-**Essentials:** two or more people, interaction, shared interest, and awareness of being a group. *Example:* people waiting in a lift are not a group. If the lift stops and they plan how to call for help, they become one.
+*Example:* people waiting in a lift are not a group. If the lift stops and they plan how to call for help, they become one.
+
+**Characteristics (nature) of a group**
+1. **Two or more members** who **interact**. *Example:* students who discuss notes every evening.
+2. **Common interest or purpose.** *Example:* passing the same exam.
+3. **Interdependence.** *Example:* each student prepares one unit for the others.
+4. **Norms:** shared rules of behaviour. *Example:* nobody uses a phone during study time.
+5. **Roles and status.** *Example:* one explains, one keeps time, and the topper's opinion counts more.
+6. **Cohesion:** a feeling of belonging. *Example:* they wait for a member who is late.
 
 **Why people join groups**
 - **Security:** a new worker feels safer with a union.
@@ -41,6 +53,7 @@ flowchart TD
   G --> I["INFORMAL<br/>Formed naturally"]
   F --> C["Command group"]
   F --> T["Task group"]
+  F --> K["Committee"]
   I --> N["Interest group"]
   I --> R["Friendship group"]
 ```
@@ -48,11 +61,12 @@ flowchart TD
 | Type | Meaning | Example |
 |---|---|---|
 | **Command** | A manager and direct subordinates; permanent | Branch manager with bank clerks |
-| **Task** | People brought together for a specific job; usually temporary | A committee to organise the annual day |
+| **Task** | People brought together for a specific job; usually temporary | Staff from three departments organising the annual day |
+| **Committee** | Appointed to discuss, investigate or recommend | An examination committee |
 | **Interest** | People united by a common concern | Employees asking for a company bus |
 | **Friendship** | People with personal liking | Colleagues who play badminton |
 
-Groups are also classed as **primary** (small, close, such as family) and **secondary** (large, impersonal, such as a professional association).
+The first three are formal and the last two informal. Informal groups give support and belonging, but may spread rumours or resist change when they distrust management.
 
 ## 4. Stages of group development (Bruce Tuckman)
 **Running example:** five students are placed together for the final-year project.
@@ -81,20 +95,36 @@ flowchart LR
 
 The key idea is **synergy**: the result is greater than the sum of individual efforts (2 + 2 = 5). *Example:* in a surgery, the surgeon, anaesthetist and nurse together achieve what none can do alone.
 
-**Types of teams:** *problem-solving* (a quality circle suggesting improvements), *self-managed* (a production team that plans its own shifts), *cross-functional* (engineers, marketers and finance staff launching a phone), *virtual* (developers in three cities working online).
+**Types of teams**
+
+| Type | Meaning | Example |
+|---|---|---|
+| **Problem-solving** | Meets to find problems and suggest improvements | Workers discussing how to cut waste |
+| **Self-managed** | Plans and controls much of its own work | A production team that makes its own shifts |
+| **Cross-functional** | Members from different functions | Engineers, marketers and finance staff launching a phone |
+| **Virtual** | Works together through digital tools | Developers in three cities |
+| **Project** | Formed for one project, then separates | A team building a bridge |
+| **Functional** | Members of the same department | The payroll team |
 
 ## 6. Merits and demerits of teams
 
-| Merits | Demerits |
-|---|---|
-| **Synergy and better performance:** skills combine. *A designer and a coder build a better app together* | **Social loafing:** some members hide behind others. *One student does the whole assignment* |
-| **Better decisions:** more knowledge and views | **Groupthink:** members agree to keep peace and ignore risks |
-| **Creativity:** one idea triggers another | **Slow decisions:** discussion takes time |
-| **Motivation and belonging:** members support each other | **Conflict:** clashes of personality or ego |
-| **Flexibility:** members cover an absent colleague | **Unclear individual credit:** strong performers feel ignored |
-| **Learning:** juniors learn from seniors | **Cost:** meetings and training use time and money |
+**Merits**
+1. **Combination of skills.** *Example:* a designer and a coder build a better app together.
+2. **Better problem-solving**, because there are several viewpoints. *Example:* a nurse notices what the doctor missed.
+3. **Creativity.** One idea triggers another. *Example:* a joke in a meeting becomes an advertising slogan.
+4. **Shared workload.** *Example:* members cover for an absent colleague.
+5. **Learning.** *Example:* a junior learns debugging by sitting with a senior.
+6. **Support and ownership.** *Example:* members stay late because it is "our" launch.
 
-**Reducing the demerits:** keep teams small, fix individual tasks, give both team and individual rewards, and ask one member to question decisions.
+**Demerits**
+1. **Conflict** of opinions or personalities. *Example:* two members both want to lead.
+2. **Slow decisions and coordination cost.** *Example:* three meetings to choose a logo.
+3. **Social loafing:** some members hide behind others. *Example:* one student does the whole assignment.
+4. **Groupthink:** members stay silent to keep agreement. *Example:* nobody mentions that the deadline is impossible.
+5. **Unequal participation.** *Example:* one loud member decides everything.
+6. **Unclear responsibility and dependence.** *Example:* one late module delays the full project, and no one accepts the blame.
+
+**Reducing the demerits:** keep teams small, fix individual tasks, reward both team and individual, and ask one member to question decisions.
 
 ## 7. Difference between group and team
 

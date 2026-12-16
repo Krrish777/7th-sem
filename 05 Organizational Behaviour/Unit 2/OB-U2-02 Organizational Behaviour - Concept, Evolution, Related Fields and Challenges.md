@@ -13,8 +13,12 @@ tags:
 
 # Organizational Behaviour - Concept, Evolution, Related Fields and Challenges
 
-> [!question] 14 marks (predicted from the syllabus)
-> Define organizational behaviour. Trace its evolution, explain its importance and its relationship with other fields, and discuss the contemporary challenges and opportunities of OB.
+> [!question] Asked: 2025 paper (T-11683) Q4, 14 marks
+> "Discuss the fundamentals of organizational behaviour and its relationship with other fields."
+>
+> **For this question write:** sections 1, 2, 3 (briefly), 4 and 5. "Fundamentals" means concept, basic concepts, nature, objectives, evolution and importance.
+>
+> **Also asked in Q1 (2 marks each):** "Define Organizational Behavior" (section 2) and "What are the challenges and opportunities for OB?" (section 6).
 
 ## 1. Introduction
 Two offices may have the same machines, pay and rules, yet one has high output and the other has absenteeism and quarrels. The difference lies in how people behave at work. Organizational behaviour (OB) studies that difference so that managers can **understand, predict and influence** behaviour.
@@ -33,31 +37,54 @@ flowchart LR
 
 **Example with one late employee:** at the individual level the cause may be low motivation; at the group level, friends who also come late; at the organization level, no action against lateness. Each cause needs a different solution, so all three levels must be studied.
 
+**Basic concepts (assumptions about people)**
+1. **Individual differences:** no two employees are alike. *Example:* one wants overtime pay, another wants evenings free.
+2. **Perception:** people see the same event differently. *Example:* a new target is a challenge to one and a threat to another.
+3. **Whole person:** employees bring emotions and home life to work. *Example:* a worker with a sick child makes more errors.
+4. **Motivated behaviour:** people act for reasons. *Example:* someone volunteers because they want recognition.
+5. **Human dignity:** people are not tools. *Example:* correcting an employee in private, not before customers.
+6. **Social systems:** people, groups and departments are connected. *Example:* one transfer changes the mood of a full team.
+7. **Mutual interest:** employee and organization need each other. *Example:* training helps the worker's career and the firm's quality.
+8. **Ethical behaviour:** decisions must be fair and honest. *Example:* promotion criteria are announced in advance.
+
 **Nature of OB**
-- **Interdisciplinary:** it borrows from psychology, sociology and other sciences.
-- **Scientific:** it uses observation and data in place of gut feeling.
-- **Applied:** it aims at solving workplace problems.
-- **Contingency-based:** no solution fits all. *Example:* close supervision helps a trainee but annoys an expert.
+- **Multidisciplinary:** it draws on psychology, sociology, anthropology and others.
+- **Systematic and scientific:** it uses observation and evidence. *Example:* studying attendance records before blaming laziness.
+- **Human-oriented and goal-oriented:** it serves both employee well-being and effectiveness.
+- **Contingency-oriented:** no method fits every case. *Example:* close supervision helps a trainee but annoys an expert.
+- **Dynamic:** it changes with technology and society. *Example:* it now studies remote teams.
+- **Applied:** it solves real problems such as absenteeism.
+
+**Objectives of OB, with one example (a good employee starts coming late)**
+
+| Objective | Question | In the example |
+|---|---|---|
+| **Understand** | What is happening? | Late four days a week since March |
+| **Explain** | Why? | A new shift clashes with the school drop |
+| **Predict** | What next? | The employee may resign |
+| **Influence** | What can be done? | Offer a later shift |
+| **Improve effectiveness** | What is gained? | Attendance recovers and a skilled person stays |
 
 ## 3. Evolution of OB
 
-| Stage | Main idea | View of the worker | Example |
+| Approach | Main idea | Contribution or limit | Example |
 |---|---|---|---|
-| **Industrial Revolution; Robert Owen (early 1800s)** | Factories grew; Owen improved housing and working conditions | Mostly a "hand"; Owen treated workers as human | Owen's New Lanark mill reduced working hours and refused to employ young children |
-| **Scientific management (F.W. Taylor, 1911)** | One best way of doing each job, plus piece-rate pay | Motivated by money | Choosing the right shovel size for each material |
-| **Bureaucracy and administrative theory (Weber, Fayol)** | Rules, hierarchy, general principles | A position holder | Fixed procedures in a government office |
-| **Human relations (Elton Mayo, Hawthorne studies, 1924-32)** | Social factors affect output | A social being | Output rose when workers received attention |
-| **Behavioural science (Maslow, McGregor)** | Needs and assumptions shape behaviour | Wants growth and self-direction | Theory X and Theory Y managers |
-| **Modern OB (systems and contingency)** | Behaviour depends on the situation | Complex and different | Flexible hours for some jobs, fixed shifts for others |
+| **1. Classical** (Taylor, Fayol, Weber) | Efficiency, specialization, rules, hierarchy | Gave standard methods and clear roles, but ignored social and emotional needs | Taylor matched the shovel to the material being moved |
+| **2. Human relations** (Elton Mayo) | Social relations, group norms and attention affect work | Drew attention to morale and informal groups | Hawthorne studies, below |
+| **3. Behavioural science** (Maslow, McGregor) | Applies psychology and sociology to work | Gave research on motivation, leadership and groups | Designing jobs around people's needs |
+| **4. Systems** | The organization is a set of interdependent parts | Showed that one change affects all | A delay in purchasing stops production and upsets customers |
+| **5. Contingency** | The best practice depends on the situation | Ended the search for "one best way" | An expert team gets freedom; a new team on safety work gets close guidance |
 
-**Hawthorne studies, the turning point.** At Western Electric's Hawthorne plant near Chicago, researchers changed the lighting and output rose in both the test group and the control group. Later, rest pauses and hours were changed and output generally stayed high. The researchers concluded that **attention, group feeling and friendly supervision** mattered, not just physical conditions. In the bank wiring room, workers held output to an informal group limit in spite of a money incentive, which showed the power of **group norms**. Later scholars criticised the methods, but the studies moved management's attention to people.
+**Hawthorne studies (1924-32), the turning point.** At Western Electric's Hawthorne plant near Chicago, researchers changed the lighting and output rose in both the test group and the control group. Later, rest pauses and hours were changed and output generally stayed high. They concluded that **attention, group feeling and friendly supervision** mattered, not just physical conditions. In the bank wiring room, workers held output to an informal limit in spite of a money incentive, which showed the power of **group norms**. Later scholars criticised the methods, but the studies moved management's attention to people.
 
 ## 4. Importance of OB
-1. **Explains and predicts behaviour.** *Example:* if good staff leave soon after appraisals, the manager can suspect unfairness and correct it.
-2. **Improves motivation.** Different people need different rewards. *Example:* a fresher may want training and a parent may want flexible timing.
-3. **Builds better leadership and communication.** *Example:* a manager learns to criticise in private and praise in public.
-4. **Reduces conflict, absenteeism and turnover.** *Example:* an exit interview reveals a rude supervisor, not low pay.
-5. **Helps in managing change.** *Example:* staff who are consulted accept new software faster.
+1. **Improves performance** by showing managers employees' abilities and attitudes. *Example:* a careful but slow worker is moved to quality checking.
+2. **Supports motivation** with suitable rewards. *Example:* a fresher may want training and a parent flexible timing.
+3. **Improves leadership and communication.** *Example:* a manager learns to explain the reason along with the order.
+4. **Manages conflict and builds cooperation.** *Example:* two departments are given one shared target.
+5. **Reduces absenteeism and turnover.** *Example:* an exit interview reveals a rude supervisor, not low pay.
+6. **Helps manage change and cultural differences.** *Example:* staff who are consulted accept new software faster.
+7. **Promotes ethics, inclusion and well-being.** *Example:* workloads are reviewed before people burn out.
 
 ## 5. Relationship with other fields
 
@@ -75,14 +102,14 @@ Each challenge becomes an opportunity when it is handled well.
 
 | Trend | Challenge | Opportunity | Example |
 |---|---|---|---|
-| **Globalisation** | Different languages, values and time zones | Wider talent and markets | An Indian team learns that silence from a Japanese client may not mean agreement |
-| **Workforce diversity** | Prejudice and misunderstanding | More ideas and better decisions | A mixed team designs an app that also suits older users |
-| **Technology and AI** | Fear of job loss, need for new skills | Routine work removed, time for creative work | Bank clerks retrained as customer advisers |
-| **Remote and hybrid work** | Isolation, weak supervision and bonding | Flexibility, hiring from anywhere | Weekly video meeting and results-based evaluation |
-| **Work-life balance** | Burnout from being always online | Loyalty and lower turnover | No-email rule after 8 pm |
-| **Quality and customer service** | Staff must satisfy demanding customers | Repeat business | Hotel staff allowed to fix a complaint without approval |
-| **Innovation and change** | Old habits resist | Early advantage | Time kept aside for employees' own ideas |
-| **Ethics** | Pressure to misreport or cheat | Trust and reputation | A safe channel for reporting wrongdoing |
+| **Globalization** | Different languages, laws and values | Wider talent and markets | An Indian team learns that silence from a Japanese client may not mean agreement |
+| **Workforce diversity and inclusion** | Prejudice and misunderstanding | More ideas and better decisions | A mixed team designs an app that also suits older users |
+| **Technology, automation and AI** | Job insecurity, reskilling, privacy | Speed, accuracy, less routine work | Bank clerks are retrained as customer advisers |
+| **Remote and hybrid work** | Isolation, weak coordination | Flexibility, hiring from anywhere | Weekly video meeting and evaluation by results |
+| **Well-being and stress** | Overload and burnout | Healthier, loyal employees | No-email rule after 8 pm |
+| **Ethics and trust** | Pressure to misreport | Reputation | A safe channel for reporting wrongdoing |
+| **Organizational change** | Uncertainty and resistance | Early advantage over rivals | Staff test new software before launch |
+| **Talent retention and skills** | Good people leave | A skilled, stable workforce | The company funds a certification and promotes from within |
 
 ## 7. Conclusion
 OB grew from treating the worker as a machine part to treating the worker as a complex human being. Technology can be bought by any competitor, but committed people cannot. This makes OB essential for every manager.

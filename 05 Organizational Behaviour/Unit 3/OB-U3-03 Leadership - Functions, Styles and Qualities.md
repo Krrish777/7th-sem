@@ -12,8 +12,10 @@ tags:
 
 # Leadership - Functions, Styles and Qualities
 
-> [!question] 14 marks (predicted from the syllabus)
-> Define leadership. Explain the functions, styles and qualities of a good leader with suitable examples.
+> [!question] Asked: 2025 paper (T-11683) Q7(a), 7 marks
+> "Explain the concept of leadership. Discuss various styles of leadership with examples."
+>
+> **For 7 marks write:** section 2, then the main styles from section 4 with an example each. Add functions, qualities and the case if it comes for 14.
 
 ## 1. Introduction
 A manager can order people to come at nine, but cannot order them to care about the work. Getting people to give willing effort requires influence, and that influence is leadership.
@@ -40,14 +42,16 @@ A manager can order people to come at nine, but cannot order them to care about 
 The best person in charge is both.
 
 ## 3. Functions of a leader
-1. **Sets the vision and goals.** People work better when they know the purpose. *Example:* "No patient should wait over ten minutes" guides a full hospital team.
-2. **Organizes and assigns work** according to ability. *Example:* a captain gives the last over to the calmest bowler.
+1. **Sets direction.** *Example:* "No patient should wait over ten minutes" guides a full hospital team.
+2. **Plans and makes decisions.** *Example:* stopping a launch when a serious fault is found.
 3. **Motivates.** *Example:* praising a junior's first successful client call.
-4. **Guides and develops people.** *Example:* reviewing a mistake and showing a better method.
-5. **Makes decisions**, after consultation where possible. *Example:* stopping a launch when a serious fault is found.
-6. **Builds teamwork and resolves conflict.** *Example:* hearing both sides of a dispute before deciding.
-7. **Represents the group.** The leader carries its needs upward. *Example:* asking top management for a longer deadline.
-8. **Sets an example and leads change.** *Example:* being the first to use the new software.
+4. **Communicates,** which includes listening. *Example:* explaining why the deadline moved, then taking questions.
+5. **Coordinates and supervises.** *Example:* a captain places each fielder according to the bowler.
+6. **Resolves conflict.** *Example:* hearing both sides of a dispute before deciding.
+7. **Develops people.** *Example:* reviewing a mistake and showing a better method.
+8. **Builds morale.** *Example:* taking the team out after a hard month.
+9. **Manages change.** *Example:* being the first to use the new software.
+10. **Represents the group.** *Example:* asking top management for a longer deadline.
 
 ## 4. Styles of leadership
 
@@ -72,7 +76,7 @@ Moving from left to right, the leader's control falls and subordinates' freedom 
 - **Paternalistic:** the leader acts like a head of family, caring for staff and expecting loyalty. *Example:* a family-business owner who helps with employees' children's education but takes all decisions.
 - **Transactional:** works through exchange of reward and punishment. *Example:* "Complete the target and get the bonus." It is good for routine work.
 - **Transformational:** inspires people to rise above self-interest and change the way they think. *Example:* a leader who turns a loss-making unit around by giving it a purpose employees believe in.
-- **Servant leadership:** the leader first serves the team's needs. *Example:* asking daily "What is blocking you?" and removing it.
+- **Bureaucratic:** follows rules and set procedures strictly. *Example:* a safety officer in a chemical plant who allows no shortcut. It suits regulated work, but too much rigidity blocks new ideas.
 
 ### Situational leadership (Hersey and Blanchard)
 No style is always best. The style should follow the readiness of the follower.
@@ -101,15 +105,20 @@ It rates a leader from 1 to 9 on concern for production and concern for people.
 |---|---|---|
 | **Integrity** | Trust is the base of influence | Reports a mistake before the client finds it |
 | **Vision** | Shows where to go | Prepares for a new technology early |
-| **Self-confidence** | Followers borrow courage from the leader | Stays calm when a major order is cancelled |
-| **Communication** | An idea is useless if not understood | Explains the plan in simple words |
-| **Emotional intelligence** | Helps in understanding feelings | Notices a silent member and speaks privately |
-| **Decisiveness** | Delay can cost more than a small error | Chooses a supplier when stock is running out |
-| **Technical knowledge** | Earns respect and prevents wrong orders | Understands the problem engineers describe |
-| **Responsibility** | Protects the team | Accepts blame for failure, shares credit for success |
+| **Confidence** | Followers borrow courage from the leader | Stays calm when a major order is cancelled |
+| **Clear communication** | An idea is useless if not understood | Explains the plan in simple words |
+| **Emotional intelligence and empathy** | Helps in understanding feelings | Notices a silent member and speaks privately |
+| **Decision-making and problem-solving** | Delay can cost more than a small error | Chooses a supplier when stock is running out |
+| **Fairness** | Favouritism destroys respect | Applies the leave rule to friends too |
+| **Adaptability** | Conditions change | Changes the plan after customer feedback |
+| **Delegation** | One person cannot do everything | Hands over a task and does not interfere |
+| **Technical competence** | Earns respect and prevents wrong orders | Understands the problem engineers describe |
+| **Accountability** | Protects the team | Accepts blame for failure, shares credit for success |
 
 > [!example] Case to write in the exam
-> In 1979 India's SLV-3 launch, with Dr A.P.J. Abdul Kalam as mission director, failed. ISRO chairman Satish Dhawan faced the press himself and took responsibility. When the launch succeeded in 1980, he asked Kalam to address the press. He **absorbed the failure and passed on the credit**. This shows integrity, responsibility and the power to motivate.
+> In 1979 India's SLV-3 launch, with Dr A.P.J. Abdul Kalam as mission director, failed. ISRO chairman Satish Dhawan took responsibility before the press. When the launch succeeded in 1980, he asked Kalam to conduct the press conference. He **absorbed the failure and passed on the credit**. This shows integrity, accountability and the power to motivate.
+
+**Importance of leadership:** it gives direction, builds trust and morale, improves coordination, settles conflict and supports change. *Example:* the same hockey team plays differently under a new captain.
 
 ## 6. Conclusion
 Leadership is influence that creates willing effort towards a common goal. There is no single best style: a wise leader reads the task, the people and the situation, and then chooses. Qualities such as integrity and empathy can be developed through practice, so leaders are made as well as born.

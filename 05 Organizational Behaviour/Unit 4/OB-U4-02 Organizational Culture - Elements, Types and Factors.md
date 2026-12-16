@@ -32,72 +32,65 @@ A new employee learns the written rules in a day, but takes months to learn the 
 **Strong and weak culture:** in a *strong* culture the core values are widely shared and deeply held, so behaviour is consistent. In a *weak* one, different people give different answers about what matters.
 
 ## 3. Elements of culture
-Edgar Schein explained culture in three levels, like an iceberg: what is visible rests on what is hidden.
-
-```mermaid
-flowchart TD
-  A["ARTIFACTS (visible)<br/>Dress, office layout, rituals, language"] --> B["ESPOUSED VALUES (stated)<br/>Mission, slogans, codes"]
-  B --> C["BASIC ASSUMPTIONS (hidden)<br/>Beliefs taken for granted"]
-```
-
-The deepest level controls behaviour. *Example:* a company's poster says "We value new ideas" (espoused value), but everyone knows that failure ends careers (basic assumption). People will follow the assumption, not the poster.
 
 | Element | Meaning | Example |
 |---|---|---|
-| **Values** | What is considered important | "Customer first" |
-| **Norms** | Unwritten rules of behaviour | Nobody interrupts a colleague in a meeting |
-| **Stories** | Tales of past events that teach values | How the founder drove overnight to deliver one order |
-| **Rituals and ceremonies** | Repeated activities that express values | Annual award night, Friday team lunch |
-| **Symbols** | Objects that carry meaning | Same size desk for all shows equality |
-| **Language** | Special terms that bind members | Calling employees "partners" |
-| **Heroes** | People who represent the ideal | A technician honoured for stopping an unsafe process |
+| **1. Values** | What is considered important | "Customer first", so a refund is given without argument |
+| **2. Beliefs and basic assumptions** | Deep ideas taken for granted | "People can be trusted", so there is no attendance machine |
+| **3. Norms** | Unwritten rules of behaviour, enforced by approval or disapproval | Nobody interrupts a colleague in a meeting |
+| **4. Symbols and artifacts** | Visible signs: layout, dress, logo, awards | Same size desk for all shows equality |
+| **5. Language and communication** | Special words and style that bind members | Calling employees "partners" |
+| **6. Stories, myths and legends** | Tales that teach values | How the founder drove overnight to deliver one order |
+| **7. Rituals and ceremonies** | Repeated or formal events that express values | Induction day, annual award night, farewell |
+| **8. Leadership and management practices** | What leaders actually do | A manager who admits a mistake makes honesty normal |
 
-### Seven characteristics used to describe a culture (Robbins)
-Each runs from low to high, and together they give a picture of the culture.
+**How the elements fit together (Edgar Schein's three levels).** Culture is like an iceberg: what is visible rests on what is hidden.
 
-| Characteristic | High score looks like |
-|---|---|
-| **Innovation and risk-taking** | Failed experiments are accepted |
-| **Attention to detail** | Every report is checked twice |
-| **Outcome orientation** | Results matter more than method |
-| **People orientation** | Effect on staff is considered in decisions |
-| **Team orientation** | Work and rewards are team-based |
-| **Aggressiveness** | People are competitive |
-| **Stability** | Keeping the present position is preferred to growth |
+```mermaid
+flowchart TD
+  A["ARTIFACTS (visible)<br/>Dress, layout, rituals, language"] --> B["ESPOUSED VALUES (stated)<br/>Mission, slogans, codes"]
+  B --> C["BASIC ASSUMPTIONS (hidden)<br/>Beliefs taken for granted"]
+```
+
+The deepest level controls behaviour. *Example:* a poster says "We value new ideas", but everyone knows that failure ends careers. People follow the assumption, not the poster.
 
 ## 4. Types of culture
 
-### (a) Competing values model (Cameron and Quinn)
-It uses two questions: is the organization **flexible or controlled**, and does it look **inward or outward**?
+### (a) Competing Values Framework (Cameron and Quinn)
+It asks two questions: is the organization **flexible or controlled**, and does it look **inward or outward**?
 
 | | Internal focus | External focus |
 |---|---|---|
-| **Flexible** | **CLAN:** like a family; mentoring, loyalty. *Example:* a small family-run firm | **ADHOCRACY:** creative, risk-taking. *Example:* a tech start-up |
-| **Controlled** | **HIERARCHY:** rules, efficiency. *Example:* a government department | **MARKET:** competition, targets. *Example:* a sales-driven insurance company |
+| **Flexible** | CLAN | ADHOCRACY |
+| **Controlled** | HIERARCHY | MARKET |
 
-### (b) Charles Handy's four types
-
-| Type | Basis | Strength | Weakness | Example |
+| Type | Emphasis | Leader acts as | Effect on employees | Example |
 |---|---|---|---|---|
-| **Power** | One central person | Fast decisions | Depends on that person | Owner-run trading firm |
-| **Role** | Position and rules | Stable, fair | Slow to change | Public-sector bank |
-| **Task** | Expertise and project | Flexible teamwork | Hard to control | Consulting team |
-| **Person** | Individual professional | High freedom | Little common direction | Group of lawyers sharing an office |
+| **Clan** | Family feeling, teamwork, mentoring | Mentor, facilitator | Belonging and sharing; hard decisions may be delayed | A family-run firm where seniors train juniors personally |
+| **Adhocracy** | Innovation, experiment, risk | Innovator | Independent and creative; uncertainty creates pressure | A tech start-up testing a new product every month |
+| **Market** | Results, competition, customers | Demanding driver | Goal-oriented; stress and less cooperation | An insurance company ranking its sales staff |
+| **Hierarchy** | Rules, stability, control | Planner, monitor | Order and reliability; slow and less creative | A government department |
+
+These are broad patterns. *Example:* a hospital may be a hierarchy in the operation theatre and a clan in the nursing staff.
+
+### (b) Strong and weak culture
+- **Strong:** core values are widely shared and deeply held, so behaviour is consistent. If the values become outdated, it blocks change. *Example:* in a safety-first plant, even the director is stopped at the gate for not wearing a helmet.
+- **Weak:** members hold different standards; there is more personal freedom but less unity. *Example:* each branch of a shop treats returns differently.
 
 ### (c) Dominant culture and subculture
-The **dominant culture** has values shared by most members. **Subcultures** belong to departments or locations. *Example:* a company values discipline overall, but its design team dresses casually and works late.
-
-No type is best in itself. A hospital operation theatre needs rules, while an advertising agency needs freedom.
+- **Dominant:** core values shared by the majority. *Example:* discipline across a company.
+- **Subculture:** values of one department, profession or location, which may support or differ from the dominant one. *Example:* its design team dresses casually and works late.
 
 ## 5. Factors affecting organizational culture
-1. **Founder's values.** The first employees are chosen and trained by the founder, so the founder's beliefs spread. *Example:* a frugal founder creates a company where even directors travel economy class.
-2. **Top management behaviour.** People copy what leaders do, not what they say. *Example:* if the head answers mails at midnight, others feel they must.
-3. **Selection and socialisation.** Organizations hire people who fit, and induction teaches the rest. *Example:* a company rejects a skilled candidate who insults the receptionist.
-4. **Reward system.** What is rewarded becomes the real value. *Example:* praising teamwork but giving bonuses to individual stars creates competition.
-5. **Nature of business and technology.** *Example:* a nuclear plant develops a careful culture, and a fashion brand a fast one.
-6. **National and social culture.** *Example:* respect for seniority makes open disagreement less common in some countries.
-7. **Size, age and history.** Older and larger organizations become formal; a past crisis may leave caution behind.
+1. **Founders and history.** Their beliefs become traditions. *Example:* a frugal founder creates a company where even directors travel economy class.
+2. **Leadership and management style.** People copy what leaders do, not what they say. *Example:* if the head answers mails at midnight, others feel they must.
+3. **Size and structure.** Small organizations stay close; large ones develop subcultures. *Example:* at 15 people everyone lunches together, at 500 only departments do.
+4. **Nature of business and technology.** *Example:* a nuclear plant develops a careful culture and a fashion brand a fast one.
+5. **Employees and diversity.** New people bring new values. *Example:* young recruits make the office less formal.
+6. **Policies and practices.** Hiring, training, promotion and discipline teach what matters. *Example:* a skilled candidate who insults the receptionist is rejected.
+7. **Rewards and recognition.** What is rewarded becomes the real value. *Example:* praising teamwork but giving bonuses to individual stars creates competition.
 8. **External environment.** Competition, law and customers force new values. *Example:* data-protection laws make privacy everyone's concern.
+9. **National and social culture.** *Example:* respect for seniority makes open disagreement less common in some countries.
 
 ## 6. How culture is created and kept alive
 

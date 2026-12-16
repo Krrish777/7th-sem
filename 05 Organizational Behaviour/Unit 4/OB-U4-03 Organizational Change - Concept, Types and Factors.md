@@ -12,8 +12,10 @@ tags:
 
 # Organizational Change - Concept, Types and Factors
 
-> [!question] 14 marks (predicted from the syllabus)
-> What is organizational change? Explain its types and the factors affecting it. Describe the process of managing planned change.
+> [!question] Asked: 2025 paper (T-11683) Q9, 14 marks
+> "What is organizational change? Discuss factors affecting it and reasons for resistance to change."
+>
+> **For this question write:** sections 1, 2 and 4 here, a short list of types from section 3, then the causes of resistance (section 4) from [[OB-U4-04 Resistance to Change]]. End with Lewin's diagram.
 
 ## 1. Introduction
 An organization is built for the conditions of its time. When customers, technology or laws move on, yesterday's strengths can become today's weakness. Kodak's own engineer built an early digital camera in 1975, yet the company stayed dependent on film and filed for bankruptcy protection in 2012. Organizational change is how an organization keeps its fit with its surroundings.
@@ -29,67 +31,54 @@ An organization is built for the conditions of its time. When customers, technol
 
 ## 3. Types of change
 
-### (a) By what is changed (Harold Leavitt)
-
-```mermaid
-flowchart LR
-  S["STRUCTURE"] <--> T["TECHNOLOGY"]
-  T <--> P["PEOPLE"]
-  P <--> K["TASK"]
-  K <--> S
-  S <--> P
-  T <--> K
-```
+### (a) By what is changed
 
 | Type | What is altered | Example |
 |---|---|---|
-| **Structural** | Levels, authority, departments | Two departments merged under one head |
+| **Structural** | Departments, authority, reporting lines | Two departments are merged under one head |
 | **Technological** | Machines, software, methods | A bank moves from ledgers to core banking |
-| **People** | Skills, attitudes, behaviour | Training staff in customer handling |
-| **Task** | Content of jobs | A cashier also starts opening accounts |
+| **People** | Skills, attitudes, behaviour | Staff are trained in customer handling |
+| **Cultural** | Shared values and habits; slow and difficult | A rule-bound office tries to become customer-friendly |
+| **Strategic** | Long-term direction or business model | A bookshop becomes an online marketplace |
 
-Strategy and culture may change too. *Example:* a bookseller decides to become an online marketplace.
+**They move together.** New billing software (technology) needs training (people) and fewer supervisors (structure). Changing only one usually fails.
 
-### (b) By planning
-
-| Planned | Unplanned |
-|---|---|
-| Deliberate, prepared in advance | Forced by sudden events |
-| Goals and steps are known | Quick reaction |
-| *Example:* shifting to a new campus over two years | *Example:* work from home during the 2020 lockdown |
-
-### (c) By size and timing
+### (b) By scope and nature
 
 | Type | Meaning | Example |
 |---|---|---|
-| **Incremental (evolutionary)** | Small steps that improve the present system | Monthly improvement of an assembly line |
-| **Transformational (revolutionary)** | Deep change in strategy, structure and culture | A petrol-car maker becoming an electric-vehicle company |
-| **Reactive** | After pressure appears | Cutting prices once a rival does |
-| **Proactive** | Before pressure appears | Training staff in AI tools before clients ask |
+| **Incremental** | Small, gradual improvement of the present system | Updating an existing reporting form |
+| **Transformational** | Fundamental change in strategy, structure and culture | A petrol-car maker becomes an electric-vehicle company |
+| **Planned** | Deliberate, with goals and steps | Shifting to a new campus over two years |
+| **Unplanned** | Forced by a sudden event | Work from home during the 2020 lockdown |
+
+These overlap: a planned change may be incremental or transformational.
 
 ## 4. Factors affecting organizational change
 
 ```mermaid
 flowchart LR
-  E["EXTERNAL<br/>Technology, market,<br/>economy, law, society"] --> C["NEED FOR<br/>CHANGE"]
-  I["INTERNAL<br/>Leadership, performance,<br/>workforce, structure"] --> C
+  E["EXTERNAL<br/>Technology, economy, competition,<br/>law, society, customers, politics"] --> C["NEED FOR<br/>CHANGE"]
+  I["INTERNAL<br/>Strategy, growth, performance,<br/>employees, leadership, culture"] --> C
 ```
 
-**External forces**
-1. **Technology:** makes old methods costly. *Example:* UPI payments forced shops and banks to change how they handle cash.
-2. **Market and competition:** customers move to better offers. *Example:* taxi operators adopted app booking after ride-hailing services arrived.
-3. **Economic conditions:** recession, inflation and interest rates. *Example:* a company freezes hiring during a slowdown.
-4. **Government and law:** *Example:* GST in 2017 made firms change their billing and accounting systems.
-5. **Social and cultural trends:** *Example:* health awareness leads food companies to launch low-sugar products.
+### (a) External factors
+1. **Technology:** makes old methods outdated. *Example:* UPI changed how shops and banks handle cash.
+2. **Economic conditions:** inflation, recession and demand. *Example:* a company freezes hiring during a slowdown.
+3. **Competition and globalization:** *Example:* taxi operators adopted app booking after ride-hailing services arrived.
+4. **Government laws:** *Example:* GST in 2017 made firms change their billing and accounting systems.
+5. **Social and demographic change:** *Example:* health awareness leads food companies to launch low-sugar products.
+6. **Customer expectations:** *Example:* demand for faster delivery leads to local warehouses.
+7. **Political and environmental conditions:** *Example:* limits on plastic push a company towards paper packaging.
 
-**Internal forces**
-1. **New leadership:** brings a new vision. *Example:* a new principal starts digital attendance.
-2. **Poor performance:** falling profit or rising complaints. *Example:* repeated late deliveries lead to a new warehouse system.
-3. **Change in workforce:** *Example:* younger employees ask for flexible work.
-4. **Structural weakness:** *Example:* approval needing seven signatures is reduced to two.
-5. **Growth:** *Example:* a start-up of 15 people becomes 200 and now needs an HR department.
-
-**Factors deciding whether the change succeeds:** support of top management, clear communication, availability of money and skill, existing culture, and the speed of change.
+### (b) Internal factors
+1. **New strategy:** *Example:* a decision to export creates an international department.
+2. **Growth and expansion:** *Example:* a start-up of 15 people becomes 200 and needs an HR department.
+3. **Decline in performance:** *Example:* repeated late deliveries lead to a new warehouse system.
+4. **Employee-related factors:** *Example:* high turnover forces a review of pay and working hours.
+5. **Leadership:** *Example:* a new principal starts digital attendance.
+6. **Organizational culture:** *Example:* a firm that punished mistakes starts rewarding new ideas, because nobody was suggesting any.
+7. **Internal conflict and poor coordination:** *Example:* two sections enter the same data, so they are merged.
 
 ## 5. Process of planned change
 
@@ -118,9 +107,6 @@ If unfreezing is skipped, people resist. If refreezing is skipped, they return t
 | Support of young doctors | Habit of seniors |
 
 Reducing the restraining forces usually works better than adding pressure, because pressure creates tension. *Example:* training nervous staff works better than threatening them.
-
-### Kotter's eight steps
-Kotter gave a more detailed plan for large changes: (1) create urgency, (2) form a guiding coalition, (3) develop a vision, (4) communicate it, (5) remove obstacles, (6) create short-term wins, (7) build on the gains, (8) fix the change in culture. Steps 1-4 match unfreezing, 5-7 match changing, and 8 matches refreezing.
 
 ## 6. Importance of change
 - **Survival and competitiveness:** keeps products and methods relevant.

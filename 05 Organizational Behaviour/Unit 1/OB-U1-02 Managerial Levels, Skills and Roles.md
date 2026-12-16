@@ -12,8 +12,12 @@ tags:
 
 # Managerial Levels, Skills and Roles
 
-> [!question] 14 marks (predicted from the syllabus)
-> Explain the levels of management. Discuss the skills required at each level and the managerial roles given by Mintzberg.
+> [!question] Asked: 2025 paper (T-11683) Q2, 14 marks
+> "Define Management. Explain its nature, levels and skills required at each level."
+>
+> **For this question write:** definition and nature from [[OB-U1-01 Management - Meaning, Nature, Scope and Importance]], then sections 2 and 3 here. The paper did not ask for roles.
+>
+> **Also likely (14 marks):** Explain managerial levels, skills and roles. Use this full note.
 
 ## 1. Introduction
 A **manager** is a person who achieves organizational goals by working through other people. In a large organization one person cannot set the strategy and also supervise the shop floor, so managerial work is divided into **levels**. The level decides which **skills** matter most, and those skills are used while playing different **roles**.
@@ -29,22 +33,28 @@ flowchart TD
 ```
 
 ### (a) Top level (strategic)
-- **Sets objectives and policies** for the whole organization, usually for three to ten years.
-- **Arranges major resources** such as capital and plants, and appoints middle managers.
-- **Represents the organization** to government, investors and the public, and answers for its results.
-- *Example:* the board of a car company decides to enter the electric-vehicle market.
+Board of Directors, CEO, Managing Director, General Manager.
+- **Frames overall objectives, policies and strategies**, usually for several years ahead.
+- **Analyses the business environment** and what it means for the organisation.
+- **Coordinates the departments** so that they do not work against each other.
+- **Is responsible for welfare and survival** of the organisation as a whole.
+- *Example:* the board of a car company sees demand shifting and decides to enter the electric-vehicle market.
 
 ### (b) Middle level (tactical)
-- **Interprets top-level policy** and turns it into departmental plans.
-- **Coordinates departments** and acts as a link, sending instructions down and reports up.
-- **Selects and develops** lower-level managers.
+Departmental heads, branch managers, divisional managers.
+- **Interprets the policies** framed by the top and turns them into departmental plans.
+- **Ensures the department has the necessary staff.**
+- **Assigns duties and responsibilities** to the lower level.
+- **Coordinates within the department** and cooperates with other departments.
 - *Example:* the production head converts the EV decision into a new assembly line, a training plan and a monthly target.
 
 ### (c) Lower level (operational)
-- **Assigns daily work** and supervises workers directly.
-- **Maintains quality, discipline and safety**, and solves problems on the spot.
-- **Carries workers' grievances** and suggestions upwards.
-- *Example:* the shift supervisor puts six workers on battery fitting and checks the day's output.
+Foremen, supervisors, section officers.
+- **Directs and controls workers daily.**
+- **Ensures quality of output and discipline.**
+- **Arranges materials, machines and tools** for workers.
+- **Carries workers' problems and suggestions upwards.**
+- *Example:* the shift supervisor puts six workers on battery fitting, gets them the right tools and checks the day's output.
 
 | Basis | Top | Middle | Lower |
 |---|---|---|---|
