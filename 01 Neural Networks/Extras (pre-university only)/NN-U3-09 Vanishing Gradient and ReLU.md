@@ -27,7 +27,7 @@ tags:
 ---
 
 ## Part A — Understand it
-**Builds on:** [[NN-U3-07 Backpropagation Network Architecture and Algorithm]] · [[NN-U3-08 Backpropagation Numerical and Learning Factors]] · [[NN-U3-05 Delta Learning Rule]]
+**Builds on:** [[NN-U3-07 Backpropagation Network Architecture and Algorithm]] · [[NN-U3-08 Backpropagation Learning Factors and Testing]] · [[NN-U3-05 Delta Learning Rule]]
 
 **The problem.** Backpropagation gives every hidden neuron an error term by sending the output error backwards: δⱼ = f′(z_inⱼ) Σₖ δₖwⱼₖ. Each layer the error passes through multiplies it by a weight and by the slope f′ of that layer's activation. In a network with many layers, the error that reaches the first layers is a **product of many such factors**. If the factors are smaller than 1, the product shrinks towards zero and the early layers stop learning: this is the **vanishing gradient problem**. If they are larger than 1, the product blows up: the **exploding gradient problem**.
 
@@ -45,7 +45,7 @@ tags:
 
 **Likely questions [predicted]:** "What is the vanishing gradient problem? Why does it occur in deep networks with sigmoid activations? Explain the remedies." · "Explain ReLU and its variants. Why is ReLU preferred in deep networks?" · "Differentiate the vanishing and exploding gradient problems." (The predicted ones are not from a paper.)
 
-**Asked in the real pre-university paper:** "… Discuss the role of learning rate (η), momentum factor (α), and strategies to overcome local minima and vanishing gradient issues." [Pre-University 21-11-2026, Q6(b), 6 marks; full answer in [[NN-U3-08 Backpropagation Numerical and Learning Factors]] Part C] · Related (Unit I): "Describe various activation functions …: Identity, Binary Step, Bipolar Step, Sigmoidal, Hyperbolic Tangent, and ReLU. Discuss the mathematical properties, continuity, and differentiability essential for gradient-based training." [Pre-University 21-11-2026, Q2(b), 7 marks].
+**Asked in the real pre-university paper:** "… Discuss the role of learning rate (η), momentum factor (α), and strategies to overcome local minima and vanishing gradient issues." [Pre-University 21-11-2026, Q6(b), 6 marks; full answer in [[NN-U3-08 Backpropagation Learning Factors and Testing]] Part C] · Related (Unit I): "Describe various activation functions …: Identity, Binary Step, Bipolar Step, Sigmoidal, Hyperbolic Tangent, and ReLU. Discuss the mathematical properties, continuity, and differentiability essential for gradient-based training." [Pre-University 21-11-2026, Q2(b), 7 marks].
 
 **Page plan (7–8 pages)**
 
@@ -109,7 +109,7 @@ Explain under it: the layers nearest the output learn normally, the first layers
 | 5 | 0.00098 |
 | 10 | 0.00000095 |
 
-**Seen in our own numerical** ([[NN-U3-08 Backpropagation Numerical and Learning Factors]]): δₖ = 0.1191 at the output became δ₁ = 0.0118 one layer back, about **10 times smaller**.
+**Seen in our own numerical** ([[NN-U3-08 Backpropagation Learning Factors and Testing]]): δₖ = 0.1191 at the output became δ₁ = 0.0118 one layer back, about **10 times smaller**.
 
 ### 5. Diagram 2 — Sigmoid and its slope
 > [!example] ✏️ Draw this in the exam
@@ -473,4 +473,4 @@ For every bullet, write three things: **what it is** (1 line) → **why it happe
 > - Seen in BP numerical: δₖ 0.1191 → δ₁ 0.0118.
 
 ---
-Previous: [[NN-U3-08 Backpropagation Numerical and Learning Factors]] · Next: [[NN-U3-10 Convolutional Neural Networks]] · [[NN-U3 - Quick Revision]]
+Previous: [[NN-U3-08 Backpropagation Learning Factors and Testing]] · Next: [[NN-U3-10 Convolutional Neural Networks]] · [[NN-U3 - Quick Revision]]

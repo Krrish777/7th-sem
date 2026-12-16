@@ -6,509 +6,232 @@ syllabus_topics:
   - "Back Propagation networks"
   - "Architecture of Back-propagation (BP) Networks"
   - "Back-propagation Learning"
-priority: "P1 — very high"
-past_paper_count: 2
+priority: "P1 — asked in both GU papers"
+past_paper_count: 3
+prof_notes: "Unit III pp. 10–16"
+layout: "understand → 14-mark answer → shorter answers (2026-12-14)"
 tags:
   - "exam"
   - "7th-sem"
   - "neural-networks"
 ---
 
-# Unit III · Topic 7: Backpropagation Network — Architecture and Algorithm (exam-answer format)
+# Unit 3 · Topic 7: Back-Propagation Network: Architecture and Training Algorithm
 
-*[outside prof's notes]: Sivanandam & Deepa ch. 3 (back-propagation network: architecture, training algorithm, flowchart, learning factors), Zurada ch. 4 (multilayer feedforward networks, error back-propagation training), Haykin ch. 4 (multilayer perceptrons, derivation)* · [[NN-U3 - Quick Revision]] · [[NN - Home]]
+> [!danger] ⭐ P1. Asked in all three papers
+> **T-11680 Q7 [14]:** what is back-propagation learning? Architecture of BP networks. **T-11771 (2025):** Q7(a) BP network, architecture, role of each layer [7] · Q7(b) algorithm step by step, how the error propagates back, weight update [7]. **Pre-University:** Q6(a) derive the update equations [8] · Q6(b) configuration and data flow [6].
+> Paper map: [[NN - Exam Analysis and Priorities]] · Unit sheet: [[NN-U3 - Quick Revision]]
 
-> [!danger] ⭐ PRIORITY 1: asked in the real GU university paper as a long answer, or in both papers. Study this first and write it at full length.
-> Asked in (GU = university paper T-11680, PU = pre-university 21-11-2026):
-> - GU Q7 What is back-propagation learning? Architecture of BP networks [14]
-> - PU Q6(a) Derive the BP weight-update equations [8]
-> Full analysis: [[NN - Exam Analysis and Priorities]]
-
-**How to use this note.** Part A explains the mechanism in plain words — read it first. Part B is the **14-mark answer**, written heading by heading in the order you write it in the exam; every bullet is one point to **expand into 2–3 lines** (say what it is → why → an example). Part C is a **standalone 7-mark answer** (3½–4 pages) you can write without looking at Part B. Part D gives **2-mark answers that fill one page each**. Check your understanding before the last-minute list.
+**Builds on:** [[NN-U3-05 Delta Learning Rule]] (δ = (t − y)·y′ for one neuron), [[NN-U1-06 Activation Functions]] (sigmoid and its derivative), [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]] (why a hidden layer is needed for XOR). **Continues in:** [[NN-U3-08 Backpropagation Learning Factors and Testing]].
 
 ---
 
-## Part A — Understand it
-**Builds on:** [[NN-U3-05 Delta Learning Rule]] · [[NN-U3-03 Perceptron Learning Rule]]
+## Part 1 · Understand it first
 
-**The problem.** A single layer of neurons can only draw one straight boundary per output, so it cannot solve XOR. A hidden layer fixes that — two hidden neurons can draw two lines and the output neuron can combine them. But how do we train the hidden weights? The delta rule needs a target for each neuron, and hidden neurons have none: the error is only visible at the output. This is the **credit assignment problem**.
+### The problem back-propagation solves
+A hidden layer is what lets a network solve XOR-type problems (Unit II). But how do you train it? At the **output** you know the error (t − y). A **hidden** unit has **no target**, so there is no direct error for it. This is the "credit assignment" problem: how much of the output's mistake was each hidden unit's fault?
 
-**The core idea.** The total error E = ½Σ(t − y)² still depends on every weight in the network, just through more links. So we can still do gradient descent; the chain rule tells us how much each hidden weight contributed. Computing these contributions turns out to be a backward sweep: first work out an error term δ for each output neuron, then send those δ's back through the same weights to get each hidden neuron's δ. That backward flow of errors gives the method its name, **backpropagation**, and its rule is the **generalised delta rule**.
+### The idea: send the error backwards along the same weights
+1. **Forward:** compute the output as usual.
+2. **Output blame:** δₖ = (tₖ − yₖ)·f′(y_ink): the delta rule's error term for each output unit.
+3. **Hidden blame:** hidden unit Zⱼ fed every output through weight wⱼₖ, so it takes a share of each output's blame in proportion to that weight: δ_inj = Σₖ δₖ wⱼₖ. Then multiply by its own slope: δⱼ = δ_inj·f′(z_inj).
+4. **Update every weight** with one rule: **Δ(weight) = α × δ of the unit it feeds into × the signal it carries.**
 
-**How it works inside.** Each training pattern goes through three phases. **Feedforward:** inputs go to the hidden layer (z = f(v₀ + Σxv)) and then to the output (y = f(w₀ + Σzw)). **Backpropagation:** each output unit forms δₖ = (tₖ − yₖ) f′(y_inₖ), exactly the delta rule; each hidden unit collects δ_inⱼ = Σₖ δₖwⱼₖ — the output errors weighted by how strongly it feeds each output — and multiplies by its own slope, δⱼ = δ_inⱼ f′(z_inⱼ). **Update:** every weight changes by α × (δ of the unit it feeds) × (signal it carries).
+![[u3-07-backward-flow.svg|760]]
 
-**Why it works.** The hidden δ formula is not a guess: it is the derivative of E with respect to the hidden unit's net input. A hidden unit changes every output through its outgoing weights, so its blame is the sum of the output errors weighted by those links, scaled by how sensitive it was. With the binary sigmoid, f′ = f(1 − f) uses outputs already computed, so the backward pass costs about the same as the forward one.
+> [!tip] In terms you already know
+> This is what loss.backward() computes for a 2-layer MLP with sigmoid units and squared-error loss, trained by SGD with batch size 1. Each δ is "∂E / ∂(net input of that unit)". The chain rule turns the output δ into hidden δ's, and the gradient for any weight is then δ × its input. Back-propagation is the delta rule of [[NN-U3-05 Delta Learning Rule]] applied layer by layer.
 
-**Where it breaks.** The error surface of a multilayer network has many valleys, so gradient descent can stop in a **local minimum**. Training can be slow, especially when sigmoids saturate and f′ becomes tiny, and the δ's shrink as they travel back. Results depend on the learning rate, the initial weights and the number of hidden units — the learning factors in the next note.
+### Watch one iteration with real numbers
+Input x = (0, 1), target t = 1, α = 0.25, binary sigmoid (Sivanandam's 2-2-1 example). **Blue** numbers flow forward, **red** error terms flow back.
+
+![[u3-07-worked-221.svg|760]]
+
+Three things to notice:
+- The output was 0.5227 when it should be 1, so δ = 0.1191 > 0: push the output **up**.
+- Z₁ gets more blame (0.0118) than Z₂ (0.0024) because its outgoing weight (0.4) is bigger than Z₂'s (0.1).
+- The error **shrinks** as it goes back (0.1191 → 0.0118), because each layer multiplies by a sigmoid slope of at most 0.25. With many layers this is the vanishing-gradient problem.
+
+After the update the output becomes **0.5363** (closer to 1), and the error E = ½(t − y)² falls from **0.1139** to **0.1075**. Repeating this for every pattern, epoch after epoch, is training.
 
 ---
 
-## Part B — 14-mark answer (about 7–8 pages)
+## Part 2 · The 14-mark answer
 
-> [!tip] Exam focus
-> **(a) Asked in the real papers:** GU Q7 "What is a Back-propagation Learning? Also explain Architecture of Back-propagation Networks." [14] · PU Q6(a) "Derive the weight update equations for the Backpropagation (BP) Learning Algorithm … using the generalized Delta rule and gradient descent on Mean Squared Error (MSE)." [8] · PU Q6(b) BPN architecture and data flow [6] (answered in [[NN-U3-08 Backpropagation Numerical and Learning Factors]] Part C).
-> **(b) Likely 14-mark variants and (c) what to write, in order:**
-> 1. *"What is back-propagation learning? Explain the architecture of BP networks."* (GU Q7) → §1 with Diagram 1, §2 with the notation table, §3 (Diagram 2 and every layer point), §4 with Diagram 3, the phase table and Steps 0–9, Diagram 5, then §7–§11. Worked full answer: [[GU T-11680 Units III-IV (Q6-Q9)]].
-> 2. *"Derive the weight-update equations of BP (generalised delta rule)."* (PU Q6a) → §2, notation, Diagram 2, §6 in full with Diagram 6 and the summary table, the "why the name" paragraph, then a one-line check from [[NN-U3-08 Backpropagation Numerical and Learning Factors]]; Part C of this note is the 7-mark version.
-> 3. *"Explain the BP training algorithm with a flowchart."* → §2, Diagram 2, §4 (all steps, Diagrams 3–4, testing), §5 flowchart, summary table from §6, §8.
-> 4. *"Why can a single-layer network not solve XOR? How does a BP network solve it?"* → §1 with Diagram 1, §2, Diagram 2, Diagram 3 with the phase table, §7 (universal approximation), §10 comparison table.
+> [!question] T-11680 Q7 · 14 marks
+> What is a Back-propagation Learning? Also explain Architecture of Back-propagation Networks.
 
-**Likely questions [predicted]:** "Explain the architecture and training algorithm of a back-propagation network with a flowchart." · "Derive the weight-update rules of the back-propagation algorithm (generalised delta rule)." · "Why is it called back-propagation? What are its three phases?" (The predicted ones are not from a paper.)
-
-**Asked in the real pre-university paper:** "Derive the weight update equations for the Backpropagation (BP) Learning Algorithm in a Multi-Layer Feedforward Network with one hidden layer using the generalized Delta rule and gradient descent on Mean Squared Error (MSE)." [Pre-University 21-11-2026, Q6(a), 8 marks] · "Explain the architectural configuration and data flow of a standard Backpropagation Network (BPN) …" [Pre-University 21-11-2026, Q6(b), 6 marks; full answer in [[NN-U3-08 Backpropagation Numerical and Learning Factors]] Part C].
-
-**Page plan (7–8 pages)**
-
-| Page | Write |
-|---|---|
-| 1 | Introduction (why BP was needed) · Diagram 1 (XOR: one line is not enough) · Definition (boxed) |
-| 2 | Notation table · Diagram 2 (architecture) · explanation of layers, weights, bias, activation |
-| 3 | Diagram 3 (the three phases of one training step) · phase table · training algorithm Steps 0–5 |
-| 4 | Steps 6–9 with formulas · Diagram 4 (early stopping graph) · testing algorithm |
-| 5 | Diagram 5 (flowchart of BP training) |
-| 6 | Derivation: output-layer weights · hidden-layer weights · Diagram 6 (errors sent back to a hidden unit) |
-| 7 | Sigmoid derivative · summary table of update equations · why "back-propagation" · characteristics |
-| 7½–8 | Merits/demerits table · applications · comparison table · conclusion |
+*Page plan (about 6–7 pages, 5 diagrams):* p1 §1–3 · p2 §4–5 · p3 §6–7 · p4 §8 · p5 §9–10 · p6 §11 · p7 §12–13.
 
 ### 1. Introduction
-- Single-layer networks (perceptron, Adaline) can only form **linear** decision boundaries; **Minsky & Papert (1969)** showed they cannot solve XOR, and interest in ANNs fell.
-- A network with a **hidden layer** of non-linear neurons can form curved boundaries and solve XOR — but there was no rule to set the hidden weights.
-- The difficulty is the **credit assignment problem**: the error is seen only at the output, so how much is each hidden weight responsible?
-- The answer — propagate the output errors backwards through the network with the chain rule — was described by Werbos (1974) and popularised by **Rumelhart, Hinton & Williams (1986)** as the **back-propagation** algorithm (the **generalised delta rule**).
-- Backpropagation networks (multilayer perceptrons) became the most widely used ANN for classification and prediction.
+The back-propagation learning algorithm is **one of the most important developments in neural networks** (Bryson and Ho 1969; Werbos 1974; LeCun 1985; Parker 1985; Rumelhart 1986). Single-layer networks (perceptron, Adaline) draw only one straight-line boundary and cannot solve XOR; a hidden layer can, but needs a way to train it. Back-propagation provides it. It is applied to **multilayer feed-forward networks** whose processing elements have **continuous, differentiable activation functions**; such networks are called **back-propagation networks (BPNs)**.
 
-> [!example] ✏️ Draw this — Diagram 1: why a hidden layer is needed (XOR)
-> *Label:* the four XOR points (○ = output 1, ● = output 0), lines L1 and L2, "no single line works".
-~~~
-   x₂
-    1 ┤  ○ (0,1)              ● (1,1)          ○ = output 1    ● = output 0
-      │        ╲                    ╲
-      │    L1    ╲              L2    ╲
-      │            ╲                    ╲
-    0 ┤  ● (0,0)     ╲        ○ (1,0)     ╲
-      └───┬──────────────────────┬──────────── x₁
-          0                      1
-   a single neuron draws ONE line: it cannot put both ○ on one side and both ● on the other.
-   hidden unit Z₁ draws L1, Z₂ draws L2; the output unit fires "between L1 and L2" → XOR
-~~~
-The hidden layer is what makes the boundary non-linear; backpropagation is what makes it possible to **train** the hidden weights.
-
-### 2. Definition (draw a box around it)
+### 2. Definition
 > [!note] Definition
-> A **back-propagation network (BPN)** is a **multilayer feedforward** network — an input layer, one or more hidden layers and an output layer — with continuous, differentiable activation functions (usually sigmoid), trained by the **back-propagation algorithm**: the input is propagated forward to produce an output, the output error is propagated **backward** layer by layer to compute an error term δ for every neuron, and every weight is updated by **gradient descent** on the total squared error. The learning rule is called the **generalised delta rule**.
+> A **back-propagation network** is a multilayer feed-forward network (input, hidden and output layers) with continuous, differentiable activation functions, trained by the **back-propagation algorithm**: the output error is propagated **backwards** to the hidden units and all weights are updated by **gradient descent** on the squared error (the **generalised delta rule**).
 
-**Notation (Sivanandam) — write it before the algorithm**
+### 3. Why it is needed and how training is organised (professor)
+- The error (target − actual) is easily measured at the **output layer**, but **at the hidden layers there is no direct information of the error**. BP computes a hidden-layer error from the output errors so that the output error is minimised.
+- Basic concept: the **gradient-descent method**, as in a perceptron with differentiable units; the **error is propagated back to the hidden units**.
+- Aim: balance **memorisation** (correct response to training patterns) and **generalisation** (sensible response to similar, new inputs).
+- Training has **three stages**: (1) feed-forward of the input pattern; (2) calculation and back-propagation of the error; (3) updation of weights. **Testing uses the feed-forward phase only.**
+- One hidden layer is sufficient (more may help). Training is very slow, but a trained network answers very rapidly.
 
-| Symbol | Meaning |
-|---|---|
-| x = (x₁ … xₙ) | input vector; t = (t₁ … tₘ) target vector |
-| vᵢⱼ, v₀ⱼ | weight from input i to hidden unit j; bias of hidden unit j |
-| wⱼₖ, w₀ₖ | weight from hidden unit j to output unit k; bias of output unit k |
-| z_inⱼ, zⱼ | net input and output of hidden unit j |
-| y_inₖ, yₖ | net input and output of output unit k |
-| δₖ, δⱼ | error terms of output unit k and hidden unit j |
-| α | learning rate (0 < α ≤ 1) |
+### 4. Architecture (Fig. 3-9) ✏️ Diagram 1
 
-### 3. Diagram 2 — Architecture of a back-propagation network
-> [!example] ✏️ Draw this in the exam
-> *Label:* input units X, hidden units Z, output units Y, weights vᵢⱼ and wⱼₖ, bias units 1 with v₀ⱼ and w₀ₖ, targets tₖ, the forward and backward arrows.
-~~~
-     INPUT LAYER              HIDDEN LAYER               OUTPUT LAYER
-     (n units)                (p units)                  (m units)
-                         1 ──(v₀ⱼ bias)            1 ──(w₀ₖ bias)
-                              │                          │
-   x₁ ──[X₁]──┬── v₁₁ ──────► [Z₁] ──┬──── w₁₁ ────────► [Y₁] ──► y₁   ◄── t₁
-              ╲ ╱  v₁ⱼ                ╲ ╱  w₁ₖ
-              ╱ ╲                     ╱ ╲
-   xᵢ ──[Xᵢ]──┼── vᵢⱼ ──────► [Zⱼ] ──┼──── wⱼₖ ────────► [Yₖ] ──► yₖ   ◄── tₖ
-              ╲ ╱                     ╲ ╱
-              ╱ ╲                     ╱ ╲
-   xₙ ──[Xₙ]──┴── vₙₚ ──────► [Zₚ] ──┴──── wₚₘ ────────► [Yₘ] ──► yₘ   ◄── tₘ
+![[u3-07-bpn-arch.svg|780]]
 
-   ═══════════► FEEDFORWARD: signals x → z → y
-   ◄═══════════ BACKPROPAGATION: errors δₖ (output) → δⱼ (hidden)
-~~~
-Explain under it (write as points):
-- **Input layer:** only distributes the inputs; no computation, no activation.
-- **Hidden layer:** each unit Zⱼ forms z_inⱼ = v₀ⱼ + Σ xᵢvᵢⱼ and outputs zⱼ = f(z_inⱼ); it extracts features that make the problem separable.
-- **Output layer:** each unit Yₖ forms y_inₖ = w₀ₖ + Σ zⱼwⱼₖ and outputs yₖ = f(y_inₖ).
-- **Bias units** (constant input 1) feed every hidden and output unit; their weights v₀ⱼ, w₀ₖ are learned like other weights.
-- **Fully connected, feedforward:** every unit connects to every unit of the next layer; no connections within a layer or backwards. The *errors* travel backwards only during training.
-- **Activation:** binary sigmoid f(x) = 1/(1 + e⁻ˣ), f′(x) = f(x)[1 − f(x)]; or bipolar sigmoid f(x) = 2/(1 + e⁻ˣ) − 1, f′(x) = ½[1 + f(x)][1 − f(x)]. It must be **continuous, differentiable and monotonically non-decreasing**.
+- **Input layer:** n units X₁ … Xₙ. **Hidden layer:** p units Z₁ … Zₚ. **Output layer:** m units Y₁ … Yₘ.
+- **Weights:** vᵢⱼ (input → hidden), wⱼₖ (hidden → output); every unit is connected to every unit of the next layer (fully connected, feed-forward only, no links within a layer).
+- **Biases:** hidden and output units have biases v₀ⱼ and w₀ₖ: connections from a unit whose activation is always **1**; they act as weights.
+- The figure shows the **feed-forward** direction; during back-propagation, error signals travel in the **reverse** direction.
+- Output can be **binary (0, 1) or bipolar (−1, +1)**; the activation must be **continuous, differentiable and monotonically non-decreasing**.
 
-### 4. Training algorithm (Sivanandam's steps, grouped into three phases)
-Each training pattern passes through the network three times: once forwards (signals), once backwards (error terms), and once to change the weights.
+### 5. Role of each layer
 
-> [!example] ✏️ Draw this — Diagram 3: the three phases of one training step
-> *Label:* Phase I (forward, x → z → y), the error t − y, Phase II (backward, δₖ → δⱼ), Phase III (updates of w and v).
-~~~
-   PHASE I   FEEDFORWARD     x ──► hidden zⱼ = f(z_inⱼ) ──► output yₖ = f(y_inₖ)
-                                                                  │
-                                                         error  tₖ − yₖ
-                                                                  ▼
-   PHASE II  BACKPROPAGATE   δⱼ = (Σₖ δₖwⱼₖ) f′(z_inⱼ) ◄── δₖ = (tₖ − yₖ) f′(y_inₖ)
-                                     │                            │
-                                     ▼                            ▼
-   PHASE III UPDATE          Δvᵢⱼ = α δⱼ xᵢ               Δwⱼₖ = α δₖ zⱼ
-   one pattern = Phase I + II + III ;  one epoch = all patterns
-~~~
+| Layer | Forward role | Backward role |
+|---|---|---|
+| Input X₁…Xₙ | Receives xᵢ and sends it to every hidden unit (identity activation) | None: no error term |
+| Hidden Z₁…Zₚ | z_inj = v₀ⱼ + Σ xᵢvᵢⱼ, zⱼ = f(z_inj); builds internal features; makes non-linear problems (XOR) solvable | Collects δ_inj = Σ δₖwⱼₖ; δⱼ = δ_inj f′(z_inj); updates vᵢⱼ, v₀ⱼ |
+| Output Y₁…Yₘ | y_ink = w₀ₖ + Σ zⱼwⱼₖ, yₖ = f(y_ink); the network's answer | Compares with tₖ; δₖ = (tₖ − yₖ) f′(y_ink); sends δₖ back; updates wⱼₖ, w₀ₖ |
+| Bias units "1" | Shift each unit's net input | Updated like weights: Δv₀ⱼ = αδⱼ, Δw₀ₖ = αδₖ |
 
-| Phase | Direction | What is computed | Key formulas |
+### 6. Terminology and activation (professor)
+- x = input training vector; t = target vector; α = learning rate.
+- **z_inj = v₀ⱼ + Σᵢ xᵢvᵢⱼ**, **zⱼ = f(z_inj)**; **y_ink = w₀ₖ + Σⱼ zⱼwⱼₖ**, **yₖ = f(y_ink)**.
+- **δₖ:** error-correction term for wⱼₖ, due to an error at output unit yₖ, back-propagated to the hidden units that feed yₖ.
+- **δⱼ:** error-correction term for vᵢⱼ, due to the back-propagation of error to hidden unit zⱼ.
+- Activation: **binary sigmoid** (0 to 1, f′ = λf(1 − f)) or **bipolar sigmoid** (−1 to +1, f′ = (λ/2)(1 + f)(1 − f)), chosen for (i) continuity, (ii) differentiability, (iii) non-decreasing monotony. The step function cannot be used: its derivative is 0 everywhere except at the jump.
+
+### 7. Training algorithm (professor's Steps 0–9)
+- **Step 0:** Initialise weights (small random values) and the learning rate α.
+- **Step 1:** Perform Steps 2–9 while the stopping condition is false.
+- **Step 2:** Perform Steps 3–8 for each training pair.
+
+*Phase I: feed-forward*
+- **Step 3:** Each input unit receives xᵢ and sends it to the hidden units.
+- **Step 4:** Each hidden unit: **z_inj = v₀ⱼ + Σᵢ xᵢvᵢⱼ**, **zⱼ = f(z_inj)**; sends zⱼ to the output units.
+- **Step 5:** Each output unit: **y_ink = w₀ₖ + Σⱼ zⱼwⱼₖ**, **yₖ = f(y_ink)**.
+
+*Phase II: back-propagation of error*
+- **Step 6:** Each output unit: **δₖ = (tₖ − yₖ) f′(y_ink)**; **Δwⱼₖ = α δₖ zⱼ**, **Δw₀ₖ = α δₖ**; send δₖ back to the hidden layer.
+- **Step 7:** Each hidden unit: **δ_inj = Σₖ δₖwⱼₖ**; **δⱼ = δ_inj f′(z_inj)**; **Δvᵢⱼ = α δⱼ xᵢ**, **Δv₀ⱼ = α δⱼ**.
+
+*Phase III: weight and bias updation*
+- **Step 8:** wⱼₖ(new) = wⱼₖ(old) + Δwⱼₖ; w₀ₖ(new) = w₀ₖ(old) + Δw₀ₖ; vᵢⱼ(new) = vᵢⱼ(old) + Δvᵢⱼ; v₀ⱼ(new) = v₀ⱼ(old) + Δv₀ⱼ. (All Δ's use the old weights.)
+- **Step 9:** Stop when a set **number of epochs** is reached or the **actual output equals the target**.
+
+### 8. Flowchart (Fig. 3-10) ✏️ Diagram 2
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Initialize weights to small random values; set α"]
+    B --> C{"For each training pair x : t"}
+    C -- "Yes" --> D["Receive xᵢ and send to hidden units"]
+    D --> E["z_inj = v₀ⱼ + Σ xᵢvᵢⱼ ; zⱼ = f(z_inj)"]
+    E --> F["y_ink = w₀ₖ + Σ zⱼwⱼₖ ; yₖ = f(y_ink)"]
+    F --> G["δₖ = (tₖ − yₖ) f′(y_ink)<br/>Δwⱼₖ = α δₖ zⱼ ; Δw₀ₖ = α δₖ"]
+    G --> H["δ_inj = Σ δₖ wⱼₖ ; δⱼ = δ_inj f′(z_inj)<br/>Δvᵢⱼ = α δⱼ xᵢ ; Δv₀ⱼ = α δⱼ"]
+    H --> I["Update: w(new) = w(old) + Δw ; v(new) = v(old) + Δv"]
+    I --> C
+    C -- "No (epoch over)" --> J{"Epochs reached or tₖ = yₖ ?"}
+    J -- "No" --> C
+    J -- "Yes" --> K(["Stop"])
+```
+
+(The scanned flowchart prints the output error term as "fₖ = (tₖ − yₖ) f′(y_ink)"; the algorithm text calls it δₖ. Write δₖ.)
+
+### 9. How the error propagates backward ✏️ Diagram 3
+Draw the forward/backward pair (Part 1).
+1. At each output unit the error (tₖ − yₖ) is known; multiplying by the slope f′(y_ink) gives δₖ.
+2. Each δₖ is sent back along the weight wⱼₖ. Hidden unit Zⱼ adds up what it receives, δ_inj = Σ δₖwⱼₖ: it is blamed in proportion to how strongly it fed each output.
+3. Multiplying by its own slope f′(z_inj) gives δⱼ, the "missing" hidden error.
+4. Each weight changes by α × (error term at its receiving end) × (signal at its sending end): Δwⱼₖ = αδₖzⱼ, Δvᵢⱼ = αδⱼxᵢ.
+
+### 10. Where the formulas come from: the generalised delta rule (asked in PU Q6(a); not derived in the professor's notes)
+Error for one pattern: **E = ½ Σₖ (tₖ − yₖ)²**; gradient descent: Δw = −α ∂E/∂w.
+- **Output weights** (chain E → yₖ → y_ink → wⱼₖ): ∂E/∂wⱼₖ = −(tₖ − yₖ) f′(y_ink) zⱼ = −δₖzⱼ ⇒ **Δwⱼₖ = α δₖ zⱼ**.
+- **Hidden weights:** vᵢⱼ affects E through zⱼ, which feeds **every** output, so sum over k: ∂E/∂vᵢⱼ = −[Σₖ δₖwⱼₖ] f′(z_inj) xᵢ = −δⱼxᵢ ⇒ **Δvᵢⱼ = α δⱼ xᵢ**.
+- **Biases:** the same with input 1.
+- **Binary sigmoid:** f′(x) = f(x)[1 − f(x)], so f′(y_ink) = yₖ(1 − yₖ) and f′(z_inj) = zⱼ(1 − zⱼ), computed from outputs already known.
+
+> [!success] Rule to remember
+> **Δw = α × δ (of the unit the weight feeds) × the input carried by the weight.**
+
+### 11. Worked numerical: one iteration of a 2-2-1 network ✏️ Diagram 4
+**Given:** x = [0, 1], t = 1, α = 0.25, binary sigmoid. v₁₁ = 0.6, v₂₁ = −0.1, v₀₁ = 0.3; v₁₂ = −0.3, v₂₂ = 0.4, v₀₂ = 0.5; w₁ = 0.4, w₂ = 0.1, w₀ = −0.2.
+
+| Phase | Quantity | Calculation | Value |
 |---|---|---|---|
-| I Feedforward | Input → output | z_inⱼ, zⱼ, y_inₖ, yₖ | z_inⱼ = v₀ⱼ + Σ xᵢvᵢⱼ; yₖ = f(y_inₖ) |
-| II Backpropagation of error | Output → input | δₖ, δⱼ, all Δw and Δv | δₖ = (tₖ − yₖ) f′(y_inₖ); δⱼ = (Σ δₖwⱼₖ) f′(z_inⱼ) |
-| III Weight update | All layers at once | New w, w₀, v, v₀ | w ← w + Δw; v ← v + Δv |
-| Testing (after training) | Input → output | yₖ only | Phase I only, no δ |
+| I | z_in₁, z₁ | 0.3 + 0(0.6) + 1(−0.1) = 0.2 → f(0.2) | 0.5498 |
+| I | z_in₂, z₂ | 0.5 + 0(−0.3) + 1(0.4) = 0.9 → f(0.9) | 0.7109 |
+| I | y_in, y | −0.2 + 0.5498(0.4) + 0.7109(0.1) = 0.0910 → f | **0.5227** |
+| II | δₖ | (1 − 0.5227) × 0.5227 × 0.4773 | 0.1191 |
+| II | δ₁ | 0.1191 × 0.4 × 0.5498 × 0.4502 | 0.0118 |
+| II | δ₂ | 0.1191 × 0.1 × 0.7109 × 0.2891 | 0.0024 |
 
-**Step 0 — Initialise** weights and biases to small random values (e.g. −0.5 to 0.5); choose α.
-**Step 1 —** While the stopping condition is false, do Steps 2–9 (one epoch = all training pairs).
-**Step 2 —** For each training pair (x, t), do Steps 3–8.
+| Weight | Δ = α × δ × input | New value |
+|---|---|---|
+| w₁ | 0.25 × 0.1191 × 0.5498 = 0.0164 | **0.4164** |
+| w₂ | 0.25 × 0.1191 × 0.7109 = 0.0212 | **0.1212** |
+| w₀ | 0.25 × 0.1191 × 1 = 0.0298 | **−0.1702** |
+| v₁₁, v₁₂ | input x₁ = 0, so Δ = 0 | **0.6, −0.3** |
+| v₂₁ | 0.25 × 0.0118 × 1 = 0.0029 | **−0.0971** |
+| v₂₂ | 0.25 × 0.0024 × 1 = 0.0006 | **0.4006** |
+| v₀₁, v₀₂ | 0.0029, 0.0006 | **0.3029, 0.5006** |
 
-**Phase I — Feedforward**
-- **Step 3:** each input unit receives xᵢ and sends it to all hidden units.
-- **Step 4:** each hidden unit: **z_inⱼ = v₀ⱼ + Σᵢ xᵢ vᵢⱼ**, **zⱼ = f(z_inⱼ)**; send zⱼ to the output units.
-- **Step 5:** each output unit: **y_inₖ = w₀ₖ + Σⱼ zⱼ wⱼₖ**, **yₖ = f(y_inₖ)**.
+**Check:** a forward pass with the new weights gives **y = 0.5363** (was 0.5227), moving towards t = 1; E fell from 0.1139 to 0.1075. (All values recomputed in Python.)
+- v₁₁ and v₁₂ did not change because x₁ = 0: **a weight learns only when its input is active**.
+- δ₁ > δ₂ because w₁ (0.4) > w₂ (0.1): the hidden unit with the bigger outgoing weight takes more blame.
+- The hidden δ's are much smaller than δₖ: the error shrinks as it travels back (vanishing gradient in deep nets).
 
-**Phase II — Backpropagation of error**
-- **Step 6:** each output unit compares yₖ with its target:
-  **δₖ = (tₖ − yₖ) f′(y_inₖ)**
-  and computes its weight corrections **Δwⱼₖ = α δₖ zⱼ**, **Δw₀ₖ = α δₖ**; it sends δₖ back to the hidden layer.
-- **Step 7:** each hidden unit sums the δ's it receives, weighted by its outgoing weights:
-  **δ_inⱼ = Σₖ δₖ wⱼₖ**,  **δⱼ = δ_inⱼ f′(z_inⱼ)**
-  and computes **Δvᵢⱼ = α δⱼ xᵢ**, **Δv₀ⱼ = α δⱼ**.
-
-**Phase III — Weight and bias update**
-- **Step 8:** **wⱼₖ(new) = wⱼₖ(old) + Δwⱼₖ**, **w₀ₖ(new) = w₀ₖ(old) + Δw₀ₖ**; **vᵢⱼ(new) = vᵢⱼ(old) + Δvᵢⱼ**, **v₀ⱼ(new) = v₀ⱼ(old) + Δv₀ⱼ**.
-  (Note: δ_inⱼ in Step 7 uses the **old** wⱼₖ — update only after all δ's are computed.)
-- **Step 9 — Stopping condition:** stop when the total squared error E = ½ ΣΣ(tₖ − yₖ)² over the epoch falls below a tolerance, or after a fixed number of epochs, or when the error on a validation set starts to rise.
-
-> [!example] ✏️ Draw this — Diagram 4: stopping by validation error (early stopping)
-> *Label:* axes (E, epochs), training-error curve (keeps falling), validation-error curve (falls, then rises), the STOP point at its minimum.
-~~~
-   E
-    │●○
-    │  ●  ○                               ○ validation error (new data)
-    │    ●   ○                 ○   ○
-    │      ●    ○   ○   ○   ○              ← rising again: overfitting
-    │         ●                            ● training error keeps falling
-    │             ●    ●
-    │                      ●    ●    ●
-    └─────────────────┬────────────────────── epochs
-                STOP here (lowest validation error)
-~~~
-Training error alone always keeps falling, so it cannot tell when the network starts memorising the training set; the validation curve can.
-
-**Testing (application) algorithm:** initialise the trained weights; for each test input do **only Phase I** (Steps 3–5) and take yₖ (thresholded if a class is needed). No δ, no update.
-
-### 5. Diagram 5 — Flowchart of BP training
-> [!example] ✏️ Draw this in the exam
-> *Label:* initialise, take (x, t), the three phase boxes with their formulas, "last pair?", "E < tolerance?", STOP.
-~~~
-   ┌──────────────────────────────────────────┐
-   │ START: initialise v, w (small random), α  │
-   └─────────────────────┬────────────────────┘
-                         ▼
-   ┌──────────────────────────────────────────┐
-   │ Take next training pair (x, t)            │◄─────────────────────┐
-   └─────────────────────┬────────────────────┘                      │
-                         ▼                                           │
-   ┌──────────────────────────────────────────┐                      │
-   │ PHASE I  z_inⱼ = v₀ⱼ + Σ xᵢvᵢⱼ ; zⱼ = f()  │                      │
-   │          y_inₖ = w₀ₖ + Σ zⱼwⱼₖ ; yₖ = f()  │                      │
-   └─────────────────────┬────────────────────┘                      │
-                         ▼                                           │
-   ┌──────────────────────────────────────────┐                      │
-   │ PHASE II δₖ = (tₖ − yₖ) f′(y_inₖ)          │                      │
-   │          δⱼ = (Σₖ δₖwⱼₖ) f′(z_inⱼ)          │                      │
-   └─────────────────────┬────────────────────┘                      │
-                         ▼                                           │
-   ┌──────────────────────────────────────────┐                      │
-   │ PHASE III wⱼₖ += αδₖzⱼ ; w₀ₖ += αδₖ        │                      │
-   │           vᵢⱼ += αδⱼxᵢ ; v₀ⱼ += αδⱼ        │                      │
-   └─────────────────────┬────────────────────┘                      │
-                         ▼                                           │
-                ┌─────────────────┐   no                             │
-                │ last pair of    │──────────────────────────────────┤
-                │ the epoch?      │                                  │
-                └────────┬────────┘                                  │
-                         ▼ yes                                       │
-                ┌─────────────────┐   no                             │
-                │ E < tolerance?  │──────── next epoch ──────────────┘
-                └────────┬────────┘
-                         ▼ yes
-                       STOP  (use Phase I only for testing)
-~~~
-
-### 6. Derivation of the update rules (generalised delta rule)
-**Error for one pattern:** **E = ½ Σₖ (tₖ − yₖ)²**, with yₖ = f(y_inₖ), y_inₖ = w₀ₖ + Σⱼ zⱼwⱼₖ, zⱼ = f(z_inⱼ), z_inⱼ = v₀ⱼ + Σᵢ xᵢvᵢⱼ.
-**Gradient descent:** every weight moves by **Δ(weight) = −α ∂E/∂(weight)**.
-
-**(a) Hidden → output weights wⱼₖ.** wⱼₖ affects only yₖ, so by the chain rule E → yₖ → y_inₖ → wⱼₖ:
-- ∂E/∂yₖ = −(tₖ − yₖ)
-- ∂yₖ/∂y_inₖ = f′(y_inₖ)
-- ∂y_inₖ/∂wⱼₖ = zⱼ
-- ⇒ ∂E/∂wⱼₖ = −(tₖ − yₖ) f′(y_inₖ) zⱼ = **−δₖ zⱼ**, where **δₖ = (tₖ − yₖ) f′(y_inₖ)**
-- ⇒ **Δwⱼₖ = α δₖ zⱼ** (and for the bias, input 1: **Δw₀ₖ = α δₖ**). This is the ordinary delta rule for the output layer.
-
-**(b) Input → hidden weights vᵢⱼ.** vᵢⱼ affects zⱼ, and zⱼ affects **every** output y₁ … yₘ, so we must sum over k:
-- ∂E/∂vᵢⱼ = Σₖ (∂E/∂yₖ)(∂yₖ/∂y_inₖ)(∂y_inₖ/∂zⱼ) · (∂zⱼ/∂z_inⱼ)(∂z_inⱼ/∂vᵢⱼ)
-- = Σₖ [−(tₖ − yₖ) f′(y_inₖ)] wⱼₖ · f′(z_inⱼ) · xᵢ
-- = −[Σₖ δₖ wⱼₖ] f′(z_inⱼ) xᵢ = **−δⱼ xᵢ**, where **δⱼ = (Σₖ δₖ wⱼₖ) f′(z_inⱼ)**
-- ⇒ **Δvᵢⱼ = α δⱼ xᵢ** (bias: **Δv₀ⱼ = α δⱼ**).
-
-This is the answer to the **credit assignment problem**: a hidden unit has no target of its own, so its "error" is the sum of the output errors it contributed to, each weighted by the connection that carried its signal there, and scaled by its own slope f′(z_inⱼ).
-
-> [!example] ✏️ Draw this — Diagram 6: output errors sent back to one hidden unit
-> *Label:* hidden unit Zⱼ, the output δ's δ₁ … δₘ, the (old) weights wⱼ₁ … wⱼₘ, δ_inⱼ, δⱼ and the resulting Δvᵢⱼ.
-~~~
-                                   ◄── wⱼ₁ ─────── δ₁   (output unit Y₁)
-   [ Zⱼ ]   δ_inⱼ = Σₖ δₖ wⱼₖ      ◄── wⱼ₂ ─────── δ₂   (output unit Y₂)
-            δⱼ = δ_inⱼ · f′(z_inⱼ)  ◄── wⱼₘ ─────── δₘ   (output unit Yₘ)
-     │
-     ▼
-   Δvᵢⱼ = α δⱼ xᵢ   for every input xᵢ feeding Zⱼ
-   errors travel BACK along the same weights the signals used forward (old values of w)
-~~~
-
-**(c) Derivative of the binary sigmoid** (needed for numericals): f(x) = 1/(1 + e⁻ˣ) ⇒ f′(x) = e⁻ˣ/(1 + e⁻ˣ)² = f(x)[1 − f(x)]. So **f′(y_inₖ) = yₖ(1 − yₖ)** and **f′(z_inⱼ) = zⱼ(1 − zⱼ)** — computed from outputs already known.
-
-> [!success] Result — the generalised delta rule
-> For any weight: **Δw = α × δ (of the unit the weight feeds) × input carried by the weight**. Output units: δₖ = (tₖ − yₖ) f′(y_inₖ). Hidden units: δⱼ = (Σₖ δₖwⱼₖ) f′(z_inⱼ) — the errors of the next layer, sent back through the same weights. For more hidden layers, repeat (b) layer by layer.
-
-**Summary of the update equations (binary sigmoid)**
-
-| Layer | Error term δ | Weight update | Bias update |
-|---|---|---|---|
-| Output unit k | δₖ = (tₖ − yₖ) yₖ(1 − yₖ) | Δwⱼₖ = α δₖ zⱼ | Δw₀ₖ = α δₖ |
-| Hidden unit j | δⱼ = (Σₖ δₖ wⱼₖ) zⱼ(1 − zⱼ) | Δvᵢⱼ = α δⱼ xᵢ | Δv₀ⱼ = α δⱼ |
-| Any extra hidden layer | δ of the layer above, sent back through its weights, × own f′ | α × δ × input on the weight | α × δ |
-
-In the standard 2-2-1 numerical ([[NN-U3-08 Backpropagation Numerical and Learning Factors]]) one pass of these three phases raises the output from 0.5227 to 0.5363 for target 1: the error falls, as gradient descent promises.
-
-**Why the name "back-propagation":** the δ of a hidden unit is built from the δ's of the layer above, so the error terms are computed starting at the output and moving **backwards** towards the input — the reverse of the forward signal flow.
-
-### 7. Characteristics / properties
-1. **Multilayer, feedforward, fully connected**; at least one hidden layer.
-2. **Supervised**; uses targets only at the output layer.
-3. **Gradient descent** on total squared error; each phase is local (a unit needs only its inputs, its δ and its outgoing weights).
-4. **Differentiable activation** required (sigmoid); f′ is computed from the output.
-5. **Universal approximator:** one hidden layer with enough sigmoid units can approximate any continuous function to any accuracy (Cybenko/Hornik; Haykin ch. 4).
-6. **Iterative** — usually many epochs; result depends on α, initial weights, number of hidden units (see [[NN-U3-08 Backpropagation Numerical and Learning Factors]]).
-
-### 8. Merits and demerits (short; detailed in the next note)
+### 12. Characteristics, merits and demerits
+1. Multilayer, feed-forward, fully connected, at least one hidden layer.
+2. Supervised: targets are needed only at the output layer.
+3. Gradient descent on squared error; every computation is local to a unit.
+4. Iterative: many epochs; the result depends on α, initial weights and the number of hidden units ([[NN-U3-08 Backpropagation Learning Factors and Testing]]).
+5. Generalises: a well-trained BPN gives sensible outputs for new inputs.
 
 | Merits | Demerits |
 |---|---|
-| Solves non-linearly separable problems (XOR) | May get stuck in local minima |
-| General method for any number of layers | Slow convergence (many epochs) |
-| Simple, local computations; easy to implement | Sensitive to α, initial weights, architecture |
-| Learns continuous mappings (regression) as well as classes | Black box; can overfit |
+| Trains hidden layers: solves non-linear problems (XOR) | Training is slow (many epochs) |
+| Simple, local computations | Can get stuck in local minima or flat plateaus |
+| Fast recall once trained (feed-forward only) | Choice of α, hidden units, initial weights by trial |
+| Works for classification and function approximation | Error shrinks going back (slow early layers) |
 
-### 9. Applications
-- **Character and handwriting recognition** (e.g. postal codes).
-- **Speech recognition and synthesis** (e.g. NETtalk, text-to-speech).
-- **Prediction / forecasting:** load demand, stock prices, weather.
-- **Control and signal processing:** robot arm control, noise cancellation.
-- **Medical diagnosis and image compression** (auto-encoder BPNs).
+**Applications:** character and speech recognition, data compression, control, prediction and function approximation.
 
-### 10. Comparison: single-layer delta rule vs backpropagation (always include)
-
-| Basis | Delta rule (single layer) | Back-propagation |
-|---|---|---|
-| Layers trained | Output only | Output + all hidden layers |
-| Error term | δ = (t − y) f′(y_in) | δₖ as delta rule; δⱼ = (Σ δₖwⱼₖ) f′(z_inⱼ) |
-| Decision boundary | Linear | Non-linear (any shape) |
-| XOR | Cannot solve | Solves |
-| Error surface | Single minimum (linear unit) | Many local minima |
-| Computation | One phase | Three phases: forward, backward, update |
-
-### 11. Conclusion
-- A back-propagation network is a multilayer feedforward network with sigmoid units, trained by the generalised delta rule.
-- Each training step has three phases — feedforward, backpropagation of δ's, and weight update — and the update rules follow from the chain rule applied to E = ½Σ(t − y)².
-- By giving hidden units an error signal, it removed the single-layer limitation and made multilayer networks practical, at the cost of slow training and possible local minima.
+### 13. Conclusion
+Back-propagation learning trains a multilayer feed-forward network in three phases: feed-forward of the input, back-propagation of the error (δₖ = (tₖ − yₖ)f′(y_ink), δⱼ = Σ δₖwⱼₖ · f′(z_inj)) and weight updation (Δwⱼₖ = αδₖzⱼ, Δvᵢⱼ = αδⱼxᵢ). Its architecture is an input layer that distributes, a hidden layer that builds features and an output layer that answers, fully connected with biases and sigmoid units. Computing the missing hidden-layer error is what lets the hidden layer learn, so a BPN can solve problems no single-layer network can.
 
 ---
 
-## Part C — The 7-mark answer (about 3½–4 pages)
+## Part 3 · Shorter answers (built from Part 2)
 
-**Likely 7-mark question:** "Derive the weight update equations for the Backpropagation (BP) Learning Algorithm in a Multi-Layer Feedforward Network with one hidden layer using the generalized Delta rule and gradient descent on Mean Squared Error (MSE)." [Pre-University 21-11-2026, Q6(a), 8 marks]
-(In the paper this part carries 8 marks, so write the full 3½ pages. The paper writes **η** for the learning rate; Part B, following Sivanandam, writes α. Say this in one line at the top of your answer.)
+### 7 marks · T-11771 Q7(a): BP network with a neat diagram; architecture and role of each layer
+§1 (two lines), §2, §3 (first bullet), §4 (diagram + bullets), §5 table, §13.
 
-*Page plan: Page 1: introduction, definition, Diagram 1 with notation · Page 2: error function, gradient descent, output-layer derivation with Diagram 2 (chain for wⱼₖ) · Page 3: Diagram 3 (paths to the error), hidden-layer derivation, sigmoid derivative · Page 3½–4: summary table, one-iteration check, comparison, conclusion.*
+### 7 marks · T-11771 Q7(b): algorithm step by step; how the error propagates back; weight update
+§2, §6 (first three bullets), §7 (all steps), §8 (compact flowchart), §9 (diagram + four points), the "rule to remember" box, §13.
 
-### C1. Introduction
-A single-layer network can only draw a straight decision boundary, so it cannot solve XOR. A hidden layer solves this but creates the **credit-assignment problem**: the error is seen only at the output, and hidden neurons have no targets. Backpropagation answers it with the **chain rule**: the output error is sent backwards through the same weights to give every hidden neuron its own error term (Werbos 1974; Rumelhart, Hinton & Williams 1986).
+### 8 marks · PU Q6(a): derive the update equations
+§4 diagram, §6 terminology, §10 (all of it, with the chain written step by step), the binary-sigmoid derivative, and §11's δ table as the numerical illustration.
 
-### C2. Definition
-> [!note] Definition: Backpropagation (generalised delta rule)
-> **Backpropagation** is a supervised algorithm for multilayer feedforward networks with differentiable activations. It computes the output (forward pass), measures the squared error, propagates error terms **δ** backwards from the output layer to the hidden layer, and changes every weight by gradient descent: **Δw = −η ∂E/∂w = η × δ × (input carried by that weight)**.
+### 6 marks · PU Q6(b): configuration and data flow (+ learning rate, momentum, local minima)
+§4 diagram, §3 (three stages), §9, then learning rate, momentum and local minima from [[NN-U3-08 Backpropagation Learning Factors and Testing]] Part 3.
 
-### C3. Diagram 1: network and notation
-> [!example] ✏️ Draw this
-~~~
-   INPUT xᵢ (i = 1..n)     HIDDEN zⱼ (j = 1..p)      OUTPUT yₖ (k = 1..m)
-                        1 ─(v₀ⱼ)                  1 ─(w₀ₖ)
-    x₁ ──┐   vᵢⱼ        ┌──► z₁ ──┐    wⱼₖ       ┌──► y₁ ──► compare with t₁
-    xₙ ──┘              └──► zₚ ──┘              └──► yₘ ──► compare with tₘ
-   ═══════► forward: x → z → y        ◄═══════ backward: δₖ → δⱼ
-~~~
-z_inⱼ = v₀ⱼ + Σᵢ xᵢvᵢⱼ, zⱼ = f(z_inⱼ); y_inₖ = w₀ₖ + Σⱼ zⱼwⱼₖ, yₖ = f(y_inₖ); f = binary sigmoid; bias input = 1.
+### 2 marks · Likely: What is back-propagation learning?
+Back-propagation is a **supervised** algorithm for **multilayer feed-forward networks** with continuous, differentiable activations (binary or bipolar sigmoid), based on **gradient descent**. Training has three stages: (1) **feed-forward** the input; (2) compute the output error and **propagate it back** to the hidden units (δₖ = (tₖ − yₖ) f′(y_ink), δⱼ = Σ δₖwⱼₖ · f′(z_inj)); (3) **update** all weights and biases (Δwⱼₖ = αδₖzⱼ, Δvᵢⱼ = αδⱼxᵢ). Testing uses the feed-forward phase only. *Draw: forward x → z → y → compare with t; backward δₖ → δⱼ → Δv.*
 
-### C4. Error function and gradient descent
-For one pattern, **E = ½ Σₖ (tₖ − yₖ)²**. Squaring makes all errors positive and punishes large ones more; the ½ cancels the 2 on differentiating. Gradient descent moves each weight against its slope: **Δw = −η ∂E/∂w**. So the whole derivation is: find ∂E/∂w for each weight.
+### 2 marks · Likely: Why are sigmoid functions used in a BPN?
+The BPN needs f′ to compute δₖ and δⱼ, so the activation must have (i) **continuity**, (ii) **differentiability** and (iii) **non-decreasing monotony** (professor). The binary sigmoid (0 to 1, f′ = λf(1 − f)) and bipolar sigmoid (−1 to +1, f′ = (λ/2)(1 + f)(1 − f)) have all three, and their derivatives come from the output itself. A step function has zero derivative, so it cannot be used.
 
-### C5. Step 1: output-layer weights wⱼₖ
-wⱼₖ affects E along one path: wⱼₖ → y_inₖ → yₖ → E.
-
-| Factor | Value | Reason |
-|---|---|---|
-| ∂E/∂yₖ | −(tₖ − yₖ) | only the k-th term of E contains yₖ |
-| ∂yₖ/∂y_inₖ | f′(y_inₖ) | slope of the activation |
-| ∂y_inₖ/∂wⱼₖ | zⱼ | only the term zⱼwⱼₖ contains wⱼₖ |
-
-So ∂E/∂wⱼₖ = −(tₖ − yₖ) f′(y_inₖ) zⱼ. Define **δₖ = (tₖ − yₖ) f′(y_inₖ)**; then
-**Δwⱼₖ = η δₖ zⱼ** and **Δw₀ₖ = η δₖ**. This is the ordinary delta rule with inputs zⱼ.
-
-> [!example] ✏️ Draw this (Diagram 2: chain for an output weight)
-> *Label:* wⱼₖ → y_inₖ → yₖ → E with zⱼ, f′(y_inₖ), −(tₖ − yₖ) on the arrows.
-~~~
-   wⱼₖ ──(zⱼ)──► y_inₖ ──(f′(y_inₖ))──► yₖ ──(−(tₖ − yₖ))──► E = ½ Σ(tₖ − yₖ)²
-   ∂E/∂wⱼₖ = −(tₖ − yₖ) f′(y_inₖ) zⱼ = −δₖ zⱼ    ⇒   Δwⱼₖ = α δₖ zⱼ
-   (only ONE path: wⱼₖ reaches E through yₖ alone)
-~~~
-
-### C6. Step 2: hidden-layer weights vᵢⱼ
-> [!example] ✏️ Draw this (Diagram 3: paths from a hidden weight to the error)
-~~~
-                                  ┌──► y_in₁ → y₁ ──┐
-   vᵢⱼ ──► z_inⱼ ──► zⱼ ──────────┼──► y_in₂ → y₂ ──┼──► E = ½ Σ (tₖ − yₖ)²
-        (× xᵢ)   (f′(z_inⱼ))      └──► y_inₘ → yₘ ──┘
-   backward:  δⱼ = f′(z_inⱼ) · [ δ₁wⱼ₁ + δ₂wⱼ₂ + … + δₘwⱼₘ ]
-~~~
-zⱼ feeds every output unit, so the chain rule adds m paths:
-∂E/∂vᵢⱼ = Σₖ [−(tₖ − yₖ) f′(y_inₖ)] · wⱼₖ · f′(z_inⱼ) · xᵢ = −[Σₖ δₖwⱼₖ] f′(z_inⱼ) xᵢ.
-Define **δⱼ = f′(z_inⱼ) Σₖ δₖ wⱼₖ** (output errors sent back through the same weights); then
-**Δvᵢⱼ = η δⱼ xᵢ** and **Δv₀ⱼ = η δⱼ**.
-
-### C7. Step 3: derivative of the binary sigmoid
-f(x) = 1/(1 + e⁻ˣ) ⇒ f′(x) = e⁻ˣ/(1 + e⁻ˣ)² = **f(x)[1 − f(x)]**, so δₖ = (tₖ − yₖ)yₖ(1 − yₖ) and δⱼ = zⱼ(1 − zⱼ)Σₖ δₖwⱼₖ, computed from outputs already found.
-
-### C8. Final update equations (box this)
-
-| Layer | Error term | Weight change | Bias change |
-|---|---|---|---|
-| Output | δₖ = (tₖ − yₖ) f′(y_inₖ) | Δwⱼₖ = η δₖ zⱼ | Δw₀ₖ = η δₖ |
-| Hidden | δⱼ = f′(z_inⱼ) Σₖ δₖwⱼₖ | Δvᵢⱼ = η δⱼ xᵢ | Δv₀ⱼ = η δⱼ |
-
-Compute all δ's with the **old** weights, then update every weight.
-
-### C9. Check on the standard 2-2-1 example
-x = [0, 1], t = 1, η = 0.25: forward pass gives y = 0.5227; δₖ = (1 − 0.5227)(0.5227)(0.4773) = 0.1191; δ₁ = 0.5498 × 0.4502 × (0.1191 × 0.4) = 0.0118. Then w₁ = 0.4 + 0.25 × 0.1191 × 0.5498 = **0.4164** and v₂₁ = −0.1 + 0.25 × 0.0118 × 1 = **−0.0971**. All new weights: w₁ = 0.4164, w₂ = 0.1212, w₀ = −0.1702; v₁₁ = 0.6 and v₁₂ = −0.3 (unchanged, because x₁ = 0); v₂₁ = −0.0971, v₂₂ = 0.4006, v₀₁ = 0.3029, v₀₂ = 0.5006. With these, y = **0.5363** and E falls from 0.1139 to 0.1075: the derived rule lowers the error.
-
-**Properties of the derived rule (write as points).**
-1. **Local:** each weight needs only its own input, the δ of the unit it feeds and, for hidden units, the outgoing weights.
-2. **Same form at every layer** (η × δ × input), so it extends to any number of hidden layers by repeating Step 2.
-3. **Errors shrink backwards:** each layer multiplies δ by f′ ≤ 0.25, as seen above (0.1191 at the output, 0.0118 one layer back).
-4. **A weight learns only when its input is active:** v₁₁ and v₁₂ did not change because x₁ = 0.
-5. **With momentum α:** Δw(t + 1) = ηδz + αΔw(t), the same rule plus a fraction of the last change.
-
-| Basis | Delta rule (single layer) | Generalised delta rule |
-|---|---|---|
-| Layers trained | Output only | Output and hidden |
-| Error term | δ = (t − y)f′(y_in) | adds δⱼ = f′(z_inⱼ)Σδₖwⱼₖ |
-| Boundary | Linear | Non-linear (solves XOR) |
-| Error surface | One minimum (linear unit) | Many local minima |
-
-### C10. Conclusion
-The chain rule on E = ½Σ(tₖ − yₖ)² gives Δwⱼₖ = ηδₖzⱼ for output weights and Δvᵢⱼ = ηδⱼxᵢ for hidden weights, with δⱼ built from the output δ's sent backwards. Every weight follows one pattern, η × δ × input, so the rule extends to any number of layers.
+> [!tip] Remember
+> - BPN = multilayer feed-forward + continuous differentiable f + gradient descent; error propagated back to the hidden units.
+> - Problem solved: **no direct error at the hidden layers**.
+> - Three phases: **feed-forward → back-propagation of error → weight and bias updation**; testing = feed-forward only.
+> - **δₖ = (tₖ − yₖ) f′(y_ink)** · **δ_inj = Σ δₖwⱼₖ** · **δⱼ = δ_inj f′(z_inj)** · **Δwⱼₖ = αδₖzⱼ** · **Δvᵢⱼ = αδⱼxᵢ**.
+> - Worked 2-2-1: y 0.5227 → 0.5363 after one iteration; δₖ = 0.1191, δ₁ = 0.0118, δ₂ = 0.0024.
 
 ---
-
-## Part D — 2-mark answers (each fills one page)
-Formula for every 2-marker (about 200–250 words, one page): **definition (2–3 lines) → explanation (4–6 lines) → small diagram or table → 3–4 key points → one example → one-line conclusion.**
-
-### (a) Why is it called back-propagation?
-**Definition.** The algorithm is called **back-propagation** because the **error** computed at the output layer is **propagated backwards**, layer by layer, through the same weights, to give every hidden neuron its own error term δ, which is then used to update its weights.
-
-**Explanation.** In a multilayer network only the output neurons have targets, so only they can compute an error directly. A hidden neuron's share of the blame depends on how strongly it is connected to output neurons that erred. The chain rule gives exactly this: δⱼ = f′(z_inⱼ) Σₖ δₖwⱼₖ. Signals flow forward during recall, but during training the error terms flow in the opposite direction, from output to input.
-
-~~~
-   forward:   x ──► hidden z ──► output y ──► compare with t
-   backward:  Δv ◄── δⱼ ◄────── δₖ ◄──────── error (t − y)
-~~~
-
-**Key points.**
-- It solves the **credit-assignment problem** for hidden neurons.
-- The backward pass uses the same weights wⱼₖ as the forward pass.
-- It is gradient descent on E = ½Σ(t − y)², computed efficiently layer by layer.
-- Proposed by Werbos (1974), popularised by Rumelhart, Hinton and Williams (1986).
-
-**Example.** In the 2-2-1 net, δₖ = 0.1191 at the output is sent back through w₁ = 0.4 and w₂ = 0.1, giving δ₁ = 0.0118 and δ₂ = 0.0024 for the hidden units.
-
-**Conclusion.** The name describes the backward flow of error terms during training.
-
-### (b) What are the three phases of BP training?
-**Definition.** Each training step of a back-propagation network has three phases: **(I) feedforward** of the input, **(II) back-propagation of the error** terms δ, and **(III) weight and bias update**.
-
-**Explanation.** In Phase I the input passes through the hidden layer to the output, giving zⱼ and yₖ. In Phase II the output error terms δₖ = (tₖ − yₖ)f′(y_inₖ) are computed and sent back to give δⱼ = f′(z_inⱼ)Σₖ δₖwⱼₖ. In Phase III every weight changes by α × δ × input. All δ's are computed with the old weights before any weight is changed.
-
-| Phase | Computes | Formula |
-|---|---|---|
-| I Feedforward | zⱼ, yₖ | zⱼ = f(v₀ⱼ + Σxᵢvᵢⱼ), yₖ = f(w₀ₖ + Σzⱼwⱼₖ) |
-| II Backpropagation | δₖ, δⱼ | δₖ = (tₖ − yₖ)f′(y_inₖ); δⱼ = f′(z_inⱼ)Σδₖwⱼₖ |
-| III Update | new w, v | Δwⱼₖ = αδₖzⱼ; Δvᵢⱼ = αδⱼxᵢ |
-
-**Key points.**
-- Testing uses Phase I only; there is no δ and no update.
-- One epoch applies the three phases to every training pair.
-- Training stops when the total error is below a tolerance or the validation error rises.
-
-**Example.** 2-2-1 net, x = [0, 1], t = 1, α = 0.25: Phase I gives y = 0.5227, Phase II gives δₖ = 0.1191, Phase III gives w₁ = 0.4164; the next forward pass gives y = 0.5363.
-
-**Conclusion.** Forward, backward, update: three phases repeated until the error is small.
-
-### (c) State the generalised delta rule.
-**Definition.** The **generalised delta rule** is the back-propagation weight-update rule: every weight changes by **Δw = α · δ · (input carried by that weight)**, where δ is the error term of the neuron the weight feeds.
-
-**Explanation.** For an output neuron δₖ = (tₖ − yₖ) f′(y_inₖ), which is the ordinary delta rule. For a hidden neuron there is no target, so its δ is built from the δ's of the layer above, sent back through the connecting weights: δⱼ = f′(z_inⱼ) Σₖ δₖwⱼₖ. "Generalised" means the same delta rule now works for hidden layers too.
-
-| Weight | Update |
-|---|---|
-| Hidden → output wⱼₖ | Δwⱼₖ = α δₖ zⱼ |
-| Output bias w₀ₖ | Δw₀ₖ = α δₖ |
-| Input → hidden vᵢⱼ | Δvᵢⱼ = α δⱼ xᵢ |
-| Hidden bias v₀ⱼ | Δv₀ⱼ = α δⱼ |
-
-**Key points.**
-- For the binary sigmoid f′ = f(1 − f), computed from the output already found.
-- Derived by the chain rule from E = ½Σ(tₖ − yₖ)², so each step is gradient descent.
-- The same form holds for any number of hidden layers: repeat the hidden-layer formula layer by layer.
-- All δ's are computed with the **old** weights; only then are the weights changed.
-- With momentum μ it becomes Δw(t + 1) = αδ·input + μΔw(t).
-
-**Example.** w₁ = 0.4 + 0.25 × 0.1191 × 0.5498 = 0.4164; v₂₁ = −0.1 + 0.25 × 0.0118 × 1 = −0.0971.
-
-**Conclusion.** One rule, α × δ × input, trains every layer of the network.
-
----
-
-## How to stretch any point in the exam
-For every bullet, write three things: **what it is** (1 line) → **why it happens / how it works** (1 line) → **an example** (1 line). Need (XOR) + definition + notation + architecture + 9-step algorithm + flowchart + two-part derivation + table fills 7–8 pages for a 14-marker.
-
-## Check your understanding
-1. Why must δ_inⱼ be computed with the old wⱼₖ rather than the updated ones?
-   *Hint:* The gradient is taken at one point on the error surface.
-2. Why would a step (hard-limit) activation make backpropagation impossible?
-   *Hint:* Look at the f′ factor in both δ formulas.
-3. If all hidden weights start equal, why do the hidden units never become different?
-   *Hint:* Compare their z values and δ values on every pattern.
-
-> [!tip] Remember (last-minute)
-> - BPN = multilayer feedforward + sigmoid + generalised delta rule (Rumelhart, Hinton & Williams 1986).
-> - Phase I: z = f(v₀ + Σxv), y = f(w₀ + Σzw). Phase II: **δₖ = (t − y)f′(y_in)**, **δⱼ = (Σδₖwⱼₖ)f′(z_in)**. Phase III: **Δw = αδ × input**.
-> - Binary sigmoid f′ = f(1 − f); bipolar f′ = ½(1 + f)(1 − f).
-> - Derivation: chain rule E → y → y_in → w; for v, sum over all outputs k.
-> - Testing = Phase I only. Use old weights for δ_in, then update.
-
----
-Previous: [[NN-U3-06 Competitive Learning Rule]] · Next: [[NN-U3-08 Backpropagation Numerical and Learning Factors]] · [[NN-U3 - Quick Revision]]
+Previous: [[NN-U3-06 Competitive Learning Rule]] · Next: [[NN-U3-08 Backpropagation Learning Factors and Testing]] · [[NN-U3 - Quick Revision]] · [[NN - Home]]

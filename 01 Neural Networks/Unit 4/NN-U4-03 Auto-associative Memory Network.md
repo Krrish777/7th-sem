@@ -5,503 +5,204 @@ unit: 4
 syllabus_topics:
   - "Associative Memory Networks: Auto associative and Hetero associative memory and their architecture"
   - "Training (insertion) and testing (Retrieval) algorithm using Hebb rule and Outer Product rule"
-priority: "P1 — very high"
+priority: "P1 — asked in both GU papers"
 past_paper_count: 3
+prof_notes: "Unit IV pp. 5–7"
+layout: "understand → 14-mark answer → shorter answers (2026-12-14)"
 tags:
   - "exam"
   - "7th-sem"
   - "neural-networks"
 ---
 
-# Unit IV · Topic 3: Auto-associative Memory Network (exam-answer format)
+# Unit 4 · Topic 3: Autoassociative Memory Network
 
-*[outside prof's notes]: Sivanandam & Deepa ch. 4 (auto-associative memory network: architecture, training and testing algorithms, example; iterative auto-associative net), Fausett ch. 3 (autoassociative net, zero diagonal), Zurada ch. 6 (autoassociative memory)* · [[NN-U4 - Quick Revision]] · [[NN - Home]]
+> [!danger] ⭐ P1. Asked in all three papers
+> **T-11771 (2025):** Q8(a) architecture, training (insertion) and testing (retrieval) with the Hebb rule [7] · Q1(g) define + one application [2]. **T-11680 Q9(b) [7]:** mathematical model of an auto-associative network. **Pre-University:** Q8(a) W for S = [1, −1, 1, −1], test missing and mistaken data [7] · Q1(f) auto vs hetero [2].
+> Paper map: [[NN - Exam Analysis and Priorities]] · Unit sheet: [[NN-U4 - Quick Revision]]
 
-> [!danger] ⭐ PRIORITY 1: asked in the real GU university paper as a long answer, or in both papers. Study this first and write it at full length.
-> Asked in (GU = university paper T-11680, PU = pre-university 21-11-2026):
-> - GU Q9(b) Mathematical model of an auto-associative memory network [7]
-> - PU Q8(a) Auto-associative net, outer product, missing and mistaken data [7]
-> - PU Q1(f) Auto vs hetero [2]
-> Full analysis: [[NN - Exam Analysis and Priorities]]
-
-**How to use this note.** Part A explains the mechanism in plain words — read it first. Part B is the **14-mark answer**, written heading by heading in the order you write it in the exam; every bullet is one point to **expand into 2–3 lines** (say what it is → why → an example). Part C is a **standalone 7-mark answer** (3½–4 pages) you can write without looking at Part B. Part D gives **2-mark answers that fill one page each**. Check your understanding before the last-minute list.
+**Builds on:** [[NN-U4-01 Associative Memory and Its Types]] (what an associative memory is) and [[NN-U4-02 Hebb Rule and Outer Product Training]] (how W is built). **Continues in:** [[NN-U4-05 Storage Capacity and Testing with Missing and Mistaken Data]] (testing S with missing and mistaken data; capacity).
 
 ---
 
-## Part A — Understand it
-**Builds on:** [[NN-U4-01 Associative Memory and Its Types]] · [[NN-U4-02 Hebb Rule and Outer Product Training]]
+## Part 1 · Understand it first
 
-**The problem.** We often receive a pattern that is damaged — a smudged character, a partly hidden image, a corrupted code word — and want the clean version we already know. We need a network that, given any noisy or incomplete version of a stored pattern, returns the stored pattern itself.
+### The problem
+You have stored some clean patterns (say, letters on a grid). Later you get a **smudged or half-missing** copy. You want the clean one back. An autoassociative net does this: it is trained to map every pattern **to itself** (s : s), so on recall it "pulls" a nearby input onto the stored pattern.
 
-**The core idea.** Store each pattern **with itself**: the training pairs are s : s. Then the network's job is to reproduce its input — but because the weights hold only the stored patterns, what it reproduces is the nearest stored pattern, not the noise. This is an **auto-associative** memory; input and output have the same size n.
+### How it works in two lines
+- **Store:** W = Σₚ sᵀ(p) s(p) (the outer-product / Hebb rule with t = s). W is n × n and **symmetric**; entry wᵢⱼ = Σ sᵢsⱼ says "units i and j usually agree (+) or disagree (−)".
+- **Recall:** y = f(xW). Each output unit j collects **votes** from every input unit: "you should be the same sign as me" (or opposite) weighted by wᵢⱼ. The majority wins.
 
-**How it works inside.** Training is the outer-product rule with t = s: **W = Σₚ sᵀ(p)s(p)**, an n × n symmetric matrix. Each entry wᵢⱼ = sᵢsⱼ says whether units i and j should agree (+) or disagree (−). Recall computes y_in = xW and applies a bipolar step. Each output unit j collects "votes" from every input unit i: wᵢⱼxᵢ is +1 when xᵢ agrees with the stored pattern's opinion about unit j. A missing input (0) gives no vote; a wrong input gives a wrong vote. As long as correct votes outnumber wrong ones, every unit comes out right.
+### The key equation (why noise is tolerated)
+Because W = Σ sᵀs, the net input is **xW = Σₚ (x·s(p)) s(p)**: each stored pattern comes back **scaled by its overlap with the input**. With one stored pattern, xW = (x·s)·s, so the output is s whenever **x·s > 0**: whenever the input agrees with s in more places than it disagrees. Each missing value (0) costs 1 vote; each mistaken value costs 2.
 
-**Why it works.** For a single stored pattern s with n bipolar components, sW = (s·s)s = n·s: the input gets n votes for each correct component. A test vector with a few missing or flipped entries still has more agreement than disagreement with s, so x·s stays positive and xW = (x·s)s points the same way as s. The diagonal wᵢᵢ = 1 lets a unit vote for itself; it is often set to 0 so the network is pushed by the other units, which matters when several patterns are stored.
+![[u4-03-recall.svg|720]]
 
-**Where it breaks.** When half the components are wrong, the votes cancel (x·s = 0) and nothing can be decided. With several stored patterns, similar patterns add crosstalk and the net can recall a wrong or never-stored (spurious) pattern. A one-pass net may also leave some units wrong; the **iterative** version feeds the output back until it stops changing.
+*(Real computation for s = [1, 1, 1, −1].)*
+
+> [!tip] In terms you already know
+> It is **pattern completion / denoising** with a one-shot, closed-form weight matrix: a tiny ancestor of Hopfield networks and of the denoising-autoencoder idea, but with no training loop. Setting the **diagonal to zero** stops each unit from simply voting for its own current value, so the answer comes from the *other* units, which is what makes it correct noise. That matters most when the net is run iteratively.
+
+### Limit
+Store too many patterns, or similar ones, and the other patterns' terms (crosstalk) outvote the right one ([[NN-U4-05 Storage Capacity and Testing with Missing and Mistaken Data]]).
 
 ---
 
-## Part B — 14-mark answer (about 7–8 pages)
+## Part 2 · The 14-mark answer
 
-> [!tip] Exam focus
-> **(a) Asked in the real papers:** GU Q9(b) "Explain the mathematical model of an Auto-associative Memory Network." [7] · PU Q8(a) store S = [1, −1, 1, −1] by the outer-product rule and test missing and mistaken data [7] · PU Q1(f) auto vs hetero [2].
-> **(b) Likely 14-mark variants and (c) what to write, in order:**
-> 1. *"Explain the architecture, training and testing algorithms of an auto-associative network."* → the whole of Part B, §1–§12.
-> 2. *"Explain the mathematical model of an auto-associative memory"* (GU Q9b asked it for 7; as a 14-marker) → §1, §2, Diagram 1, §5A in full with Diagram 4 and the model table, §6 with the margin table and Diagram 6, §7 (energy), §8. As a 7-mark half (GU Q9 is split 7 + 7): Part C of this note, and Part C of [[NN-U4-04 Hetero-associative Memory Network]] for Q9(a). Worked full answer: [[GU T-11680 Units III-IV (Q6-Q9)]].
-> 3. *"Store the given pattern and test it with missing and mistaken data."* (PU Q8a) → §2, Diagram 1, §4, §5, §6 (W, testing table, margin table), §5A point 4 for the rule; Part C has the PU numbers.
-> 4. *"Differentiate auto- and hetero-associative networks with an example."* → §2, Diagram 1, §6 (one test), §11 table, then §6 of [[NN-U4-04 Hetero-associative Memory Network]].
+> [!question] Typical long form (T-11771 Q8(a) auto part + T-11680 Q9(b), expanded)
+> Explain the autoassociative memory network: theory, architecture, training (insertion) and testing (retrieval) algorithms using the Hebb rule, and its mathematical model, with an example.
 
-**Likely questions [predicted]:** "Explain the architecture, training and testing algorithm of an auto-associative memory network." · "Train an auto-associative network to store [1 1 1 −1] and test it with the same vector and with one missing and one mistaken entry." (The predicted ones are not from a paper.)
-
-**Asked in the real pre-university paper:** "Explain Auto-Associative Memory Networks. Construct the weight matrix W for storing the bipolar pattern S = [1, −1, 1, −1] using the Outer Product Rule. Test the network's error-correction and recall capability with: (i) Missing data: S_test = [1, 0, 1, −1], (ii) Mistaken/corrupted data: S_test = [−1, −1, 1, −1]." [Pre-University 21-11-2026, Q8(a), 7 marks] · "Define Auto-associative memory and distinguish it from Hetero-associative memory." [Pre-University 21-11-2026, Q1(f), 2 marks].
-
-**Page plan (7–8 pages)**
-
-| Page | Write |
-|---|---|
-| 1 | Introduction · Definition (boxed) · Diagram 1 (architecture) with points |
-| 2 | Training algorithm · Diagram 2 (training flowchart) · testing algorithm · Diagram 3 (testing flowchart) |
-| 3 | Mathematical model: storage, recall, one pattern, missing and mistaken entries · Diagram 4 (signal + crosstalk) |
-| 4 | Several patterns, zero diagonal, energy · model summary table |
-| 5 | Worked numerical: Diagram 5 (W = sᵀs) · testing table · zero-diagonal table |
-| 6 | Margin table (0–2 errors) · Diagram 6 (margin bars) · two stored patterns table |
-| 7 | Iterative auto-associative net: Diagram 7 · characteristics · advantages/limitations |
-| 7½–8 | Applications · auto vs hetero table · conclusion |
+*Page plan (about 6 pages, 5 diagrams):* p1 §1–3 · p2 §4 · p3 §5–6 · p4 §7 · p5 §8 · p6 §9–11.
 
 ### 1. Introduction
-An auto-associative memory is the simplest associative memory: it stores a set of patterns and recalls the complete, correct pattern when given a partial or noisy version of it. The input and output layers have the same number of units, and each pattern is associated with itself. It is a single-layer feedforward network, trained in one pass by the Hebb (outer-product) rule, and it is used mainly for **pattern completion** and **noise removal**.
+An autoassociative memory stores each pattern with **itself**. Its job is pattern completion and noise removal: given a missing or corrupted version of a stored pattern, it returns the clean pattern. It is a single-layer net trained in one pass by the Hebb or outer products rule.
 
-### 2. Definition (draw a box around it)
+### 2. Theory and definition (professor, p. 5)
 > [!note] Definition
-> An **auto-associative memory network** is a single-layer feedforward associative memory in which the training input and target output vectors are the **same** (s : s). Its n × n weight matrix is formed by the outer-product rule **W = Σₚ sᵀ(p) s(p)**, and recall is **y = f(xW)**. It returns the stored pattern closest to a noisy or incomplete input.
+> In an **autoassociative neural net**, the **training input and the target output vectors are the same**. The determination of weights of the association net is called **storing of vectors**.
 
-### 3. Diagram 1 — Architecture
-> [!example] ✏️ Draw this in the exam
-> *Label:* n input units X, n output units Y, weights wᵢⱼ (n × n, symmetric), "output = stored pattern".
-~~~
-      INPUT LAYER                           OUTPUT LAYER
-   x₁ ──[X₁]──┬─────── w₁₁ ───────────────► [Y₁] ──► y₁
-              │╲      w₁₂
-              │ ╲─────────────────────────► [Y₂] ──► y₂
-   x₂ ──[X₂]──┼──╲──── wᵢⱼ ────────────────► ⋮
-              │   ╲
-   xₙ ──[Xₙ]──┴────────── wₙₙ ─────────────► [Yₙ] ──► yₙ
-   n input units, n output units, every Xᵢ connected to every Yⱼ
-   W is n × n and symmetric (wᵢⱼ = wⱼᵢ); output pattern = stored input pattern
-~~~
-Points under the diagram: input and output layers have the same size; full connection; weights symmetric; bipolar step activation at the outputs.
+- This type of memory net needs **suppression of the output noise** at the memory output.
+- Stored vectors can be **retrieved from distorted (noisy) input** if the input is **sufficiently similar** to them. The net's performance is its **ability to reproduce a stored pattern from a noisy input**.
+- The **weights on the diagonal can be set to zero**: an **autoassociative net with no self-connection**. It **improves the net's ability to generalise** (or increases biological plausibility), and is more suited to **iterative nets** and when the **delta rule** is used.
 
-### 4. Training algorithm (Hebb / outer-product rule)
-- **Step 0:** initialise all weights to zero, wᵢⱼ = 0 (i, j = 1 … n).
-- **Step 1:** for each vector s to be stored, do Steps 2–4.
-- **Step 2:** set input activations xᵢ = sᵢ.
-- **Step 3:** set output activations yⱼ = sⱼ.
-- **Step 4:** update weights **wᵢⱼ(new) = wᵢⱼ(old) + xᵢyⱼ**.
-Equivalent matrix form: **W = Σₚ sᵀ(p) s(p)**. Optionally set **wᵢᵢ = 0** (zero diagonal) after training.
+### 3. Architecture (Fig. 4-3) ✏️ Diagram 1
 
-> [!example] ✏️ Draw this — Diagram 2: training flowchart
-> *Label:* W = 0, next vector s, x = s and y = s, wᵢⱼ += xᵢyⱼ, "last vector?", optional zero diagonal.
-~~~
-   START: wᵢⱼ = 0 (i, j = 1 … n)
-                 │
-                 ▼
-   ┌──► take next vector s to store
-   │             │
-   │             ▼
-   │    xᵢ = sᵢ ;  yⱼ = sⱼ   (input = target)
-   │             │
-   │             ▼
-   │    wᵢⱼ ← wᵢⱼ + xᵢ yⱼ   (all i, j)
-   │   no        ▼
-   └─────── last vector?
-                 │ yes
-                 ▼
-   (optional) set wᵢᵢ = 0  ──►  STOP: W = Σ sᵀ(p) s(p)
-~~~
+![[u4-03-auto-arch.svg|560]]
 
-### 5. Testing algorithm
-- **Step 0:** use the weights from training.
-- **Step 1:** for each test vector x, do Steps 2–4.
-- **Step 2:** set input activations to x.
-- **Step 3:** compute **y_inⱼ = Σᵢ xᵢwᵢⱼ** for j = 1 … n.
-- **Step 4:** apply the bipolar step **yⱼ = +1 if y_inⱼ > 0, −1 if y_inⱼ < 0**; y_inⱼ = 0 is **undecided** (no recall for that unit).
-- The input is **recognised** if y equals the stored vector.
+- **Input layer: n units; output layer: n units** (the same number), connected through **weighted interconnections** wᵢⱼ; every Xᵢ is joined to every Yⱼ.
+- Training input and target output vectors are the same; the input and output vectors are **perfectly correlated component by component**.
+- One layer of weights; W is n × n.
 
-> [!example] ✏️ Draw this — Diagram 3: testing flowchart
-> *Label:* test x (0 = missing, flipped sign = mistake), y_in = xW, bipolar step, "y = stored s?".
-~~~
-   START: W from training
-                 │
-                 ▼
-   ┌──► take test vector x   (missing entry = 0, mistaken entry = sign flipped)
-   │             │
-   │             ▼
-   │    y_inⱼ = Σᵢ xᵢ wᵢⱼ   (j = 1 … n)
-   │             │
-   │             ▼
-   │    yⱼ = +1 if y_inⱼ > 0 ;  −1 if y_inⱼ < 0 ;  0 = undecided
-   │             │
-   │             ▼
-   │    y = a stored s ?  ── yes ──► recognised ;  no ──► not recognised
-   │   no        ▼
-   └─────── last test vector?  ── yes ──► STOP
-~~~
+### 4. Training flowchart (Fig. 4-4) ✏️ Diagram 2
 
-**Missing and mistaken components:** a missing (unknown) component is entered as **0**; a mistaken one has its **sign flipped**. The systematic test of both is in [[NN-U4-05 Storage Capacity and Testing with Missing and Mistaken Data]].
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Initialize the weights to zero: wᵢⱼ = 0"]
+    B --> C["For i = 1 to n ; for j = 1 to n (nested loops)"]
+    C --> D{"For each vector"}
+    D -- "Yes" --> E["Activate input units: xᵢ = sᵢ"]
+    E --> F["Activate output units: yⱼ = sⱼ"]
+    F --> G["Weight adjustment:<br/>wᵢⱼ(new) = wᵢⱼ(old) + xᵢ yⱼ"]
+    G --> D
+    D -- "No" --> H["Continue (close j loop, then i loop)"]
+    H --> I(["Stop"])
+```
 
-### 5A. Mathematical model of the auto-associative net
-Let the P stored patterns be bipolar row vectors s(p) ∈ {−1, +1}ⁿ, p = 1 … P.
-1. **Storage:** W = Σₚ sᵀ(p) s(p), i.e. **wᵢⱼ = Σₚ sᵢ(p) sⱼ(p)**. W is n × n and **symmetric** (wᵢⱼ = wⱼᵢ). Each diagonal element is wᵢᵢ = Σₚ sᵢ(p)² = P; the zero-diagonal version is **W₀ = W − P·I**.
-2. **Recall:** **y_inⱼ = Σᵢ xᵢ wᵢⱼ** (y_in = xW) and **yⱼ = f(y_inⱼ)**, f = bipolar step (+1 if > 0, −1 if < 0).
-3. **One stored pattern s:** y_in = x sᵀ s = **(x · s) s**. The net input is the stored pattern scaled by the similarity x · s, so **y = s whenever x · s > 0**. For the exact key, x · s = s · s = n.
-4. **Missing and mistaken entries:** each missing entry (0) removes one +1 from x · s, each mistaken (flipped) entry turns a +1 into a −1. With m missing and k mistaken, **x · s = n − m − 2k**, so **y_in = (n − m − 2k) s**, and recall is correct if and only if **m + 2k < n**.
-5. **Several stored patterns, key x = s(k):** y_in = (s(k) · s(k)) s(k) + Σ_{p≠k} (s(k) · s(p)) s(p) = **n s(k) + crosstalk**. If the stored patterns are mutually **orthogonal** (s(k) · s(p) = 0), the crosstalk is zero and recall is perfect. With the zero diagonal, y_in = (n − P) s(k) + crosstalk, so at most **P = n − 1** orthogonal patterns can be stored.
-6. **Iterative version:** the energy **E(x) = −½ x W₀ xᵀ** never increases when units are updated one at a time, so the state settles in a minimum; stored patterns are minima. For the single stored s = [1 1 1 −1] with zero diagonal (W₀ = W − I), E(s) = −6.
+(The professor's figure draws the i and j loops as hexagons with "Continue" boxes closing them; the inner part is the same as the Hebb flowchart of [[NN-U4-02 Hebb Rule and Outer Product Training]].)
 
-> [!example] ✏️ Draw this — Diagram 4: the mathematical model (signal + crosstalk)
-> *Label:* key x, W = Σ sᵀs, y_in = xW, sign f, output y; under it the signal term and the crosstalk term.
-~~~
-   key x ──► [ y_in = x · W ] ──► [ f = sign ] ──► y
-                   ▲
-                   │  W = Σₚ sᵀ(p) s(p)    (n × n, symmetric, wᵢᵢ = P)
-                   │
-   y_in = (x · s(k)) s(k)   +   Σ_{p≠k} (x · s(p)) s(p)
-          └──── signal ────┘     └────── crosstalk ──────┘
-   recall is correct when, in every component, the signal outweighs the crosstalk
-~~~
+### 5. Training (insertion) algorithm (professor, p. 7)
+Similar to the Hebb rule, but with **the same number of output units as input units**.
+- **Step 0:** Initialise all weights to zero: **wᵢⱼ = 0** (i = 1 to n, j = 1 to n).
+- **Step 1:** For each vector to be stored, perform Steps 2–4.
+- **Step 2:** Activate each input unit: **xᵢ = sᵢ** (i = 1 to n).
+- **Step 3:** Activate each output unit: **yⱼ = sⱼ** (j = 1 to n).
+- **Step 4:** Adjust the weights: **wᵢⱼ(new) = wᵢⱼ(old) + xᵢyⱼ**.
 
-| Quantity | Formula | Meaning |
-|---|---|---|
-| Weight | wᵢⱼ = Σₚ sᵢ(p) sⱼ(p) | How often units i and j agree in the stored patterns |
-| Net input | y_in = xW | Weighted vote of all units for each unit |
-| One pattern | y_in = (x · s) s | Stored pattern scaled by similarity |
-| Errors allowed | m + 2k < n | m missing (cost 1 each), k mistaken (cost 2 each) |
-| Capacity (zero diagonal, orthogonal) | P ≤ n − 1 | Signal (n − P) must stay positive |
+> [!important] Autoassociative weight matrix
+> **W = Σₚ₌₁ᴾ sᵀ(p) s(p)** (n × n, symmetric). Zero-diagonal ("no self-connection") version: **W₀ = W − P·I** for bipolar patterns.
 
-### 6. Worked numerical
-**Problem.** Train an auto-associative network to store **s = [1 1 1 −1]** and test it with (a) the same vector, (b) one missing entry, (c) one mistaken entry.
+### 6. Testing (retrieval) algorithm (professor, p. 7)
+The net decides whether an input vector is **"known"** or **"unknown"**: it **recognises a known vector** if it produces, on the output units, a pattern of activation **the same as one of the vectors stored** in it.
+- **Step 0:** Set the weights obtained by Hebb's rule or outer products.
+- **Step 1:** For each testing input vector, perform Steps 2–4.
+- **Step 2:** Set the activations of the input units equal to the input vector.
+- **Step 3:** Net input to each output unit, j = 1 to n: **y_inⱼ = Σᵢ₌₁ⁿ xᵢwᵢⱼ**.
+- **Step 4:** Apply the activation: **yⱼ = f(y_inⱼ) = +1 if y_inⱼ > 0; −1 if y_inⱼ ≤ 0**.
 
-**Training.** W = sᵀs:
-> [!example] ✏️ Draw this — Diagram 5: W as the outer product of s with itself
-> *Label:* column sᵀ, row s, the 4 × 4 result (rows 1–3 = s, row 4 = −s), symmetric.
-~~~
-          ┌  1 ┐                       ┌  1   1   1  −1 ┐
-   W  =   │  1 │ [ 1  1  1  −1 ]  =    │  1   1   1  −1 │
-          │  1 │                       │  1   1   1  −1 │
-          └ −1 ┘                       └ −1  −1  −1   1 ┘
-~~~
-Row i is sᵢ times s: rows 1–3 equal s, row 4 equals −s.
+**Applications (professor):** speech processing, image processing, pattern classification, etc.
 
-**Testing (full W)**
+### 7. Mathematical model (asked in T-11680 Q9(b)) ✏️ Diagram 3
+1. **Storage:** element form **wᵢⱼ = Σₚ sᵢ(p)sⱼ(p)**; matrix form **W = Σₚ sᵀ(p)s(p)**.
+2. **Properties of W:** **symmetric** (wᵢⱼ = wⱼᵢ, because sᵢsⱼ = sⱼsᵢ); **diagonal** wᵢᵢ = Σₚ sᵢ(p)² = **P** for bipolar patterns; zero-diagonal version W₀ = W − P·I.
+3. **Net input:** **y_inⱼ = Σᵢ xᵢwᵢⱼ**, i.e. **y_in = xW**.
+4. **Activation:** yⱼ = +1 if y_inⱼ > 0, −1 otherwise (in iterative nets, keep the previous value when y_inⱼ = 0).
+5. **Recall analysis (asked in paper, not in professor's notes):** substituting (1) into (3), **xW = Σₚ (x · s(p)) s(p)**: each stored pattern returns scaled by its overlap with the input. For one stored pattern xW = (x·s)s, so recall succeeds whenever **x·s > 0**. With n components, a mistakes and b missing values, x·s = n − 2a − b.
+6. **Stability test:** a stored pattern s(k) is recalled exactly if f(s(k)W) = s(k). Since s(k)W = n·s(k) + Σ_{p≠k}(s(k)·s(p))s(p) = **signal + crosstalk**, recall is exact when the stored patterns are **orthogonal**.
+7. **Iterative form:** x(t + 1) = f(x(t)W₀), repeated until x(t + 1) = x(t).
 
-| Case | Test x | y_in = xW | y = f(y_in) | Result |
+Draw the model as a block: stored s(1) … s(P) → W = Σ sᵀs (W₀ = W − P·I) → test x → y_in = xW → y = sign(y_in) → stable? (no: x = y, repeat) → recalled pattern.
+
+### 8. Worked examples ✏️ Diagrams 4–5
+**(a) PU Q8(a) pattern: store S = [1, −1, 1, −1].** W = SᵀS, wᵢⱼ = sᵢsⱼ:
+
+| W | j=1 | j=2 | j=3 | j=4 |
 |---|---|---|---|---|
-| (a) same vector | [1 1 1 −1] | [4 4 4 −4] | [1 1 1 −1] | ✔ recognised |
-| (b) first entry missing | [0 1 1 −1] | [3 3 3 −3] | [1 1 1 −1] | ✔ recognised |
-| (b′) last entry missing | [1 1 1 0] | [3 3 3 −3] | [1 1 1 −1] | ✔ recognised |
-| (c) first entry mistaken | [−1 1 1 −1] | [2 2 2 −2] | [1 1 1 −1] | ✔ recognised |
+| i=1 | 1 | −1 | 1 | −1 |
+| i=2 | −1 | 1 | −1 | 1 |
+| i=3 | 1 | −1 | 1 | −1 |
+| i=4 | −1 | 1 | −1 | 1 |
 
-How to show one product in the exam (case c, first output): y_in₁ = (−1)(1) + (1)(1) + (1)(1) + (−1)(−1) = −1 + 1 + 1 + 1 = 2.
+Symmetric, diagonal = P = 1 (zero-diagonal version: subtract I).
 
-> [!success] Answer
-> **W = sᵀs** as above. The exact vector gives [4 4 4 −4]; one missing gives [3 3 3 −3]; one mistake gives [2 2 2 −2]; all recall **[1 1 1 −1]**. Each missing entry lowers every net input by 1, each mistake by 2. (Computed and checked with Python.)
+![[u4-03-weights.svg|600]]
 
-**Same tests with zero diagonal (W₀ = W with wᵢᵢ = 0)**
+Test with the stored vector: y_in = S·W = **[4, −4, 4, −4]** → **[1, −1, 1, −1] = S** ✔, a "known" vector (each y_inⱼ = (S·S)sⱼ = 4sⱼ). With the zero-diagonal W₀: S·W₀ = [3, −3, 3, −3] → S ✔. The missing [1, 0, 1, −1] and mistaken [−1, −1, 1, −1] tests are worked in [[NN-U4-05 Storage Capacity and Testing with Missing and Mistaken Data]].
 
-| Test x | y_in = xW₀ | y | Result |
-|---|---|---|---|
-| [1 1 1 −1] | [3 3 3 −3] | [1 1 1 −1] | ✔ |
-| [0 1 1 −1] | [3 2 2 −2] | [1 1 1 −1] | ✔ |
-| [−1 1 1 −1] | [3 1 1 −1] | [1 1 1 −1] | ✔ — and the wrong first unit is now corrected by the others (3) |
+**(b) T-11680 Q9(b) pattern: store s = [1, 1, 1, −1]** and test the model's prediction xW = (x·s)s.
 
-With a zero diagonal, a unit's output depends only on the **other** units, so a wrong unit cannot vote for its own wrong value. This is why the zero diagonal is used in iterative nets and when several patterns are stored.
+| Case | Test x | x·s | y_in = xW | y | Result |
+|---|---|---|---|---|---|
+| Stored | [1 1 1 −1] | 4 | [4 4 4 −4] | [1 1 1 −1] | ✔ |
+| 1 missing | [0 1 1 −1] | 3 | [3 3 3 −3] | [1 1 1 −1] | ✔ |
+| 1 mistake | [−1 1 1 −1] | 2 | [2 2 2 −2] | [1 1 1 −1] | ✔ |
+| 2 mistakes | [−1 −1 1 −1] | 0 | [0 0 0 0] | undecided | ✘ |
 
-**How many errors can this memory take? (n = 4, one stored pattern, computed in Python)**
+One product written out (mistake case, unit 1): y_in₁ = (−1)(1) + (1)(1) + (1)(1) + (−1)(−1) = 2. Draw the recall figure from Part 1.
 
-| Test x | Missing m | Mistaken k | x · s = 4 − m − 2k | y_in | y | Result |
-|---|---|---|---|---|---|---|
-| [1 1 1 −1] | 0 | 0 | 4 | [4 4 4 −4] | [1 1 1 −1] | ✔ |
-| [0 1 1 −1] | 1 | 0 | 3 | [3 3 3 −3] | [1 1 1 −1] | ✔ |
-| [0 0 1 −1] | 2 | 0 | 2 | [2 2 2 −2] | [1 1 1 −1] | ✔ |
-| [−1 1 1 −1] | 0 | 1 | 2 | [2 2 2 −2] | [1 1 1 −1] | ✔ |
-| [0 −1 1 −1] | 1 | 1 | 1 | [1 1 1 −1] | [1 1 1 −1] | ✔ |
-| [−1 −1 1 −1] | 0 | 2 | 0 | [0 0 0 0] | [0 0 0 0] | ✘ no recall |
+**(c) Two stored patterns (crosstalk):** adding s(2) = [1 −1 1 1] (orthogonal to s(1): dot product 0) gives W = [ [2, 0, 2, 0], [0, 2, 0, −2], [2, 0, 2, 0], [0, −2, 0, 2] ]. Both patterns are recalled exactly ([4 4 4 −4] and [4 −4 4 4]), and one missing value still works ([0 1 1 −1] → [2 4 2 −4] → s(1)). But one mistake ([−1 1 1 −1] → [0 4 0 −4]) leaves units 1 and 3 undecided: with two patterns in only four units, the memory tolerates less noise (capacity limit).
 
-> [!example] ✏️ Draw this — Diagram 6: recall margin x · s for each test
-> *Label:* each test vector, its margin bar, the cost per missing entry (1) and per mistake (2), the failure at 0.
-~~~
-   test vector                        x · s   (recall needs > 0)
-   exact             [ 1  1  1 −1]     4    ████████
-   1 missing         [ 0  1  1 −1]     3    ██████
-   2 missing         [ 0  0  1 −1]     2    ████
-   1 mistake         [−1  1  1 −1]     2    ████
-   1 miss + 1 mist.  [ 0 −1  1 −1]     1    ██
-   2 mistakes        [−1 −1  1 −1]     0    ✘  y = [0 0 0 0]
-   each missing entry costs 1, each mistake costs 2  (half the entries wrong → fails)
-~~~
+### 9. Characteristics
+1. Input = target; n → n units; one layer of weights; W symmetric.
+2. One-shot storage; recall by one matrix product (or a few, if iterated).
+3. Recalls from noisy or incomplete inputs that are sufficiently similar to a stored pattern.
+4. Diagonal may be set to zero (no self-connection) for better generalisation.
+5. Bipolar data preferred; capacity limited by crosstalk.
 
-**Storing a second pattern costs error-correcting power.** Add s(2) = [1 −1 1 1], which is orthogonal to s(1) = [1 1 1 −1] (dot product 0). Then W = sᵀ(1)s(1) + sᵀ(2)s(2) = [ [2, 0, 2, 0], [0, 2, 0, −2], [2, 0, 2, 0], [0, −2, 0, 2]] (computed in Python).
-
-| Test x | y_in = xW | y | Result |
-|---|---|---|---|
-| s(1) = [1 1 1 −1] | [4 4 4 −4] | [1 1 1 −1] | ✔ |
-| s(2) = [1 −1 1 1] | [4 −4 4 4] | [1 −1 1 1] | ✔ |
-| s(1), first entry missing [0 1 1 −1] | [2 4 2 −4] | [1 1 1 −1] | ✔ |
-| s(1), first entry mistaken [−1 1 1 −1] | [0 4 0 −4] | [0 1 0 −1] | ✘ two units undecided |
-
-With one pattern, a single mistake was corrected; with two orthogonal patterns in only four units, the same mistake is not (with the zero diagonal it gives the wrong vector [1 1 −1 −1]). The more patterns are stored, the smaller the error each can tolerate: this is the capacity limit in numbers.
-
-### 7. Iterative (recurrent) auto-associative net
-> [!example] ✏️ Draw this in the exam — Diagram 7: iterative auto-associative net
-> *Label:* x(0), y_in = x·W₀, f, x(1), the feedback loop, "repeat until x(k+1) = x(k)".
-~~~
-   x(0) ──► [ y_in = x·W₀ ] ──► [ f ] ──► x(1) ──┐
-                 ▲                                │
-                 └────────────────────────────────┘
-          repeat until x(k+1) = x(k)  (stable) or a maximum number of steps
-~~~
-- If one pass does not fully restore a pattern, the output is **fed back** as the next input and the process repeats until the vector stops changing.
-- The diagonal is set to zero; each pass can correct units that were still wrong.
-- Possible outcomes: converge to the stored pattern ✔, converge to a spurious stable pattern ✘, or (rarely) oscillate.
-- This is the recurrent auto-associative memory; the Hopfield network extends it (outside this syllabus).
-
-### 8. Characteristics / properties
-1. **Same size in and out** (n → n); pairs are s : s.
-2. **Symmetric weights** (wᵢⱼ = wⱼᵢ) because W = Σ sᵀs.
-3. **One-pass training**; no error, no learning rate.
-4. **Pattern completion:** missing entries (0) are filled in.
-5. **Error correction:** a few flipped entries are corrected.
-6. **Capacity limited**; best with bipolar, mutually orthogonal patterns (at most n − 1 with zero diagonal).
-
-### 9. Advantages and limitations
+### 10. Advantages, limitations and comparison
 
 | Advantages | Limitations |
 |---|---|
-| Restores incomplete and noisy patterns | Fails when about half the entries are wrong |
-| Very fast recall (one product) | Limited number of storable patterns |
-| Simple one-shot training | Correlated patterns cause crosstalk and spurious recall |
-| Fault tolerant — distributed storage | Only reproduces stored patterns; cannot map to new codes |
+| Fills in missing values and corrects mistakes | Few patterns per n units (capacity limit) |
+| One-pass storage, one product to recall | Non-orthogonal patterns cause crosstalk |
+| Behaviour predicted exactly by xW = Σ (x·s(p))s(p) | The negative −s is also stable (spurious state) |
 
-### 10. Applications
-- **Image and character restoration** (fill in missing pixels, remove noise).
-- **Error correction** of corrupted binary/bipolar code words.
-- **Recognition of a known pattern** from a partial view (fingerprint, face).
-- **Pre-processing** before a hetero-associative stage.
-
-### 11. Comparison: auto- vs hetero-associative network (always include)
-
-| Basis | Auto-associative | Hetero-associative |
+| Basis | Autoassociative | Heteroassociative |
 |---|---|---|
-| Pairs | s : s | s : t |
-| Layer sizes | n → n | n → m |
-| W | n × n, symmetric | n × m |
-| Purpose | Complete/clean a pattern | Map to a different pattern |
-| Iterative version | Iterative auto net (zero diagonal) | BAM |
+| Storage | W = Σ sᵀs | W = Σ sᵀt |
+| Shape | n × n, symmetric, diagonal = P | n × m |
+| Recall | xW = Σ (x·s(p)) s(p) | xW = Σ (x·s(p)) t(p) |
+| Activation (testing) | +1 if > 0, −1 if ≤ 0 | 1 / 0 / −1 |
+| Can iterate? | Yes (zero diagonal) | Not directly (BAM needed) |
 
-### 12. Conclusion
-An auto-associative network stores patterns with themselves in a symmetric weight matrix W = Σ sᵀs and recalls by y = f(xW). It restores incomplete and noisy versions of a stored pattern — in the example, the exact, one-missing and one-mistaken versions of [1 1 1 −1] all recall it. Its limits are capacity and crosstalk, and an iterative version with zero diagonal improves its correcting power.
+### 11. Conclusion
+The autoassociative net stores patterns with themselves: W = Σ sᵀ(p)s(p) by the Hebb rule (wᵢⱼ += xᵢyⱼ with x = y = s), with the diagonal optionally set to zero. It recalls by y_inⱼ = Σ xᵢwᵢⱼ and yⱼ = +1 if y_inⱼ > 0, else −1, recognising a "known" vector. Since xW = Σ (x·s(p)) s(p), a stored pattern is recovered whenever its overlap with the input outweighs the crosstalk: for s = [1 1 1 −1] the net recovers from one missing value or one mistake.
 
 ---
 
-## Part C — The 7-mark answer (about 3½–4 pages)
+## Part 3 · Shorter answers (built from Part 2)
 
-**Likely 7-mark question:** "Explain Auto-Associative Memory Networks. Construct the weight matrix W for storing the bipolar pattern S = [1, −1, 1, −1] using the Outer Product Rule. Test the network's error-correction and recall capability with: (i) Missing data: S_test = [1, 0, 1, −1], (ii) Mistaken/corrupted data: S_test = [−1, −1, 1, −1]." [Pre-University 21-11-2026, Q8(a), 7 marks]
-(The numbers below are the paper's. Part B's example, s = [1 1 1 −1], works the same way and is the one to use if the question gives no data.)
+### 7 marks · T-11771 Q8(a): associative memory + auto-associative architecture, training and testing (Hebb rule)
+Associative-memory block first ([[NN-U4-01 Associative Memory and Its Types]] Part 3), then here (≈2 pages): §2, §3 diagram, §5 (Steps 0–4 + boxed W), §4 flowchart (compact), §6 (Steps 0–4 + applications), §8(a) stored-vector check, §11.
 
-*Page plan: Page 1: introduction, definition, Diagram 1 (architecture), training and testing algorithm, Diagram 2 (mathematical model) · Page 2: weight matrix with substitution, check with S, test (i) · Page 3: test (ii), results table, Diagram 3 (vote margins) · Page 3½–4: advantages/limitations, missing vs mistaken table, conclusion.*
+### 7 marks · T-11680 Q9(b): mathematical model of an auto-associative network
+§2 (definition), §3 diagram, **§7 in full** (equations 1–7 + block diagram), §8(b) table, §8(c) in two lines, §11.
 
-### C1. Introduction
-An ordinary memory is read by address; an associative memory is read by **content**: give it part of a pattern, or a noisy copy, and it returns the whole stored pattern. In an **auto-associative** memory each pattern is stored with itself, so its job is to **clean up and complete** noisy inputs.
+### 7 marks · PU Q8(a): W for S = [1, −1, 1, −1]; test missing and mistaken data
+§2, §3 diagram, §5–§6 (briefly), **§8(a)** (W table + stored check), then the missing and mistaken tests from [[NN-U4-05 Storage Capacity and Testing with Missing and Mistaken Data]] Part 2.
 
-### C2. Definition
-> [!note] Definition: Auto-associative memory
-> An **auto-associative memory** is a single-layer network that stores patterns s : s in a symmetric n × n weight matrix **W = Σₚ sᵀ(p) s(p)** and recalls the **same** stored pattern when given an incomplete (missing) or noisy (mistaken) version of it.
+### 2 marks · T-11771 Q1(g): Define auto-associative memory and give one application
+An **autoassociative memory** is a single-layer associative net in which the **training input and target output vectors are the same** (s : s). Its weights W = Σ sᵀ(p)s(p) (Hebb / outer products rule, diagonal optionally 0) store the patterns; at recall y_inⱼ = Σ xᵢwᵢⱼ and yⱼ = +1 if y_inⱼ > 0, else −1. It **reproduces a stored pattern from a noisy or incomplete input** that is sufficiently similar. **Application:** image processing, e.g. recovering a stored character from a noisy or partly missing copy (also speech processing, pattern classification). *Draw: noisy pattern → [W = Σ sᵀs] → clean stored pattern.*
 
-### C3. Diagram 1: architecture
-> [!example] ✏️ Draw this
-~~~
-  x₁ ─┬─────► Y₁ ──► y₁
-  x₂ ─┼─ W ─► Y₂ ──► y₂        every input connected to every output
-  x₃ ─┼─────► Y₃ ──► y₃        W = sᵀs (4 × 4, symmetric, wᵢⱼ = sᵢsⱼ)
-  x₄ ─┴─────► Y₄ ──► y₄        output layer has the same size as the input
-~~~
+(PU Q1(f), auto vs hetero, is answered once in [[NN-U4-01 Associative Memory and Its Types]] Part 3.)
 
-### C4. Training and testing algorithm
-**Training (Hebb / outer product):** set W = 0; for each stored s, wᵢⱼ += sᵢsⱼ; in matrix form **W = Σ sᵀs**. One pass.
-**Testing:** present x (missing component = 0, mistaken component = sign flipped); compute **y_inⱼ = Σᵢ xᵢwᵢⱼ**; set yⱼ = +1 if y_inⱼ > 0, −1 if y_inⱼ < 0. Recall succeeds if y = s.
-
-**Mathematical model in one line each:** storage wᵢⱼ = Σₚ sᵢ(p)sⱼ(p) (W symmetric, wᵢᵢ = P); recall y_in = xW, y = sign(y_in); for one stored pattern y_in = (x · s) s, so the pattern is recalled whenever x · s > 0, i.e. when m missing and k mistaken entries satisfy m + 2k < n.
-
-> [!example] ✏️ Draw this (Diagram 2: mathematical model)
-> *Label:* x, W = Σ sᵀs, y_in = xW, sign, y; the signal and crosstalk terms.
-~~~
-   x ──► [ y_in = x · W ] ──► [ sign ] ──► y        W = Σₚ sᵀ(p) s(p)
-   y_in = (x · s(k)) s(k)  +  Σ_{p≠k} (x · s(p)) s(p)
-          signal               crosstalk (0 if patterns orthogonal)
-~~~
-
-### C5. Weight matrix
-W = sᵀs, so wᵢⱼ = sᵢsⱼ. Substitutions: w₁₂ = (1)(−1) = −1; w₁₃ = (1)(1) = 1; w₂₂ = (−1)(−1) = 1.
-~~~
-         [ 1 −1  1 −1]
-  W  =   [−1  1 −1  1]        (wᵢⱼ = sᵢ sⱼ)
-         [ 1 −1  1 −1]
-         [−1  1 −1  1]
-~~~
-**Check with S:** y_in₁ = 1(1) + (−1)(−1) + 1(1) + (−1)(−1) = 4; y_in = [4, −4, 4, −4] → y = [1, −1, 1, −1] = S ✓.
-
-### C6. Test (i): missing data, S_test = [1, 0, 1, −1]
-The unknown 2nd component is entered as 0, so it adds nothing to any sum.
-- y_in₁ = 1(1) + 0(−1) + 1(1) + (−1)(−1) = **3**
-- y_in₂ = 1(−1) + 0(1) + 1(−1) + (−1)(1) = **−3**
-- y_in₃ = 3 (column 3 = column 1); y_in₄ = −3 (column 4 = column 2)
-y_in = [3, −3, 3, −3] → y = **[1, −1, 1, −1] = S** ✓. The missing value is filled in.
-
-### C7. Test (ii): mistaken data, S_test = [−1, −1, 1, −1]
-The 1st component is flipped from 1 to −1.
-- y_in₁ = (−1)(1) + (−1)(−1) + 1(1) + (−1)(−1) = −1 + 1 + 1 + 1 = **2**
-- y_in₂ = (−1)(−1) + (−1)(1) + 1(−1) + (−1)(1) = 1 − 1 − 1 − 1 = **−2**
-- y_in₃ = 2; y_in₄ = −2
-y_in = [2, −2, 2, −2] → y = **[1, −1, 1, −1] = S** ✓. The error is corrected.
-
-| Test | Input | y_in | Output | Recalled? |
-|---|---|---|---|---|
-| Stored | [1, −1, 1, −1] | [4, −4, 4, −4] | [1, −1, 1, −1] | Yes |
-| (i) 1 missing | [1, 0, 1, −1] | [3, −3, 3, −3] | [1, −1, 1, −1] | Yes |
-| (ii) 1 mistake | [−1, −1, 1, −1] | [2, −2, 2, −2] | [1, −1, 1, −1] | Yes |
-
-> [!success] Answer (box this)
-> W = sᵀs as above. Missing data → [1, −1, 1, −1] ✓; mistaken data → [1, −1, 1, −1] ✓.
-
-### C8. Why it works: Diagram 2
-Each output is a **vote** by all inputs. One missing input loses one vote (4 → 3); one mistaken input removes a correct vote and adds a wrong one (4 → 2).
-> [!example] ✏️ Draw this (Diagram 3: signal margin)
-~~~
-   |y_in|  4 ████████  stored pattern
-           3 ██████    1 missing    (lose 1 vote)
-           2 ████      1 mistake    (lose 1, add 1 wrong)
-           0           2 mistakes   → undecided, recall fails
-~~~
-With the same W, 2 missing ([0, 0, 1, −1]) still recalls S, but 2 mistakes ([−1, 1, 1, −1]) give y_in = [0, 0, 0, 0]: undecided.
-
-### C9. Advantages, limitations and comparison
-
-| Advantages | Limitations |
-|---|---|
-| Recalls from incomplete or noisy input | Few patterns can be stored |
-| One-pass training, fast recall | Correlated patterns cause crosstalk |
-| Distributed, fault-tolerant storage | −S is also stable (spurious reversed state) |
-
-| Basis | Missing data | Mistaken data |
-|---|---|---|
-| Entered as | 0 | Sign flipped |
-| Effect on y_in | Loses one vote (4 → 3) | Reverses one vote (4 → 2) |
-| Tolerance here | 2 missing recalled | 1 mistake recalled, 2 fail |
-
-### C10. Conclusion
-The outer-product rule gives W = sᵀs; the network recalls S = [1, −1, 1, −1] from both the missing-data and the mistaken-data inputs. Recall is a majority vote, so the memory tolerates missing values better than mistakes.
+> [!tip] Remember
+> - Auto: **input = target**; finding W = "storing of vectors"; recall from a noisy input; n input and n output units, fully connected.
+> - Training: w = 0 → xᵢ = sᵢ → yⱼ = sⱼ → wᵢⱼ += xᵢyⱼ; **W = Σ sᵀ(p)s(p)**, symmetric, diagonal = P (or set to 0: no self-connection).
+> - Testing: y_inⱼ = Σ xᵢwᵢⱼ; **+1 if > 0, −1 if ≤ 0**; "known" if the output equals a stored vector. Uses: speech, image processing, pattern classification.
+> - Model: **xW = Σ (x·s(p)) s(p)**; one pattern: recall if x·s > 0 (missing −1 vote, mistake −2).
+> - S = [1, −1, 1, −1] → S·W = [4, −4, 4, −4]; s = [1 1 1 −1]: 1 missing / 1 mistake recalled, 2 mistakes fail.
 
 ---
-
-## Part D — 2-mark answers (each fills one page)
-Formula for every 2-marker (about 200–250 words, one page): **definition (2–3 lines) → explanation (4–6 lines) → small diagram or table → 3–4 key points → one example → one-line conclusion.**
-
-### (a) What is an auto-associative memory?
-*(Asked with the hetero contrast as Q1(f) [Pre-University 21-11-2026]; that full answer is in [[NN-U4-01 Associative Memory and Its Types]] Part D (b).)*
-
-**Definition.** An **auto-associative memory** is a single-layer neural network in which each stored pattern is associated with **itself** (training pairs s : s). Given a noisy or incomplete version of a stored pattern, it recalls the clean, complete pattern.
-
-**Explanation.** Training uses the Hebb / outer-product rule, **W = Σₚ sᵀ(p)s(p)**, an n × n symmetric matrix. Recall is y = f(xW) with the bipolar step. Each output unit adds the "votes" of all input units through the weights; for a stored pattern every vote agrees, so a few missing or wrong inputs are outvoted by the correct ones.
-
-~~~
-   noisy x (n) ──► [ W = Σ sᵀs, n × n ] ──► f ──► clean s (n)
-~~~
-
-| Feature | Value |
-|---|---|
-| Pairs stored | s : s |
-| W | n × n, symmetric, diagonal often set to 0 |
-| Job | Pattern completion, noise removal |
-
-**Key points.**
-- Input and output have the same size.
-- One-pass training; one matrix product for recall.
-- Tolerates missing (0) and mistaken (sign-flipped) components up to a limit.
-- Iterated (output fed back), it becomes a recurrent memory such as the Hopfield net.
-
-**Example.** s = [1 1 1 −1]: the key [−1 1 1 −1] (first entry wrong) gives xW = [2 2 2 −2] → [1 1 1 −1], the stored pattern.
-
-**Conclusion.** An auto-associative memory gives back the stored pattern that the input most resembles.
-
-### (b) Why is the diagonal of the auto-associative weight matrix often set to zero?
-**Definition.** Setting the diagonal to zero means **wᵢᵢ = 0** for every unit: no unit feeds its own previous value back to itself. For one pattern W₀ = sᵀs − I; for P patterns W₀ = Σ sᵀs − P·I.
-
-**Explanation.** With the full diagonal, each unit's net input includes xᵢ·wᵢᵢ = xᵢ, a vote for its own current value, which is wrong when that component is a mistake. With a zero diagonal a unit's new value depends only on the **other** units, so a wrong unit can be corrected by the rest. In iterative (Hopfield-type) nets the zero diagonal is also needed for the energy argument that guarantees convergence.
-
-| Test x (s = [1 1 1 −1]) | Full W | Zero diagonal W₀ |
-|---|---|---|
-| [1 1 1 −1] | [4 4 4 −4] | [3 3 3 −3] |
-| [−1 1 1 −1] (first wrong) | [2 2 2 −2] | [3 1 1 −1] |
-
-**Key points.**
-- Removes self-reinforcement of wrong values.
-- Needed for the n − 1 orthogonal-pattern capacity result.
-- Needed for the energy function to decrease in recurrent nets.
-
-**Example.** In the table, the wrong first unit gets net input 3 from the others with W₀, so it is firmly corrected to +1.
-
-**Conclusion.** A zero diagonal makes each unit listen only to the others.
-
-### (c) Write the testing algorithm of an auto-associative network.
-**Definition.** **Testing** (retrieval) presents a test vector to the trained auto-associative net and checks whether the output equals a stored vector.
-
-**Algorithm.**
-- **Step 0:** set the weights to the trained W (Hebb / outer product).
-- **Step 1:** for each test vector x, do Steps 2–4.
-- **Step 2:** set the input activations to x (missing component = 0; mistaken = sign flipped).
-- **Step 3:** compute **y_inⱼ = Σᵢ xᵢwᵢⱼ**, j = 1 … n.
-- **Step 4:** yⱼ = +1 if y_inⱼ > 0, −1 if y_inⱼ < 0; 0 is undecided.
-The vector is **recognised** if y equals the stored vector.
-
-~~~
-   x ──► y_in = xW ──► bipolar step ──► y ──► y = s ? recognised : not recognised
-~~~
-
-| Test (s = [1 1 1 −1]) | xW | Result |
-|---|---|---|
-| exact | [4 4 4 −4] | ✔ |
-| 1 missing [0 1 1 −1] | [3 3 3 −3] | ✔ |
-| 2 mistakes [−1 −1 1 −1] | [0 0 0 0] | ✘ undecided |
-
-**Key points.**
-- One matrix product; no iteration in the basic net.
-- Each missing entry lowers every |y_in| by 1, each mistake by 2.
-- For an iterative net, feed y back and repeat until stable.
-
-**Example.** One product in full for the mistaken input [−1 1 1 −1]: y_in₁ = (−1)(1) + (1)(1) + (1)(1) + (−1)(−1) = 2 > 0, so y₁ = +1 and the wrong first entry is corrected.
-
-**Conclusion.** Multiply by W, threshold, and compare with the stored vector.
-
----
-
-## How to stretch any point in the exam
-For every bullet, write three things: **what it is** (1 line) → **why it happens / how it works** (1 line) → **an example** (1 line). Architecture, both algorithms, the numerical with all test rows and the iterative net fill 7–8 pages (with the added diagrams and tables).
-
-## Check your understanding
-1. Why does each missing entry lower the net input by 1 but each mistaken entry by 2?
-   *Hint:* Compare "no vote" with "a vote for the wrong side".
-2. In the zero-diagonal test of [−1 1 1 −1], why is y_in₁ = 3 while with the full W it was 2?
-   *Hint:* What does w₁₁ multiply?
-3. Why does a test vector with two of the four entries flipped give no decision at all?
-   *Hint:* For one stored pattern, xW = (x·s)s; what is x·s here?
-
-> [!tip] Remember (last-minute)
-> - Auto = s : s, n → n, **W = Σ sᵀs** (symmetric, diagonal often 0), recall **y = f(xW)**.
-> - Example s = [1 1 1 −1]: exact [4 4 4 −4], 1 missing [3 3 3 −3], 1 mistake [2 2 2 −2] → all recall s.
-> - Missing → 0 (costs 1), mistaken → flipped (costs 2).
-> - Iterative net: feed output back until stable; zero diagonal.
-
----
-Previous: [[NN-U4-02 Hebb Rule and Outer Product Training]] · Next: [[NN-U4-04 Hetero-associative Memory Network]] · [[NN-U4 - Quick Revision]]
+Previous: [[NN-U4-02 Hebb Rule and Outer Product Training]] · Next: [[NN-U4-04 Hetero-associative Memory Network]] · [[NN-U4 - Quick Revision]] · [[NN - Home]]

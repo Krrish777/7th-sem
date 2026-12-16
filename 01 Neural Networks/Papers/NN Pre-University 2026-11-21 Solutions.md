@@ -16,7 +16,7 @@ tags:
 *Source: photographed question paper, Pre-University Examination, Dept. of CSIT/IOT, Dronacharya College of Engineering (Gurugram University), 21-11-2026, 70 marks, 3 h. Numericals computed and checked in Python.* · [[NN - Home]]
 
 > [!important] What this paper tells us about the real exam
-> - **Pattern:** Q1 = 7 × 2 marks (compulsory). Then 4 sections (one per unit), each "Qx OR Qy", and **every long question is split into (a) + (b) of 7 marks** (once 8 + 6). So the **7-mark answer (Part C of each topic note) is the format you'll actually write most**.
+> - **Pattern:** Q1 = 7 × 2 marks (compulsory). Then 4 sections (one per unit), each "Qx OR Qy", and **every long question is split into (a) + (b) of 7 marks** (once 8 + 6). So the **7-mark answer in each topic note** is the format you'll write most.
 > - **Beyond the notes' scope (asked here):** ReLU (Q2b), vanishing gradient (Q6b), **CNN and RNN** (Q7b, CO4), **Hopfield storage capacity and spurious states** (Q9b), BAM energy *proof* (Q9a). The course title on the paper is "Neural Network and **Deep Learning**". These are now answered below.
 
 ## Paper at a glance

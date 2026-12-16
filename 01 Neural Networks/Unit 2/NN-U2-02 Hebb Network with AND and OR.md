@@ -5,542 +5,228 @@ unit: 2
 syllabus_topics:
   - "Hebb Model: Architecture, training and testing"
   - "Hebb network for AND, OR function"
-priority: "P1 — very high"
-past_paper_count: 2
+priority: "P1 — asked in both GU papers"
+past_paper_count: 3
+prof_notes: "Unit II pp. 7–12"
+layout: "understand → 14-mark answer → shorter answers (2026-12-14)"
 tags:
   - "exam"
   - "7th-sem"
   - "neural-networks"
 ---
 
-# Unit II · Topic 2: Hebb Network — Architecture, Training, Testing, and AND/OR (exam-answer format)
+# Unit 2 · Topic 2: Hebb Network with AND and OR
 
-*[outside prof's notes]: Sivanandam & Deepa ch. 2, Fausett ch. 2, Haykin ch. 2, Zurada ch. 2* · [[NN-U2 - Quick Revision]] · [[NN - Home]]
+> [!danger] ⭐ P1. Asked in all three papers
+> **T-11771 (2025) Q4(b) [7]:** why XOR fails with MCP + Hebb model (architecture, training, testing) + Hebb net for AND and OR. **T-11680 Q1(b) [2]:** Hebb network for AND. **Pre-University Q5(a) [7]:** Hebb architecture, training, testing; bipolar AND step by step.
+> Paper map: [[NN - Exam Analysis and Priorities]] · Unit sheet: [[NN-U2 - Quick Revision]]
 
-> [!danger] ⭐ PRIORITY 1: asked in the real GU university paper as a long answer, or in both papers. Study this first and write it at full length.
-> Asked in (GU = university paper T-11680, PU = pre-university 21-11-2026):
-> - GU Q1(b) Explain Hebb network for AND [2]
-> - PU Q5(a) Hebb network architecture, training, testing; bipolar AND [7]
-> Full analysis: [[NN - Exam Analysis and Priorities]]
-
-**How to use this note.** Part A is the idea in 2 minutes. Part B is the **14-mark answer**, written heading by heading in the order you write it in the exam; every bullet is one point to **expand into 2–3 lines** (say what it is → why → an example). Part C is a **standalone 7-mark answer** (3–3½ pages) you can write without looking at Part B. Part D gives **2-mark answers that fill one page each**.
+**Builds on:** [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]] (a neuron = one straight line). **Same idea as a rule:** [[NN-U3-02 Hebbian Learning Rule]] (Unit III). **Leads to:** [[NN-U2-03 Perceptron Network]], which adds an error check.
 
 ---
 
-## Part A — Understand it
-**Builds on:** [[NN-U1-02 Biological Neurons and Memory]] · [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]]
+## Part 1 · Understand it first
 
-**The problem.** The MP neuron can compute AND or OR, but only after someone works out its weights by hand. We want a network that finds its own weights from examples — the first step from "designed" to "learned".
+### The problem
+In the M–P neuron *you* had to work out every weight. We want the network to **find the weights itself from examples**. Hebb's net is the simplest way to do that.
 
-**The core idea.** Use **Hebb's postulate**: a connection gets stronger when the two units it joins are active together. As a rule, **Δwᵢ = xᵢ·y**. In the **Hebb network** we use it in a supervised way by clamping the output to the target t, so each training pair simply adds **xᵢt** to each weight and **t** to the bias.
+### Hebb's idea (1949)
+Donald Hebb guessed how real brains learn: if neuron A keeps taking part in firing neuron B, the connection A → B gets stronger. The usual slogan is **"cells that fire together, wire together"** (coined later, not Hebb's own words; in the exam quote Hebb's statement from §2). In maths: make the weight change equal to **input × output**:
 
-**How it works inside.** The architecture is one layer of weights: n input units plus a bias unit (input always 1), all connected to one output unit with a bipolar step activation. Training starts with every weight at 0 and visits each training pair **once** (one epoch), adding x·t each time; after all P pairs the weights are simply **w = Σ x·t** and **b = Σ t**. For bipolar AND the running weights go (1,1,1) → (0,2,0) → (1,1,−1) → **(2,2,−2)**; for OR they end at **(2,2,2)**. Testing computes y_in = b + Σ xᵢwᵢ and outputs +1 if y_in ≥ 0, else −1.
+**Δwᵢ = xᵢ · y,  Δb = y**
 
-**Why it works.** Each weight ends up measuring how much its input **agrees with the target** across the training set. For AND, x₁ agrees with t in 3 of 4 rows, so w₁ becomes positive; most targets are −1, so the bias becomes negative and only (1, 1) clears the threshold. The data must be **bipolar** (−1/+1): with binary 0s, Δw = x·0 = 0, so every "no" example and every 0 input teaches nothing.
+During training the output is simply **set to the target** (y = t). So the rule says: for each example, push each weight in the direction "this input agreed with the answer" (both +1 or both −1, so the product is +1) or "this input disagreed" (product −1).
 
-**Where it breaks.** The rule never checks whether the output is right, so it cannot correct its own mistakes and has no convergence guarantee. Weights grow with every pattern and nothing stops them. For problems that are not linearly separable it fails outright: on bipolar XOR the four updates cancel and all weights end at 0. Error-driven learning — the perceptron — is the next step.
+### The insight that makes it click: the weights are just a sum
+Start at zero and add Δw for every example. After one pass:
+
+**wᵢ = Σ (over all patterns) xᵢ · t,  b = Σ t**
+
+So each weight just counts **how often input i agrees with the target, minus how often it disagrees**. Do it for bipolar AND in your head:
+
+| Pattern (x₁, x₂) | t | x₁·t | x₂·t | t (bias) |
+|---|---|---|---|---|
+| (1, 1) | 1 | 1 | 1 | 1 |
+| (1, −1) | −1 | −1 | 1 | −1 |
+| (−1, 1) | −1 | 1 | −1 | −1 |
+| (−1, −1) | −1 | 1 | 1 | −1 |
+| **Sum = final weights** | | **2** | **2** | **−2** |
+
+Same answer as the professor's step-by-step table (2, 2, −2), without the bookkeeping. It also shows that **the order of the patterns does not matter**.
+
+> [!tip] In terms you already know
+> This is a dot product between each feature column and the label column: an un-normalised correlation (Xᵀt). There is **no loss and no error signal**. The net never checks whether it is already right; it adds up agreement and stops after one pass.
+
+### Why the professor insists on bipolar (+1/−1) data
+With binary 0/1 data, the product xᵢ·t is 0 whenever the input **or** the target is 0. So every example whose answer is 0 teaches nothing, and the net only learns from rows where everything is 1. Binary AND learns only from (1, 1), ends at w₁ = w₂ = b = 1, and then fires for **every** input (y_in = 1, 2, 2, 3). With −1 in place of 0, "input on, target off" gives −1 and "both off" gives +1: every row now counts.
+
+### Why Hebb fails on XOR, in one line
+For XOR, input x₁ agrees with the target exactly as often as it disagrees, and so does x₂ (and the targets are balanced), so every sum is **0**: w₁ = w₂ = b = 0. Neither input on its own tells you anything about XOR, and a correlation rule can only use what each input says on its own. (Deeper reason: XOR is not linearly separable, see [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]].)
+
+### Watch the line move
+Each update moves the decision line w₁x₁ + w₂x₂ + b = 0. For AND it starts by cutting off only (−1, −1), swings to the x₁-axis, and ends at x₂ = −x₁ + 1, where only (1, 1) is on the + side.
+
+![[u2-02-hebb-lines.svg|640]]
 
 ---
 
-## Part B — 14-mark answer (about 7–8 pages)
+## Part 2 · The 14-mark answer
 
-> [!tip] Exam focus
-> **(a) Real questions on this topic:** GU Q1(b) "Explain Hebb network for AND" [2] · PU Q5(a) "Explain the architecture, training, and testing algorithm of a Hebbian Neural Network. Train a Hebb network to implement a bipolar logical AND function with inputs X1, X2 ∈ {+1, −1} and target Y ∈ {+1, −1}. Show the step-by-step weight updates across all four input patterns." [7].
-> **(b) How it can be asked as a 14-marker, and (c) what to write in which order:**
-> 1. **"Explain the architecture, training and testing algorithm of the Hebb network; train it for bipolar AND"** (the PU question at 14 marks). Introduction → Definition → Diagram 1 → training algorithm → Diagram 2 (flowchart) → testing → AND numerical with row working → Diagram 3 (weight boxes) → vector-form check → testing table → Diagram 4 (decision line) → why bipolar → characteristics → advantages/limitations → comparison → conclusion.
-> 2. **"Design Hebb nets for AND and OR with bipolar data and draw the decision boundaries."** Short theory (definition, Diagram 1, algorithm), then both numericals in full: AND (table, Diagram 3, Diagram 4) and OR (table, testing, Diagram 5), the b = Σt check and the "same weights, different bias" point.
-> 3. **"Why are bipolar inputs and targets preferred? What are the limitations of the Hebb net?"** Definition and rule → why bipolar (binary failure tables) → XOR limitation with Diagram 6 → advantages/limitations → comparison with MP and perceptron.
-> 4. **Joined with Unit III:** "Explain Hebbian learning and the Hebb network" — take the postulate, local rule and unsupervised form from [[NN-U3-02 Hebbian Learning Rule]] Part B, then this note's architecture, algorithm and AND table.
+> [!question] Typical 14-mark form (PU Q5(a) / T-11771 Q4(b) Hebb part, expanded)
+> Describe the Hebb learning model: architecture, training and testing algorithms. Illustrate the Hebb network for AND and OR functions.
 
-
-**Likely questions [predicted]:** "Explain the architecture, training and testing algorithm of the Hebb network." · "Design a Hebb net to implement AND (or OR) with bipolar inputs and targets; draw the decision boundary." · "Why are bipolar inputs and targets preferred in a Hebb network?" · **Asked:** "Explain the architecture, training, and testing algorithm of a Hebbian Neural Network. Train a Hebb network to implement a bipolar logical AND function with inputs X1, X2 ∈ {+1, −1} and target Y ∈ {+1, −1}. Show the step-by-step weight updates across all four input patterns." [Pre-University 21-11-2026, Q5(a), 7 marks]
-
-**Page plan**
-
-| Page | Write |
-|---|---|
-| 1 | Introduction · Definition (boxed) · Hebb rule · Diagram 1 (architecture) |
-| 2 | Training algorithm · Diagram 2 (flowchart) · testing algorithm |
-| 3 | AND numerical: training table with working · Diagram 3 (weight boxes) |
-| 4 | Vector-form check · testing table · Diagram 4 (AND decision line) |
-| 5 | OR numerical: training table · testing · Diagram 5 (OR decision line) |
-| 6 | Why bipolar: binary and mixed failure tables |
-| 7 | Characteristics · XOR limitation with Diagram 6 · advantages/limitations |
-| 7½–8 | Comparison table · Conclusion |
+*Page plan (about 6 pages, 5 diagrams):* p1 §1–4 · p2 §5–6 · p3 §7–8 · p4 §9 · p5 §10–11 · p6 §12–14.
 
 ### 1. Introduction
-The MP neuron (Topic 1) has fixed weights that a designer must work out. The **Hebb network** is the first network that **learns** its weights from examples.
+The Hebb network is the simplest neural network that **learns** its weights. It is based on the learning principle stated by **Donald Hebb (1949)**: in the brain, learning happens by a **change in the synaptic gap**. Unlike the M–P neuron, whose weights are designed by analysis, the Hebb net obtains its weights from training pairs in a single pass. It is used for pattern association, pattern categorisation and pattern classification.
 
-It is based on **Donald Hebb's postulate (1949)**: when neuron A repeatedly takes part in firing neuron B, the A→B connection becomes stronger. The rule is **local** — it uses only the activity of the two connected units — and very simple, since no error is calculated. It is used for simple pattern classification such as AND and OR, and it is the basis of the associative memories in Unit IV.
+### 2. Hebb's statement and definition
+*"When an axon of cell A is near enough to excite cell B, and repeatedly or permanently takes place in firing it, some growth process or metabolic change takes place in one or both the cells such that A's efficiency, as one of the cells firing B, is increased."*
 
-### 2. Definition (draw a box around it)
 > [!note] Definition
-> A **Hebb network** is a single-layer network trained by the **Hebb rule**: the weight between two units increases in proportion to the product of their activations, **Δwᵢ = xᵢ · y**. For supervised training, y is set to the target t, so **wᵢ(new) = wᵢ(old) + xᵢt** and **b(new) = b(old) + t**.
+> A **Hebb network** is a single-layer network trained by the **Hebb rule**: the weight change equals the **product of the input and the learning signal (the output)**. If two interconnected neurons are "on" together, the weight between them increases. During training the output is set to the target (y = t).
 
-**Hebb's postulate (quote if you remember it):** *"When an axon of cell A is near enough to excite a cell B and repeatedly or persistently takes part in firing it, some growth process or metabolic change takes place in one or both cells such that A's efficiency, as one of the cells firing B, is increased."*
+### 3. Hebb learning rule
+**wᵢ(new) = wᵢ(old) + xᵢ y,  b(new) = b(old) + y**   (vector form: w(new) = w(old) + x y, i.e. Δw = x y)
 
-### 3. Diagram 1 — Architecture
-> [!example] ✏️ Draw this (Diagram 1: architecture)
-~~~
-                 BIAS UNIT
-      x₀ = 1 ────(b)──────┐
-                          │
-      X₁ ──x₁───(w₁)──────┼──►  ┌──────────────────────┐     ┌───────────────┐
-                          │     │ y_in = b + Σ xᵢwᵢ    │ ──► │ bipolar step  │ ──► y
-      X₂ ──x₂───(w₂)──────┤     └──────────────────────┘     │ 1 if ≥ 0      │
-       ⋮                  │                                  │ −1 if < 0     │
-      Xₙ ──xₙ───(wₙ)──────┘                                  └───────────────┘
-   INPUT UNITS        WEIGHTS              OUTPUT UNIT Y
-~~~
-Explain under it (3 lines): n input units and a bias unit (always 1) connect to one output unit; there is one layer of adjustable weights; the output uses a bipolar step.
+There is no learning rate, the weights start at zero, and one pass over the data is enough. Summed over one pass, wᵢ = Σ xᵢt and b = Σ t.
 
-### 4. Training algorithm (write all steps)
-**Step 0:** Initialise all weights and the bias to zero: wᵢ = 0, b = 0.
-**Step 1:** For each training pair **s : t**, do Steps 2–4.
-**Step 2:** Set the input activations: **xᵢ = sᵢ**.
-**Step 3:** Set the output activation to the target: **y = t**.
-**Step 4:** Update: **wᵢ(new) = wᵢ(old) + xᵢy**; **b(new) = b(old) + y**.
-**Step 5:** Stop after all pairs have been presented once (**one epoch**).
+### 4. Why bipolar data is used
+The update xᵢy cannot tell apart (1) input "on", target "off" and (2) input and target both "off" when the data is binary: the product is 0 in both cases, so nothing is learned from patterns with target 0. **Training with bipolar data is advantageous.**
 
-Vector form: after all P patterns, **w = Σₚ xₚ tₚ** and **b = Σₚ tₚ**.
-
-### 5. Diagram 2 — Flowchart of Hebb training
-> [!example] ✏️ Draw this (Diagram 2: flowchart of Hebb training)
-~~~
-              ┌───────────┐
-              │   START   │
-              └─────┬─────┘
-                    ▼
-        ┌─────────────────────────┐
-        │ Initialise wᵢ = 0, b = 0│
-        └───────────┬─────────────┘
-                    ▼
-        ┌────────────────────────┐   no
-        │ Any training pair s:t  │──────────────┐
-        │ left?                  │              │
-        └───────────┬────────────┘              ▼
-                    │ yes                  ┌─────────┐
-                    ▼                      │  STOP   │
-        ┌────────────────────────┐         └─────────┘
-        │ Set xᵢ = sᵢ ; y = t    │
-        └───────────┬────────────┘
-                    ▼
-        ┌────────────────────────┐
-        │ wᵢ(new) = wᵢ(old)+xᵢy  │
-        │ b(new)  = b(old) + y   │
-        └───────────┬────────────┘
-                    │
-                    └──────────► back to "Any training pair left?"
-~~~
-
-### 6. Testing algorithm
-**Step 0:** Use the final weights from training.
-**Step 1:** For each test vector x: compute **y_in = b + Σ xᵢwᵢ**.
-**Step 2:** Output **y = 1 if y_in ≥ 0, else −1**; compare with the target if known.
-
-**Decision boundary:** **b + w₁x₁ + w₂x₂ = 0** — a straight line for two inputs; one side gives +1, the other −1.
-
-**Why testing is a separate step.** During training the output is clamped to the target (y = t), so the network never "answers" anything; it only accumulates x·t into the weights. Testing is the first time the network uses those weights on its own: it computes y_in, applies the bipolar step and its answer is compared with the target. A Hebb net can therefore finish training and still be wrong on some inputs (as with binary data or XOR), which is why every numerical must end with a testing table.
-
-### 7. Worked numerical 1 — Hebb net for AND (bipolar inputs and targets)
-Bipolar AND: (1, 1) → 1; (1, −1) → −1; (−1, 1) → −1; (−1, −1) → −1. Start w₁ = w₂ = b = 0.
-
-| Input (x₁, x₂, 1) | Target t | Δw₁ = x₁t | Δw₂ = x₂t | Δb = t | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|
-| start | | | | | 0 | 0 | 0 |
-| (1, 1, 1) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| (1, −1, 1) | −1 | −1 | 1 | −1 | 0 | 2 | 0 |
-| (−1, 1, 1) | −1 | 1 | −1 | −1 | 1 | 1 | −1 |
-| (−1, −1, 1) | −1 | 1 | 1 | −1 | **2** | **2** | **−2** |
-
-**Working for each row** (this is what earns the marks):
-- Row 1: (0, 0, 0) + (1, 1, 1) = **(1, 1, 1)**.
-- Row 2: Δ = (1·(−1), (−1)·(−1), −1) = (−1, 1, −1) → **(0, 2, 0)**.
-- Row 3: Δ = ((−1)·(−1), 1·(−1), −1) = (1, −1, −1) → **(1, 1, −1)**.
-- Row 4: Δ = ((−1)·(−1), (−1)·(−1), −1) = (1, 1, −1) → **(2, 2, −2)**.
-
-> [!example] ✏️ Draw this (Diagram 3: the weights after each AND pattern, as boxes)
-~~~
- pattern : target →
- start           (1,1):+1        (1,−1):−1       (−1,1):−1       (−1,−1):−1
-┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
-│ w₁ = 0    │   │ w₁ = 1    │   │ w₁ = 0    │   │ w₁ = 1    │   │ w₁ = 2    │
-│ w₂ = 0    │──►│ w₂ = 1    │──►│ w₂ = 2    │──►│ w₂ = 1    │──►│ w₂ = 2    │
-│ b  = 0    │   │ b  = 1    │   │ b  = 0    │   │ b  = −1   │   │ b  = −2   │
-└───────────┘   └───────────┘   └───────────┘   └───────────┘   └───────────┘
-~~~
-Label each arrow with its pattern and target; each box is (w₁, w₂, b) after that update.
-
-**Check in vector form (w = Σ x·t, b = Σ t).** Multiply each augmented input (x₁, x₂, 1) by its target and add:
-(1, 1, 1)(+1) + (1, −1, 1)(−1) + (−1, 1, 1)(−1) + (−1, −1, 1)(−1)
-= (1, 1, 1) + (−1, 1, −1) + (1, −1, −1) + (1, 1, −1) = **(2, 2, −2)** ✔.
-This shows that the order of the patterns does not matter: the Hebb weights are just the sum of input × target over the training set. **What the numbers mean:** each pattern pulls the weight vector towards x if t = +1 and away from x if t = −1. Only (1, 1) is "positive", so the weights end up pointing towards (1, 1), and three "negative" targets make the bias strongly negative, so the neuron fires only when both inputs are +1.
-
-> [!success] Answer (AND)
-> **w₁ = 2, w₂ = 2, b = −2.**
-
-**Testing:**
-
-| x₁ | x₂ | y_in = −2 + 2x₁ + 2x₂ | y | t |
+| Case | Binary x, y | Δw = xy | Bipolar x, y | Δw = xy |
 |---|---|---|---|---|
-| 1 | 1 | 2 | 1 | 1 ✔ |
-| 1 | −1 | −2 | −1 | −1 ✔ |
-| −1 | 1 | −2 | −1 | −1 ✔ |
-| −1 | −1 | −6 | −1 | −1 ✔ |
+| Input on, target off | 1, 0 | 0 | 1, −1 | −1 |
+| Both off | 0, 0 | 0 | −1, −1 | +1 |
 
-**Decision line:** −2 + 2x₁ + 2x₂ = 0 → **x₂ = −x₁ + 1** (through (1, 0) and (0, 1)).
-> [!example] ✏️ Draw this (Diagram 4: AND decision line)
-~~~
-            x₂
-             │ ╲
-   (−1,1) ○  1 ╲    ● (1,1)        ● = +1 (target 1)
-             │   ╲                 ○ = −1 (target −1)
-   ──────────┼─────╲──────── x₁
-            0│     1╲
-   (−1,−1) ○ │  ○ (1,−1)
-             │        ╲  line x₂ = −x₁ + 1
-~~~
+(Binary AND trained by Hebb ends at w₁ = w₂ = b = 1 and fires for every input; bipolar AND is correct.)
 
-### 8. Worked numerical 2 — Hebb net for OR (bipolar)
-Bipolar OR: (1, 1) → 1; (1, −1) → 1; (−1, 1) → 1; (−1, −1) → −1.
+### 5. Architecture ✏️ Diagram 1
 
-| Input (x₁, x₂, 1) | t | Δw₁ | Δw₂ | Δb | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|
-| start | | | | | 0 | 0 | 0 |
-| (1, 1, 1) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| (1, −1, 1) | 1 | 1 | −1 | 1 | 2 | 0 | 2 |
-| (−1, 1, 1) | 1 | −1 | 1 | 1 | 1 | 1 | 3 |
-| (−1, −1, 1) | −1 | 1 | 1 | −1 | **2** | **2** | **2** |
+![[u2-02-hebb-net.svg|520]]
 
-> [!success] Answer (OR)
-> **w₁ = 2, w₂ = 2, b = 2.**
+- **Input units X₁ … Xₙ** with identity activation (xᵢ = sᵢ).
+- **Bias unit** with constant input 1 and weight b.
+- **One output unit Y**, whose activation is clamped to the target during training (y = t).
+- One layer of adjustable weights w₁ … wₙ: a single-layer feed-forward net.
 
-**Testing:** (1, 1): 2 + 2 + 2 = 6 → 1 ✔ · (1, −1): 2 → 1 ✔ · (−1, 1): 2 → 1 ✔ · (−1, −1): −2 → −1 ✔.
-**Decision line:** 2 + 2x₁ + 2x₂ = 0 → **x₂ = −x₁ − 1** (through (−1, 0) and (0, −1)); only (−1, −1) lies on the negative side. The line is the AND line moved down-left.
+### 6. Flowchart of training (Fig. 2-21) ✏️ Diagram 2
 
-> [!example] ✏️ Draw this (Diagram 5: OR decision line)
-~~~
-                 x₂
-   ● (−1,1)      │       ● (1,1)        ● = +1 (target 1)
-                 │                      ○ = −1 (target −1)
-   ──────×───────┼──────────────► x₁    × = points on the line
-     (−1,0)╲     │
-            ╲    │
-   ○ (−1,−1) ╲   │       ● (1,−1)
-              ╲  ×(0,−1)
-               ╲    line x₂ = −x₁ − 1
-~~~
-Label the line, its two crossing points and which side is +1; compare with Diagram 4: same slope (same weights), different position (different bias).
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Initialize weights: wᵢ = 0, b = 0"]
+    B --> C{"For each training pair s : t"}
+    C -- "Yes" --> D["Activate input units: xᵢ = sᵢ"]
+    D --> E["Activate output unit: y = t"]
+    E --> F["Weight update: wᵢ(new) = wᵢ(old) + xᵢ y"]
+    F --> G["Bias update: b(new) = b(old) + y"]
+    G --> C
+    C -- "No (all pairs done)" --> H(["Stop"])
+```
 
-**Vector-form check (OR):** (1, 1, 1)(+1) + (1, −1, 1)(+1) + (−1, 1, 1)(+1) + (−1, −1, 1)(−1) = (1, 1, 1) + (1, −1, 1) + (−1, 1, 1) + (1, 1, −1) = **(2, 2, 2)** ✔. Here three targets are +1, so the bias is pulled up to +2 and the neuron fires unless both inputs are −1.
+One pass over the pairs; there is no error check and no loop over epochs. (The textbook figure draws no return arrow; the "G → For each" arrow here only means "take the next pair". You may draw it that way.)
 
-**Quick check for both:** b = Σ t. AND: 1 − 1 − 1 − 1 = −2 ✔. OR: 1 + 1 + 1 − 1 = 2 ✔. Same weights, different bias — the bias slides the line.
+### 7. Training algorithm
+- **Step 0:** Initialise the weights to zero: wᵢ = 0 for i = 1 to n; b = 0.
+- **Step 1:** Perform Steps 2–4 for each training input vector and target pair **s : t**.
+- **Step 2:** Set the input activations (identity function): **xᵢ = sᵢ**.
+- **Step 3:** Set the output activation: **y = t**.
+- **Step 4:** Adjust weights and bias: **wᵢ(new) = wᵢ(old) + xᵢy**; **b(new) = b(old) + y**.
 
-### 9. Why bipolar data and not binary? (write with the failure table)
-1. **Zero targets teach nothing:** t = 0 gives Δw = x·0 = 0, so the net learns only from "yes" examples.
-2. **Zero inputs teach nothing:** xᵢ = 0 gives Δwᵢ = 0 even when t ≠ 0.
-3. **Bipolar lets weights decrease:** a −1 target pushes the weights the other way, so the net also learns what is **not** the class.
+### 8. Testing algorithm
+- **Step 0:** Use the final weights and bias from training.
+- **Step 1:** For each input vector x, do Steps 2–4.
+- **Step 2:** Set the input activations xᵢ.
+- **Step 3:** Net input **y_in = b + Σ xᵢwᵢ**.
+- **Step 4:** Output **y = 1 if y_in ≥ 0, else −1**; compare with the target.
 
-**Binary AND (inputs 0/1, targets 0/1):**
+(The testing steps are asked in the papers but are not written in the professor's notes. This is the standard form.)
 
-| x₁ | x₂ | t | Δw₁ | Δw₂ | Δb | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|---|
-| start | | | | | | 0 | 0 | 0 |
-| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1 | 1 | 1 | 1 | 1 | 1 | **1** | **1** | **1** |
+### 9. Hebb net for AND (bipolar inputs and targets) ✏️ Diagram 3
+Data (Table 9): [x₁ x₂ b] → t: [1 1 1] → 1; [1 −1 1] → −1; [−1 1 1] → −1; [−1 −1 1] → −1. Start w₁ = w₂ = b = 0.
 
-With the usual threshold 0 (y = 1 if y_in > 0), y_in = 1, 2, 2, 3 for the four inputs — all positive, so the net outputs 1 for every input and three rows are **wrong**. Binary inputs with bipolar targets also fail:
+| x₁ | x₂ | b | y = t | Δw₁ = x₁y | Δw₂ = x₂y | Δb = y | w₁ | w₂ | b |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | −1 | 1 | −1 | −1 | 1 | −1 | 0 | 2 | 0 |
+| −1 | 1 | 1 | −1 | 1 | −1 | −1 | 1 | 1 | −1 |
+| −1 | −1 | 1 | −1 | 1 | 1 | −1 | **2** | **2** | **−2** |
 
-| x₁ | x₂ | t | Δw₁ | Δw₂ | Δb | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|---|
-| start | | | | | | 0 | 0 | 0 |
-| 0 | 0 | −1 | 0 | 0 | −1 | 0 | 0 | −1 |
-| 0 | 1 | −1 | 0 | −1 | −1 | 0 | −1 | −2 |
-| 1 | 0 | −1 | −1 | 0 | −1 | −1 | −1 | −3 |
-| 1 | 1 | 1 | 1 | 1 | 1 | **0** | **0** | **−2** |
+**Working for the first two rows:** pattern 1: Δw₁ = 1 × 1 = 1, Δw₂ = 1 × 1 = 1, Δb = 1 → (1, 1, 1). Pattern 2: Δw₁ = 1 × (−1) = −1, Δw₂ = (−1) × (−1) = 1, Δb = −1 → (0, 2, 0).
 
-The weights end at (0, 0, −2), so y_in = −2 for every input and (1, 1) is wrong. The zero inputs blocked the weight changes in three of the four rows.
+**Separating line after each pattern:** x₂ = (−w₁/w₂)x₁ − b/w₂
+- After pattern 1: x₂ = −x₁ − 1 (cuts off only (−1, −1)).
+- After pattern 2: x₂ = 0 (top two points on the + side).
+- After patterns 3 and 4: **x₂ = −x₁ + 1** (only (1, 1) on the + side).
 
-### 10. Characteristics of the Hebb network
-1. **Single layer** of weights; one output unit (can be extended to several).
-2. **Supervised use of an unsupervised rule:** y is clamped to t.
-3. **No error is computed** — weights change for every pattern, right or wrong.
-4. **One epoch**; no learning rate; weights start at zero.
-5. **Correlation learning:** w = Σ x·t; the order of patterns does not matter.
-6. **Local:** each weight uses only its own input and the output.
+Draw the figure in Part 1 (the first three panels), or at least the final panel. **Final weights: w₁ = 2, w₂ = 2, b = −2.**
+
+**Testing:** y_in = −2 + 2x₁ + 2x₂ = 2, −2, −2, −6 → y = 1, −1, −1, −1 = targets ✔. Final net: draw Diagram 1 with b = −2, w₁ = 2, w₂ = 2.
+
+### 10. Hebb net for OR (bipolar) ✏️ Diagram 4
+Data (Table 11): [1 1 1] → 1; [1 −1 1] → 1; [−1 1 1] → 1; [−1 −1 1] → −1. Start at zero.
+
+| x₁ | x₂ | b | y = t | Δw₁ | Δw₂ | Δb | w₁ | w₂ | b |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | −1 | 1 | 1 | 1 | −1 | 1 | 2 | 0 | 2 |
+| −1 | 1 | 1 | 1 | −1 | 1 | 1 | 1 | 1 | 3 |
+| −1 | −1 | 1 | −1 | 1 | 1 | −1 | **2** | **2** | **2** |
+
+Separating line: x₂ = (−2/2)x₁ − 2/2 = **−x₁ − 1**; only (−1, −1) lies on the − side (last panel of the figure). **Final weights: w₁ = 2, w₂ = 2, b = 2.** Testing: y_in = 6, 2, 2, −2 → 1, 1, 1, −1 ✔.
 
 ### 11. Limitation shown on XOR
+Data (Table 13): [1 1 1] → −1; [1 −1 1] → 1; [−1 1 1] → 1; [−1 −1 1] → −1. The weight changes are (−1, −1, −1), (1, −1, 1), (−1, 1, 1) and (1, 1, −1), which sum to **w₁ = w₂ = b = 0**. Every y_in = 0, so the net cannot classify XOR: XOR is not linearly separable, and no single-layer net can represent it.
 
-| (x₁, x₂, 1) | t | w after update |
-|---|---|---|
-| (1, 1, 1) | −1 | (−1, −1, −1) |
-| (1, −1, 1) | 1 | (0, −2, 0) |
-| (−1, 1, 1) | 1 | (−1, −1, 1) |
-| (−1, −1, 1) | −1 | **(0, 0, 0)** |
-
-All updates cancel → y_in = 0 for every input → the net cannot learn XOR (not linearly separable).
-
-> [!example] ✏️ Draw this (Diagram 6: XOR — the Hebb updates cancel to zero)
-~~~
- pattern : target →
- start           (1,1):−1        (1,−1):+1       (−1,1):+1       (−1,−1):−1
-┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
-│ w₁ = 0    │   │ w₁ = −1   │   │ w₁ = 0    │   │ w₁ = −1   │   │ w₁ = 0    │
-│ w₂ = 0    │──►│ w₂ = −1   │──►│ w₂ = −2   │──►│ w₂ = −1   │──►│ w₂ = 0    │
-│ b  = 0    │   │ b  = −1   │   │ b  = 0    │   │ b  = 1    │   │ b  = 0    │
-└───────────┘   └───────────┘   └───────────┘   └───────────┘   └───────────┘
-~~~
-Label the last box "all zero: y_in = 0 for every input"; the pairs of patterns with opposite targets undo each other.
-
-**Why they cancel.** In vector form, w = (1, 1, 1)(−1) + (1, −1, 1)(+1) + (−1, 1, 1)(+1) + (−1, −1, 1)(−1) = (0, 0, 0). Every input that "votes" for a weight is matched by another with the opposite target, because XOR's 1s and 0s sit on opposite diagonals. No straight line separates them, so no single set of weights can be right for all four.
-
-### 12. Advantages, limitations and applications
+### 12. Features, advantages and limitations
+1. Single layer of weights, one output unit, bias from a unit fixed at 1.
+2. No error is computed: weights change for every pattern, right or wrong.
+3. One pass; no learning rate; weights start at zero; pattern order does not matter.
+4. Local: each weight uses only its own input and the output.
 
 | Advantages | Limitations |
 |---|---|
-| Very simple; one pass over the data | No error correction |
-| Biologically motivated | Fails with binary data |
-| No learning rate to tune | No convergence guarantee |
-| Local, fast computation | Weights can grow without bound |
-| Basis of associative memory | Linearly separable problems only (XOR → all zeros) |
+| Very simple; one pass over the data | No error correction, no convergence guarantee |
+| Biologically motivated (synaptic change) | Fails with binary data |
+| No learning rate to tune | Cannot learn XOR (weights cancel to 0) |
+| Basis of associative memory (Unit IV) | Weights can grow without limit with more data |
 
-**Applications:** logic functions with bipolar data · simple pattern classification (e.g., a 3 × 3 bipolar "I" vs "O") · associative memories (auto, hetero, BAM) whose weight matrices are Hebb sums (Unit IV) · Hebbian learning in unsupervised nets (Unit III).
+### 13. Comparison
 
-### 13. Comparison: MP vs Hebb vs perceptron (always include)
-
-| Basis | MP neuron | Hebb network | Perceptron |
+| Basis | M–P neuron | Hebb network | Perceptron |
 |---|---|---|---|
-| Weights | Fixed by design | Learned | Learned |
-| Rule | None | Δw = x·t | Δw = α·t·x (only if wrong) |
-| Uses error? | — | No | Yes |
-| Data | Binary | Bipolar | Binary / bipolar |
-| Epochs | — | One | Until no change |
-| Convergence guarantee | — | None | Yes, if linearly separable |
+| Weights | Fixed by analysis | Learned | Learned |
+| Rule | None | Δwᵢ = xᵢt | Δwᵢ = αtxᵢ, only if y ≠ t |
+| Uses an error? | No | No | Yes |
+| Data | Binary | Bipolar | Binary or bipolar |
+| Passes | None | One | Until no weight changes |
 
 ### 14. Conclusion
-- The Hebb network learns by the Hebb rule Δwᵢ = xᵢt, Δb = t, from zero weights in one epoch, with a single layer of weights and a bipolar output.
-- With bipolar data it learns **AND → (2, 2, −2)** and **OR → (2, 2, 2)**, both verified on all four inputs.
-- Binary data fails because zeros give no weight change.
-- It does not use the error, so it cannot correct mistakes and fails on XOR — the perceptron fixes the first of these.
+The Hebb network turns Hebb's principle into the rule wᵢ(new) = wᵢ(old) + xᵢy with y = t, learning in one pass from zero weights. With bipolar data it learns AND (2, 2, −2; line x₂ = −x₁ + 1) and OR (2, 2, 2; line x₂ = −x₁ − 1) correctly. Binary data wastes patterns with target 0, and XOR's weights cancel to zero, so the Hebb net is limited to simple linearly separable problems and has no error correction. The perceptron adds that correction.
 
 ---
 
-## Part C — The 7-mark answer (about 3.5-4 pages)
+## Part 3 · Shorter answers (built from Part 2)
 
-**Likely 7-mark question:** "Explain the architecture, training, and testing algorithm of a Hebbian Neural Network. Train a Hebb network to implement a bipolar logical AND function with inputs X1, X2 ∈ {+1, −1} and target Y ∈ {+1, −1}. Show the step-by-step weight updates across all four input patterns." [Pre-University 21-11-2026, Q5(a)]
+### 7 marks · T-11771 Q4(b): why XOR fails with MCP + the Hebb model with AND and OR
+- **XOR part (½ page):** §10 of [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]] (the four inequalities + the XOR square).
+- **Hebb part:** §2 definition, §3 rule, §5 diagram, §7 training, §8 testing, §9 AND table + final line, §10 OR result (final weights and line only), §14 conclusion.
 
-*Page plan: Page 1: introduction, definition with the Hebb rule, Diagram 1 (architecture) · Page 2: training algorithm, Diagram 2 (flowchart), testing algorithm · Page 3: AND numerical (given data, formulas, row-by-row working, table, boxed answer) · Page 3½–4: testing table, Diagram 3 (decision line), why bipolar, advantages/limitations, conclusion.*
+### 7 marks · PU Q5(a): Hebb architecture, training, testing; bipolar AND step by step
+§1, §2, §4 (one line), §5, §7, §8, then **§9 in full** (the working for every row, the table, the three lines and the test), §14.
 
-### 1. Introduction
-The McCulloch-Pitts neuron has fixed weights that a designer must work out. The **Hebb network** is the first network that **learns** its weights from examples. It is based on Hebb's postulate (1949): when neuron A repeatedly takes part in firing neuron B, the A→B connection becomes stronger. The rule is local and computes no error, so training takes a single pass over the data.
+### 2 marks · T-11680 Q1(b): Explain the Hebb network for AND
+A Hebb net learns by wᵢ(new) = wᵢ(old) + xᵢy and b(new) = b(old) + y with y = t, starting from zero. For AND with bipolar data, the weights after the four patterns are (1, 1, 1) → (0, 2, 0) → (1, 1, −1) → **(2, 2, −2)**. The separating line is x₂ = −x₁ + 1. Test: y_in = 2, −2, −2, −6 gives 1, −1, −1, −1, which is AND. *Draw the net with b = −2, w₁ = w₂ = 2, and the AND table.*
 
-### 2. Definition
-> [!note] Definition
-> A **Hebb network** is a single-layer network trained by the **Hebb rule**: the weight between two units increases in proportion to the product of their activations, **Δwᵢ = xᵢ·y**. In supervised training y is set to the target t, so **wᵢ(new) = wᵢ(old) + xᵢt** and **b(new) = b(old) + t**.
+### 2 marks · Likely: Why bipolar and not binary data in a Hebb net?
+The update Δw = xy is zero whenever x or y is 0, so with binary data the net cannot tell "input on, target off" from "both off", and patterns with target 0 teach nothing. Binary AND ends at w = (1, 1), b = 1 and fires for every input. Bipolar values (±1) give non-zero, different updates (−1 and +1) for the two cases, so every pattern teaches the net. *Use the two-row table in §4.*
 
-### 3. Architecture
-> [!example] ✏️ Draw this (Diagram 1)
-~~~
-      x₀ = 1 ────(b)──────┐   BIAS UNIT
-      X₁ ──x₁───(w₁)──────┼──► [ y_in = b + Σ xᵢwᵢ ] ──► [ bipolar step ] ──► y
-      X₂ ──x₂───(w₂)──────┤                              1 if y_in ≥ 0
-       ⋮                  │                             −1 if y_in < 0
-      Xₙ ──xₙ───(wₙ)──────┘
-   INPUT UNITS       WEIGHTS                   OUTPUT UNIT Y
-~~~
-n input units and a bias unit (always 1) connect to one output unit through one layer of adjustable weights. Inputs and targets are **bipolar** (+1/−1).
-
-### 4. Training algorithm
-- **Step 0:** initialise all weights and the bias to zero: wᵢ = 0, b = 0.
-- **Step 1:** for each training pair s : t, do Steps 2–4.
-- **Step 2:** set input activations xᵢ = sᵢ.
-- **Step 3:** set the output activation to the target, y = t.
-- **Step 4:** update wᵢ(new) = wᵢ(old) + xᵢy and b(new) = b(old) + y.
-- **Step 5:** stop after one epoch (all pairs presented once). In vector form, w = Σₚ xₚtₚ and b = Σₚ tₚ.
-
-> [!example] ✏️ Draw this (Diagram 2: flowchart)
-~~~
- START → wᵢ = 0, b = 0 → ┌─► pair s:t left? ── no ──► STOP
-                         │        │ yes
-                         │        ▼
-                         │   xᵢ = sᵢ ; y = t
-                         │        ▼
-                         └── wᵢ += xᵢy ; b += y
-~~~
-
-### 5. Testing algorithm
-For each test vector x: compute y_in = b + Σ xᵢwᵢ and output y = 1 if y_in ≥ 0, else −1. The decision boundary is the line b + w₁x₁ + w₂x₂ = 0. Testing matters because training clamps y = t and never checks the output; only the testing table shows whether the learned weights are actually right for every input.
-
-### 6. Numerical: Hebb net for bipolar AND
-**Given:** (1, 1) → 1; (1, −1) → −1; (−1, 1) → −1; (−1, −1) → −1. Initial w₁ = w₂ = b = 0.
-**Formulas:** Δw₁ = x₁t, Δw₂ = x₂t, Δb = t; new = old + Δ.
-
-**Step-by-step updates:**
-- **Pattern 1** (1, 1), t = 1: Δ = (1·1, 1·1, 1) = (1, 1, 1); w = (0, 0, 0) + (1, 1, 1) = **(1, 1, 1)**.
-- **Pattern 2** (1, −1), t = −1: Δ = (1·(−1), (−1)·(−1), −1) = (−1, 1, −1); w = **(0, 2, 0)**.
-- **Pattern 3** (−1, 1), t = −1: Δ = ((−1)·(−1), 1·(−1), −1) = (1, −1, −1); w = **(1, 1, −1)**.
-- **Pattern 4** (−1, −1), t = −1: Δ = ((−1)·(−1), (−1)·(−1), −1) = (1, 1, −1); w = **(2, 2, −2)**.
-
-| Input (x₁, x₂, 1) | t | Δw₁ = x₁t | Δw₂ = x₂t | Δb = t | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|
-| start | | | | | 0 | 0 | 0 |
-| (1, 1, 1) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| (1, −1, 1) | −1 | −1 | 1 | −1 | 0 | 2 | 0 |
-| (−1, 1, 1) | −1 | 1 | −1 | −1 | 1 | 1 | −1 |
-| (−1, −1, 1) | −1 | 1 | 1 | −1 | **2** | **2** | **−2** |
-
-> [!success] Answer
-> Final weights **w₁ = 2, w₂ = 2, b = −2**. Check: b = Σt = 1 − 1 − 1 − 1 = −2 ✓.
-
-### 7. Testing the trained net
-
-| x₁ | x₂ | y_in = −2 + 2x₁ + 2x₂ | y | Target |
-|---|---|---|---|---|
-| 1 | 1 | 2 | 1 | 1 ✓ |
-| 1 | −1 | −2 | −1 | −1 ✓ |
-| −1 | 1 | −2 | −1 | −1 ✓ |
-| −1 | −1 | −6 | −1 | −1 ✓ |
-
-**Decision line:** −2 + 2x₁ + 2x₂ = 0, i.e. **x₂ = −x₁ + 1**, passing through (1, 0) and (0, 1); only (1, 1) lies on the positive side.
-> [!example] ✏️ Draw this (Diagram 3: decision line)
-~~~
-            x₂
-   (−1,1) ○  │ ╲      ● (1,1)     ● = +1
-             │   ╲                ○ = −1
-   ──────────┼─────╲──── x₁
-   (−1,−1) ○ │   ○ (1,−1)  ╲  x₂ = −x₁ + 1
-~~~
-
-**Why bipolar data is used.** With binary data a target of 0 gives Δw = x·0 = 0 and an input of 0 gives Δwᵢ = 0, so the net learns only from "yes" examples; trained on binary AND it ends at (1, 1, 1) and outputs 1 for every input. A −1 target pushes the weights the other way, so the net also learns what is **not** the class.
-
-### 8. Advantages and limitations
-
-| Advantages | Limitations |
-|---|---|
-| Very simple; one pass over the data | No error correction: weights change even when the output is right |
-| Biologically motivated, local rule | Fails with binary data (zeros give Δw = 0) |
-| No learning rate to tune | Only linearly separable problems (XOR updates cancel to 0) |
-| Basis of associative memory (Unit IV) | Weights can grow without bound |
-
-### 9. Conclusion
-The Hebb network learns from zero weights in one epoch using Δwᵢ = xᵢt and Δb = t. With bipolar data it learns AND as (w₁, w₂, b) = (2, 2, −2), verified on all four inputs; the same answer comes directly from the vector form w = Σ x·t, so the order of the patterns does not matter. It uses no error, so it cannot correct mistakes; the perceptron adds that.
-
----
-
-## Part D — 2-mark answers (each fills one page)
-Formula for every 2-marker: **definition (2–3 lines) → explanation (4–6 lines) → small diagram or table → 3–4 key points → one example → one-line conclusion.**
-
-### (a) State the Hebb rule.
-**Statement.** The **Hebb rule** says that the weight of a connection increases in proportion to the product of the activations of the two units it joins: **Δwᵢ = xᵢ·y**. In the supervised Hebb network the output is set to the target, so **wᵢ(new) = wᵢ(old) + xᵢt** and **b(new) = b(old) + t**.
-
-**Explanation.** It comes from Hebb's postulate (1949): "cells that fire together, wire together". If an input and the output are both active with the same sign, their product is positive and the weight grows; if they have opposite signs, the product is negative and the weight shrinks (with bipolar data). The rule uses only the two connected units, so it is **local**, and it computes no error, so training is one pass over the data starting from zero weights.
-
-~~~
-   xᵢ ──(wᵢ)──► Y        Δwᵢ = xᵢ · t
-   same sign   → wᵢ grows
-   opposite    → wᵢ shrinks
-~~~
-
-**Key points.**
-- Weights start at 0; there is no learning rate.
-- After all patterns, w = Σ x·t and b = Σ t (order does not matter).
-- It is a correlation rule; it does not check whether the output is right.
-- Bipolar data is needed so that weights can also decrease.
-
-**Example.** For pattern (1, −1) with t = −1: Δw₁ = 1 × (−1) = −1, Δw₂ = (−1) × (−1) = +1, Δb = −1.
-
-**Conclusion.** The Hebb rule strengthens connections between units that are active together.
-
-### (b) Why does a Hebb net use bipolar data?
-**Answer in one line.** Because with binary (0/1) data, every zero input or zero target gives **Δw = x·t = 0**, so the net learns nothing from those patterns and fails; bipolar (+1/−1) data lets every pattern change the weights in both directions.
-
-**Explanation.** In binary AND, three of the four targets are 0, so those rows give no update at all and the net learns only from the single "yes" example. It ends with w = (1, 1), b = 1, so y_in = 1, 2, 2, 3 for the four inputs: all positive, so it answers 1 everywhere and three rows are wrong. With bipolar data, a −1 target pushes the weights the other way, so the net also learns what is **not** in the class.
-
-| Data | Final (w₁, w₂, b) for AND | Result |
-|---|---|---|
-| Binary inputs, binary targets | (1, 1, 1) | 3 of 4 rows wrong |
-| Binary inputs, bipolar targets | (0, 0, −2) | (1, 1) wrong |
-| Bipolar inputs and targets | (2, 2, −2) | All 4 correct |
-
-**Key points.**
-- Zero targets teach nothing; zero inputs teach nothing.
-- Bipolar values let weights decrease as well as increase.
-- Bipolar data makes the Hebb sum a true correlation.
-
-**Example.** Pattern (1, −1), t = −1 in bipolar AND changes the weights by (−1, +1, −1); in binary AND the matching pattern (1, 0), t = 0 changes nothing.
-
-**Conclusion.** The Hebb net needs bipolar data because zeros switch learning off.
-
-### (c) Train a Hebb net for bipolar OR (final weights and decision line).
-**Given.** Bipolar OR: (1, 1) → 1; (1, −1) → 1; (−1, 1) → 1; (−1, −1) → −1. Start w₁ = w₂ = b = 0. Rule: Δwᵢ = xᵢt, Δb = t.
-
-| Input (x₁, x₂, 1) | t | Δw₁ | Δw₂ | Δb | w₁ | w₂ | b |
-|---|---|---|---|---|---|---|---|
-| (1, 1, 1) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| (1, −1, 1) | 1 | 1 | −1 | 1 | 2 | 0 | 2 |
-| (−1, 1, 1) | 1 | −1 | 1 | 1 | 1 | 1 | 3 |
-| (−1, −1, 1) | −1 | 1 | 1 | −1 | **2** | **2** | **2** |
-
-**Working (row 4).** Δ = ((−1)(−1), (−1)(−1), −1) = (1, 1, −1); (1, 1, 3) + (1, 1, −1) = (2, 2, 2).
-
-**Answer.** **w₁ = 2, w₂ = 2, b = 2.** Check: b = Σt = 1 + 1 + 1 − 1 = 2 ✓.
-
-**Testing.** y_in = 2 + 2x₁ + 2x₂: (1, 1) → 6 → 1 ✓; (1, −1) → 2 → 1 ✓; (−1, 1) → 2 → 1 ✓; (−1, −1) → −2 → −1 ✓.
-
-**Decision line.** 2 + 2x₁ + 2x₂ = 0, i.e. **x₂ = −x₁ − 1**, through (−1, 0) and (0, −1). Only (−1, −1) lies on the negative side.
-
-~~~
-          x₂
-   ●(−1,1) │      ●(1,1)
-   ────────┼──────────── x₁
-  ╲        │
- ○(−1,−1)╲ │      ●(1,−1)      line x₂ = −x₁ − 1
-~~~
-
-**Key points.** AND and OR have the same weights (2, 2); only the bias differs (−2 vs +2), and the bias slides the line.
-
-**Conclusion.** The Hebb net learns OR as (2, 2, 2) in one epoch.
-
-### (d) Give two limitations of the Hebb network.
-**Context.** The Hebb network learns by Δwᵢ = xᵢt in one pass from zero weights. Because the rule only correlates inputs with targets and never measures the error, it has clear limits.
-
-**Limitation 1: no error correction.** The weights change for every pattern, whether the output is already right or wrong. There is no feedback that says "you made a mistake here", so the net cannot keep improving and has no convergence guarantee. The perceptron fixes this by updating only when the output is wrong.
-
-**Limitation 2: only linearly separable problems, and only with bipolar data.** One output neuron draws one line, so XOR is impossible. In fact, for bipolar XOR all the Hebb updates cancel out and the weights end at (0, 0, 0), giving y_in = 0 for every input. With binary data the net fails even on AND, because zero inputs and targets give no update.
-
-| (x₁, x₂, 1) | t (XOR) | w after update |
-|---|---|---|
-| (1, 1, 1) | −1 | (−1, −1, −1) |
-| (1, −1, 1) | 1 | (0, −2, 0) |
-| (−1, 1, 1) | 1 | (−1, −1, 1) |
-| (−1, −1, 1) | −1 | **(0, 0, 0)** |
-
-**Other limitations (if asked for more).**
-- Weights can grow without bound with repeated patterns.
-- Only one epoch; no learning rate to control the step size.
-
-**Example.** Training on XOR leaves all weights at zero, so the net outputs +1 for every input (y_in = 0 ≥ 0).
-
-**Conclusion.** The Hebb net cannot correct errors and cannot solve non-separable problems.
-
----
-
-## How to stretch any point in the exam
-For every bullet, write three things: **what it is** (1 line) → **why it happens / how it works** (1 line) → **an example** (1 line). In a numerical, the marks are in the **working**: write each row's Δw and new w, then the testing table and the decision-line graph.
-
-## Check your understanding
-1. AND and OR end with the same w₁ and w₂ and differ only in bias. Why should the bias carry the difference between the two functions? *Hint:* b = Σ t — count how many targets are +1 in each.
-2. If the four AND patterns were presented in reverse order, would the final weights change? What does that tell you about what the Hebb rule computes? *Hint:* the final weights are a sum.
-3. Suppose you train the AND net for a second epoch with the same rule. What happens to the weights, and does the decision line move? *Hint:* every weight and the bias get the same additions again.
-
-> [!tip] Remember (last-minute)
-> - Hebb rule: **Δwᵢ = xᵢt, Δb = t**; start 0; **one epoch**; no error, no α.
-> - Architecture: n inputs + bias → one output, bipolar step; test y = 1 if y_in ≥ 0 else −1.
-> - **AND → (2, 2, −2)**, line x₂ = −x₁ + 1; running weights (1,1,1) → (0,2,0) → (1,1,−1) → (2,2,−2).
-> - **OR → (2, 2, 2)**, line x₂ = −x₁ − 1; running weights (1,1,1) → (2,0,2) → (1,1,3) → (2,2,2).
-> - Bipolar because zeros teach nothing; XOR → (0, 0, 0).
+> [!tip] Remember
+> - Hebb 1949: change in synaptic gap; "on together → weight up".
+> - wᵢ += xᵢy, b += y; y = t; start at 0; no α; one pass. Final w = Σ x·t.
+> - Bipolar, not binary: binary makes xy = 0 for every target-0 pattern.
+> - AND (2, 2, −2), line x₂ = −x₁ + 1 · OR (2, 2, 2), line x₂ = −x₁ − 1 · XOR → (0, 0, 0) fails.
+> - Test: y_in = b + Σ xᵢwᵢ; y = 1 if y_in ≥ 0 else −1.
 
 ---
 Previous: [[NN-U2-01 McCulloch-Pitts Model and Logic Gates]] · Next: [[NN-U2-03 Perceptron Network]] · [[NN-U2 - Quick Revision]]

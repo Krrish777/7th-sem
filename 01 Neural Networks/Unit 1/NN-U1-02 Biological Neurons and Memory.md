@@ -4,453 +4,181 @@ subject: "Neural Networks"
 unit: 1
 syllabus_topics:
   - "Biological Neurons and Memory"
-priority: "P3 — normal"
-past_paper_count: 0
+priority: "P2 — asked in one GU paper"
+past_paper_count: 2
+prof_notes: "Unit I pp. 3–4, 7 (memory point); Unit II p. 7 (Hebb's statement)"
+layout: "understand → 14-mark answer → shorter answers (2026-12-14)"
 tags:
   - "exam"
   - "7th-sem"
   - "neural-networks"
 ---
 
-# Unit I · Topic 2: Biological Neurons and Memory (exam-answer format)
+# Unit 1 · Topic 2: Biological Neurons and Memory
 
-*[outside prof's notes]: Haykin ch. 1–2, Zurada ch. 1–2, Sivanandam & Deepa ch. 2, Kosko ch. 1* · [[NN-U1 - Quick Revision]] · [[NN - Home]]
+> [!warning] P2. Asked in one GU paper and the pre-university test
+> **T-11771 (2025) Q2(b) [7]:** biological neuron and memory mechanism (+ single neuron, + equivalence). **Pre-University Q2(a) [7]:** biological neuron architecture with a neat diagram (+ mapping to the artificial neuron). **T-11680:** not asked.
+> Paper map: [[NN - Exam Analysis and Priorities]] · Unit sheet: [[NN-U1 - Quick Revision]]
 
-> [!info] PRIORITY 3 — not asked in either paper yet; it supports other topics.
-> Asked in (GU = university paper T-11680, PU = pre-university 21-11-2026):
-> - Not asked yet. Learn it as background for [[NN-U1-03 Structure and Function of a Single Neuron]] and Unit IV memory.
-> Full analysis: [[NN - Exam Analysis and Priorities]]
-
-**How to use this note.** Part A is the idea in 2 minutes. Part B is the **14-mark answer**, written heading by heading in the order you write it in the exam; every bullet is one point to **expand into 2–3 lines** (say what it is → why → an example). Part C is a **standalone 7-mark answer** (3–3½ pages) you can write without looking at Part B. Part D gives **2-mark answers that fill one page each**.
+**Builds on:** [[NN-U1-01 Need of ANN]]. **Leads to:** [[NN-U1-03 Structure and Function of a Single Neuron]] (the artificial copy) and [[NN-U1-04 Biological Neuron Equivalencies]] (part-by-part mapping).
 
 ---
 
-## Part A — Understand it
-**Builds on:** [[NN-U1-01 Need of ANN]]
+## Part 1 · Understand it first
 
-**The problem.** A computer keeps its data at numbered addresses in a memory chip that is separate from the processor. The brain has no such chip and no addresses, yet it stores a lifetime of faces, words and skills. So the question is: where exactly does a memory live in a network of neurons, and how does experience put it there?
+### Why an AI course starts with biology
+Every artificial neuron you'll meet is a cartoon of this one cell. If you know what each part of the real neuron does, the formula **y = f(Σ xᵢwᵢ)** stops being arbitrary: each symbol is a part of the cell.
 
-**The core idea.** A memory lives in the **synapses**, the junctions between neurons. Every synapse has a **strength** — how much a spike from one neuron moves the voltage of the next. A memory is not one cell or one synapse; it is the **pattern of strengths spread across many synapses**. Learning means changing those strengths, which is called **synaptic plasticity**.
+### The neuron as a pipeline
+Think of a neuron as a tiny decision unit with four stages:
+1. **Inputs come in** on the **dendrites**, branches that collect signals from about 10⁴ other neurons.
+2. **Each input is scaled at a synapse**, the junction where the signal crosses by chemicals. A strong synapse passes a lot; an **inhibitory** synapse pushes the cell *away* from firing.
+3. **The cell body (soma) adds everything up** as an electric potential.
+4. **If the total reaches a threshold, the cell fires** a pulse of fixed size (the **action potential**) down its **axon** to the next neurons. If not, nothing is sent. Afterwards it must rest briefly (the **refractory period**).
 
-**How it works inside.** Hebb (1949) proposed the mechanism: when neuron A repeatedly helps to fire neuron B, the A→B synapse becomes stronger ("fire together, wire together"). So when an experience makes a group of neurons fire together, the connections among exactly those neurons get stronger. Later, if only part of that group is activated (a smell, a few notes of a song), the strengthened connections drive the rest of the group to fire, and the whole memory comes back. This is **content-addressable** recall: the memory is fetched by part of its content, not by an address. A fresh experience first exists only as ongoing activity and small temporary synapse changes (**short-term memory**, seconds to minutes); with repetition the change becomes structural and lasting (**long-term memory**, through **long-term potentiation (LTP)** and new synapses).
+That is the whole computation: *weigh, add, compare with a threshold, fire or stay silent*.
 
-**Why it works.** Because the strengthened links join precisely the neurons that were active together, any fragment of the pattern points back to the whole. Because each memory is spread over thousands of synapses, losing a few neurons blurs it slightly instead of erasing it (**fault tolerance**). And because every synapse carries small contributions from many memories (**superposition**), a fixed number of synapses can hold a very large number of memories.
+![[u1-02-firing.svg|560]]
 
-**Where it breaks.** Superposition has a cost: memories that share many neurons interfere and get mixed up (**crosstalk**). Pure Hebbian strengthening only ever increases weights, so without some forgetting or decay the strengths would grow without limit. Short-term memory is small (about 7 items) and easily disturbed. ANNs copy the useful part: **weights play the role of synapses**, the Hebb rule becomes the Hebb network (Unit II), and content-addressable recall becomes associative memory (Unit IV).
+### Where is memory?
+Not in a separate "storage unit". The brain remembers by **changing synapse strengths**: some connections get stronger, some weaker. Hebb (1949) put it as: if cell A keeps helping to fire cell B, the A → B connection grows more efficient. A memory is a *pattern* of strengths spread over many synapses.
+
+> [!tip] In terms you already know
+> Synapse strength is a **weight**, and "memory stored in synapses" is exactly "knowledge stored in the parameters". Learning is weight updates. Two consequences carry straight over to ANNs:
+> - **Distributed storage:** losing a few neurons doesn't erase a memory, much as pruning a few weights barely hurts a large model.
+> - **Recall by content:** a partial cue (half a face) brings back the whole memory. That is the idea behind associative memory in Unit IV.
+
+### One difference worth remembering
+The brain adds a new memory by adjusting strengths **without destroying old ones**. A computer writes data into memory locations and **may overwrite** old data (the professor's "storage capacity" point). Neural nets that "forget" old tasks when retrained are the modern version of this weakness.
 
 ---
 
-## Part B — 14-mark answer (about 7–8 pages)
+## Part 2 · The 14-mark answer
 
-**Likely questions [predicted]:** "Explain how memory is stored in biological neurons. State Hebb's postulate." · "Describe biological neurons and memory; compare short-term and long-term memory." · Half of a 14-marker: "Biological neurons and memory" (7 marks), usually paired with the structure of a neuron (Topic 3).
+> [!question] Typical 14-mark form (T-11771 Q2(b) first half + PU Q2(a) first half, expanded)
+> Describe the biological neuron with a neat diagram. Explain how it transmits signals and the memory mechanism of the brain.
 
-**Page plan**
-
-| Page | Write |
-|---|---|
-| 1 | Introduction · Definition (boxed) · Diagram 1 (two neurons and a synapse) |
-| 2 | The synapse: how a signal crosses · Diagram 2 (synapse close-up) · excitatory vs inhibitory |
-| 3 | Memory in synapses · Hebb's postulate: quote and meaning |
-| 4 | Hebb rule Δw = η·x·y · worked illustration table · Diagram 3 (fire together, wire together) · key features |
-| 5 | Types of memory: Diagram 4 (memory stages) · STM vs LTM table · consolidation and LTP |
-| 6 | Content-addressable memory · Diagram 5 (address vs content) · comparison table |
-| 7 | Properties of brain memory · Advantages/limitations · Relevance to ANN |
-| 7½–8 | Comparison table · Conclusion |
+*Page plan (about 6 pages, 4 diagrams):* p1 §1–3 · p2 §3 table, §4 · p3 §5 · p4 §6–7 · p5 §8–9 · p6 §10–11.
 
 ### 1. Introduction
-- The human brain learns, remembers and recalls using about **10¹¹ nerve cells (neurons)**, each connected to thousands of others.
-- A neuron receives signals at its **dendrites**, adds them in the **cell body (soma)** and, if the total crosses a **threshold**, sends a pulse (spike) down its **axon** to other neurons.
-- The contact point between two neurons is the **synapse**. Its strength decides how much one neuron influences the next.
-- Learning and memory in the brain come from **changes in synaptic strength**, not from storing data in a separate memory unit as a computer does.
-- This single idea — "knowledge lives in the connection strengths" — is the foundation of every artificial neural network, where the synapse becomes the **weight**.
-
-### 2. Definition (draw a box around it)
-> [!note] Definition
-> **Biological memory** is the ability of the nervous system to store and recall information. It is stored as the **pattern of synaptic strengths across many neurons**: learning changes these strengths (**synaptic plasticity**), and recall happens when a cue re-activates the same pattern of neurons.
-
-Supporting definition: a **synapse** is the junction where the axon terminal of one neuron (the **pre-synaptic** neuron) meets a dendrite of another (the **post-synaptic** neuron); it passes the signal chemically, scaled by its strength.
-
-### 3. Diagram 1 — Two neurons connected by a synapse
-> [!example] ✏️ Draw this in the exam
-~~~
-   NEURON A (pre-synaptic)                          NEURON B (post-synaptic)
-
-   dendrites                                         dendrites
-     ╲ │ ╱                                             ╲ │ ╱
-      ╲│╱                                               ╲│╱
-   ( SOMA A )══════ axon A ═════════►▷|  |◁══ ( SOMA B )══════ axon B ═════► to others
-     nucleus         (myelin)            ▲  ▲            nucleus
-                                         │  │
-                             axon terminal   dendrite of B
-                                  └─ SYNAPSE ─┘
-                                (strength = weight w_AB)
-~~~
-Explain under it (3 lines): A's spike travels down its axon to the synapse; the synapse turns it into a chemical signal that nudges B's voltage; how big that nudge is equals the synaptic strength — the biological "weight".
-
-### 4. The synapse — how a signal crosses
-> [!example] ✏️ Draw this in the exam
-~~~
-        PRE-SYNAPTIC TERMINAL (end of A's axon)
-   ┌──────────────────────────────────────┐
-   │   ○ ○ ○   vesicles full of           │
-   │   ○ ○     neurotransmitter           │
-   └──────────────┬───────────────────────┘
-                  │ spike arrives → vesicles release chemical
-        ~ ~ ~ ~ ~ ▼ ~ ~ ~ ~ ~   SYNAPTIC CLEFT (≈ 20 nm gap)
-   ┌──────────────┴───────────────────────┐
-   │  ▣ ▣ ▣  receptors                    │
-   │  POST-SYNAPTIC MEMBRANE (B's dendrite)│
-   └──────────────────────────────────────┘
-       voltage of B moves up (excitatory) or down (inhibitory)
-~~~
-Steps (write as a numbered list):
-1. A spike (action potential) reaches the axon terminal of neuron A.
-2. Small sacs (**vesicles**) release a chemical **neurotransmitter** into the gap (**synaptic cleft**).
-3. The chemical binds to **receptors** on neuron B's dendrite and opens ion channels.
-4. B's membrane voltage shifts — **up** at an **excitatory synapse** (makes B more likely to fire) or **down** at an **inhibitory synapse** (makes B less likely to fire).
-5. The size of the shift depends on how much transmitter is released and how many receptors there are — this is the **synaptic strength (efficacy)**.
-
-| Synapse type | Effect on next neuron | ANN equivalent |
-|---|---|---|
-| Excitatory | Raises voltage, pushes towards firing | Positive weight (w > 0) |
-| Inhibitory | Lowers voltage, holds back firing | Negative weight (w < 0) |
-| Strong | Large effect | Large \|w\| |
-| Weak | Small effect | Small \|w\| |
-
-### 5. Memory is stored in the synapses
-- **Not in one place:** there is no single "memory cell" for your friend's face. The memory is the pattern of strengths across thousands of synapses — a **distributed** representation.
-- **Learning = changing strengths:** practising a skill or seeing a face many times makes certain synapses stronger and others weaker. This is **synaptic plasticity**.
-- **Recall = re-activating the pattern:** when part of the pattern is triggered (a voice), the strengthened synapses make the rest of the pattern fire too, so the whole memory comes back.
-- **Superposition:** the same synapse takes part in many memories, each adding a small change. This is why the brain stores a lot in a fixed number of synapses — and why ANNs can store several patterns in one weight matrix (Unit IV).
-- **Analogy for the exam:** a computer's memory is like a library with numbered shelves (fetch by address); brain memory is like a spider's web — touch one thread and the whole web moves.
-
-### 6. Hebb's postulate (most important part — write it fully)
-**Statement (Donald Hebb, *The Organization of Behavior*, 1949):**
-*"When an axon of cell A is near enough to excite a cell B and repeatedly or persistently takes part in firing it, some growth process or metabolic change takes place in one or both cells such that A's efficiency, as one of the cells firing B, is increased."*
-
-**Meaning in plain words:** if neuron A keeps helping neuron B fire, the A→B connection gets stronger. Short form: **"cells that fire together, wire together."**
-
-**As a learning rule (for ANNs):**
-~~~
-   Δw_AB = η · x_A · y_B        w_AB(new) = w_AB(old) + Δw_AB
-   x_A = activity of A (input), y_B = activity of B (output), η = learning rate
-~~~
-**Small worked illustration** (η = 0.5, start w = 0.2, A and B both active, x = y = 1, three times):
-
-| Repetition | Δw = 0.5 × 1 × 1 | New w |
-|---|---|---|
-| 1 | 0.5 | 0.7 |
-| 2 | 0.5 | 1.2 |
-| 3 | 0.5 | 1.7 |
-
-If A is active but B is silent (x = 1, y = 0): Δw = 0.5 × 1 × 0 = 0 → no change. Only **joint** activity strengthens the link.
-
-> [!example] ✏️ Draw this in the exam
-~~~
-   BEFORE LEARNING                    AFTER REPEATED JOINT FIRING
-   (A)───── weak ─────►(B)            (A)━━━━ STRONG ━━━━►(B)
-   A fires, B rarely follows          A fires → B fires reliably
-           "fire together  ──►  wire together"
-~~~
-
-**Key features of Hebbian learning:**
-1. **Local:** the change uses only the activity of the two connected neurons — no teacher, no global error.
-2. **Correlational:** it strengthens connections between neurons whose activities are correlated.
-3. **Unsupervised in the brain;** in the Hebb network (Unit II) we use it in a supervised way by setting y = target t.
-4. **Limitation:** pure Hebb only increases weights for positive correlation; without a decay term weights can grow without bound. Later variants add forgetting or use bipolar (−1/+1) values so weights can also decrease.
-
-### 7. Types of memory — short-term vs long-term
-> [!example] ✏️ Draw this in the exam
-~~~
-   SENSORY INPUT ──► SENSORY MEMORY ──attention──► SHORT-TERM MEMORY ──rehearsal──► LONG-TERM MEMORY
-   (eyes, ears)      (< 1 s, raw)                  (seconds–minutes,      (days–lifetime,
-                                                    ~7 items)              very large)
-                                                        ▲                       │
-                                                        └──────── recall ───────┘
-~~~
-
-| Basis | Short-term memory (STM) | Long-term memory (LTM) |
-|---|---|---|
-| Duration | Seconds to minutes | Days to a lifetime |
-| Capacity | Small (about 7 ± 2 items, Miller 1956) | Very large |
-| Mechanism | Ongoing (reverberating) activity in neuron loops; temporary change in transmitter release | Lasting change in synapse strength: **long-term potentiation (LTP)**, growth of new synapses, new proteins |
-| Effect of disturbance | Easily lost (distraction, interruption) | Stable; survives sleep and distraction |
-| Example | Remembering an OTP long enough to type it | Your own phone number, riding a bicycle |
-| ANN analogue | Current activations of the neurons | Trained weights |
-
-- **Consolidation:** repetition and rehearsal turn short-term into long-term memory — the synapses change structurally.
-- **Long-term potentiation (LTP):** a lasting increase in synaptic strength after strong, repeated joint firing of two neurons — the measured biological evidence for Hebb's idea (first reported by Bliss and Lømo, 1973). **Long-term depression (LTD)** is the opposite, a lasting decrease.
-
-### 8. Content-addressable (associative) memory
-- In a computer, you fetch data by its **address** ("give me location 4096"). If the address is wrong by one bit you get completely different data.
-- The brain fetches memory by **content**: a partial or noisy cue (half a face, a few notes of a song) brings back the whole stored pattern.
-- **Why it works:** the pattern was stored by strengthening synapses among the neurons that were active together, so activating some of them drives the rest.
-- **ANN version:** **associative memory networks** (auto-associative, hetero-associative, BAM in Unit IV) store patterns in a weight matrix built by a Hebb-type rule and recall a full pattern from a noisy one.
-- **Step by step, what happens on recall:** (1) the cue activates some of the neurons that took part in the stored pattern; (2) these send signals through the synapses that Hebbian learning strengthened; (3) the silent neurons of the same pattern receive a large net input and fire; (4) the whole pattern is active again, so the memory is "recalled". A cue that matches no stored pattern well settles on the closest one, which is why we sometimes misremember a face as someone we know.
-
-> [!example] ✏️ Draw this (Diagram 5: address-based fetch vs content-addressable recall)
-~~~
-   COMPUTER (by address)                  BRAIN / ANN (by content)
-   address 4096 ──► ┌──────────┐          partial cue        ┌───────────────┐
-                    │ RAM cell │ ──► data  "half a face" ──► │ strengthened  │──► whole face
-   address 4097 ──► │ RAM cell │ ──► other  (noisy, 50%)     │ synapses fill │    recalled
-   (1 bit wrong)    └──────────┘     data                    │ in the rest   │
-                                                             └───────────────┘
-   wrong key = wrong data                 partial key = closest stored pattern
-~~~
-Label: the key (address vs partial content), the store (cells vs synapse weights) and what a wrong or partial key returns.
-
-| Basis | Address-based (computer) | Content-addressable (brain / ANN) |
-|---|---|---|
-| Fetch by | Location number | Part of the content |
-| Partial or noisy key | Fails | Recalls the closest stored pattern |
-| Storage | One item per location | Many items superimposed on the same weights |
-| Damage | Lost item | Gradual loss of quality |
-
-### 9. Properties of brain memory (that ANNs copy)
-1. **Distributed:** spread over many synapses → no single point of failure.
-2. **Fault tolerant:** losing some neurons blurs memories slightly instead of erasing one completely (**graceful degradation**).
-3. **Content-addressable:** recall by partial content.
-4. **Learned, not programmed:** formed by experience through synaptic change.
-5. **Superimposed:** many memories share the same synapses.
-6. **Processing and storage in the same place:** the synapses that store also compute — no separate memory unit and no von Neumann bottleneck.
-
-### 10. Advantages and limitations of the brain's memory model
-
-| Advantages | Limitations |
-|---|---|
-| Recall from partial or noisy cues | Recall can be wrong (false or mixed memories) |
-| Robust to loss of cells | STM capacity is small (about 7 items) |
-| Huge capacity through superposition | Too many similar memories interfere (crosstalk) |
-| Learning and storage in the same hardware | Learning is slow; needs repetition |
-| Works in parallel and fast | Exact recall of numbers is poor compared to a computer |
-
-### 11. Relevance to ANN (applications of the idea)
-- **Weights = synapses:** every ANN stores its knowledge in weights, exactly like the brain stores memory in synapses.
-- **Hebb rule → Hebb network** (Unit II) and **correlation-matrix associative memories** (Unit IV): W = Σ sᵀs is Hebb's rule applied to many patterns.
-- **Content-addressable recall → auto-associative nets, BAM:** recognise a pattern from a noisy version (e.g., a smudged character, a corrupted sensor reading in IoT).
-- **STM/LTM idea →** activations (short-lived) vs weights (lasting) in any network.
-
-### 12. Comparison: biological memory vs computer memory (always include a table)
-
-| Basis | Biological memory | Computer memory |
-|---|---|---|
-| Where stored | Synaptic strengths, distributed | Fixed address locations, localised |
-| How retrieved | By content (associative) | By address |
-| How formed | Learning (plasticity) | Written by a program |
-| Fault tolerance | High | Low |
-| Processing vs storage | Same place | Separate (CPU vs RAM) |
-| Speed of one element | ~1 ms | ~1 ns |
-| Exactness | Approximate | Exact |
-
-### 13. Conclusion
-- Memory in the brain is not in a single place; it is the pattern of **synaptic strengths** across many neurons.
-- **Hebb's postulate** explains how it forms: connections between neurons that fire together become stronger.
-- Short-term memory is temporary activity; long-term memory is lasting synaptic change (LTP).
-- Recall is **content-addressable**, distributed and fault tolerant.
-- ANNs copy all of this: **weights act as synapses, learning rules change them, and associative networks recall patterns by content.**
-
----
-
-## Part C — The 7-mark answer (about 3.5-4 pages)
-
-**Likely 7-mark question:** "Explain how memory is stored in biological neurons. State Hebb's postulate and distinguish short-term and long-term memory." [predicted]
-
-*Page plan: Page 1: introduction, definition, Diagram 1 (two neurons and a synapse), how a signal crosses · Page 2: memory in synapses, Hebb's postulate with rule and worked illustration, Diagram 2 (fire together, wire together) · Page 3: STM vs LTM table, content-addressable memory with Diagram 3 (address vs content) · Page 3½–4: comparison with computer memory, conclusion.*
-
-### 1. Introduction
-The brain learns and remembers with about 10¹¹ neurons, each connected to thousands of others. A neuron receives signals at its dendrites, adds them in its soma and fires a spike down its axon when the total crosses a threshold. The contact point between two neurons is the synapse, and learning and memory come from changes in synaptic strength, not from a separate memory unit as in a computer. This idea is the foundation of every ANN, where the synapse becomes the weight.
+The human brain consists of a huge number of neurons, **approximately 10¹¹**, with numerous interconnections; each neuron has **approximately 10⁴ synapses** (about 10¹⁵ interconnections in all). These neurons work in parallel and store what the brain learns in their connections. Artificial neural networks are modelled on this biological network, so we first describe the biological neuron, how it fires and how it stores memory.
 
 ### 2. Definition
 > [!note] Definition
-> **Biological memory** is the ability of the nervous system to store and recall information. It is stored as the **pattern of synaptic strengths across many neurons**: learning changes these strengths (**synaptic plasticity**), and recall happens when a cue re-activates the same pattern of neurons.
+> A **biological neuron** is a nerve cell that receives signals from other neurons through its **dendrites**, adds them in its **cell body (soma)**, and, when the electric potential reaches a **threshold**, fires a **pulse (action potential)** of fixed strength and duration along its **axon** to other neurons through **synapses**.
 
-### 3. Diagram 1: two neurons connected by a synapse
-> [!example] ✏️ Draw this
-~~~
-   NEURON A (pre-synaptic)                    NEURON B (post-synaptic)
-     ╲ │ ╱ dendrites                            ╲ │ ╱ dendrites
-   ( SOMA A )═══ axon A ═══►▷|  |◁══( SOMA B )═══ axon B ═══► to others
-                               ▲  ▲
-                   axon terminal    dendrite of B
-                        └─ SYNAPSE ─┘  (strength = weight w_AB)
-~~~
+### 3. Structure of a biological neuron (Fig. 2-4) ✏️ Diagram 1
 
-### 4. How a signal crosses the synapse
-1. A spike reaches the axon terminal of neuron A.
-2. Vesicles release a **neurotransmitter** into the synaptic cleft (about 20 nm wide).
-3. The chemical binds to receptors on neuron B's dendrite and opens ion channels.
-4. B's voltage moves **up** at an excitatory synapse (positive weight) or **down** at an inhibitory synapse (negative weight).
-5. The size of this shift is the **synaptic strength**, the biological weight.
+![[u1-02-bio-neuron.svg|680]]
 
-### 5. Memory is stored in the synapses
-- **Distributed:** there is no single "memory cell" for a face; the memory is the pattern of strengths across thousands of synapses.
-- **Learning = changing strengths:** repetition strengthens some synapses and weakens others (synaptic plasticity).
-- **Recall = re-activating the pattern:** a partial cue fires part of the group, and the strengthened synapses fire the rest.
-- **Superposition:** each synapse carries small changes from many memories, so a fixed number of synapses holds a very large number of memories.
+The professor's three main parts plus the synapse (axon hillock and myelin are standard labels added from biology texts):
 
-### 6. Hebb's postulate
-**Statement (Hebb, 1949):** "When an axon of cell A is near enough to excite a cell B and repeatedly or persistently takes part in firing it, some growth process or metabolic change takes place in one or both cells such that A's efficiency, as one of the cells firing B, is increased." In short: **cells that fire together, wire together.**
-
-**As a learning rule:** Δw_AB = η · x_A · y_B and w_AB(new) = w_AB(old) + Δw_AB, where x_A is the activity of A, y_B the activity of B and η the learning rate.
-
-**Worked illustration** (η = 0.5, start w = 0.2, x = y = 1 three times): Δw = 0.5 × 1 × 1 = 0.5 each time, so w goes 0.2 → **0.7 → 1.2 → 1.7**. If A is active but B is silent (y = 0), Δw = 0.5 × 1 × 0 = 0: only joint activity strengthens the link.
-
-> [!example] ✏️ Draw this (Diagram 2)
-~~~
-   BEFORE LEARNING                    AFTER REPEATED JOINT FIRING
-   (A)───── weak ─────►(B)            (A)━━━━ STRONG ━━━━►(B)
-   A fires, B rarely follows          A fires → B fires reliably
-           "fire together  ──►  wire together"
-~~~
-Hebbian learning is **local** (uses only the two connected neurons), **correlational** and, in the brain, **unsupervised**. Its limitation: pure Hebb only increases weights, so without decay they grow without bound.
-
-### 7. Short-term vs long-term memory
-
-| Basis | Short-term memory (STM) | Long-term memory (LTM) |
+| Part | Description (prof) | Job |
 |---|---|---|
-| Duration | Seconds to minutes | Days to a lifetime |
-| Capacity | About 7 ± 2 items (Miller, 1956) | Very large |
-| Mechanism | Reverberating activity; temporary transmitter change | Lasting synaptic change: **LTP**, new synapses |
-| Disturbance | Easily lost | Stable |
-| Example | An OTP held long enough to type it | Your own phone number |
-| ANN analogue | Current activations | Trained weights |
+| **Soma (cell body)** | Where the cell nucleus is located | Adds up the incoming signals; decides to fire |
+| **Dendrites** | Tree-like networks of nerve fibres connected to the cell body | Receive signals from other neurons |
+| **Axon** | A single, long connection extending from the cell body, carrying the impulses of the neuron | Carries the output pulse; its end splits into fine strands |
+| **Synapse** | Small bulb-like organ at the end of each strand | Passes the signal to nearby neurons; receiving ends lie on their dendrites and cell body |
+| Axon hillock *(extra)* | Where the axon leaves the soma | Where the threshold is checked and the pulse starts |
+| Myelin sheath *(extra)* | Insulating layer around the axon | Speeds up the pulse |
 
-**Consolidation:** repetition turns STM into LTM. **Long-term potentiation (LTP)** is a lasting increase in synaptic strength after repeated joint firing (Bliss and Lømo, 1973), the measured evidence for Hebb's idea.
+### 4. Synapses: excitatory and inhibitory ✏️ Diagram 2
 
-### 8. Content-addressable memory
-A computer fetches data by **address**; one wrong bit of the address gives completely different data. The brain fetches memory by **content**: a few notes of a song bring back the whole song, because the strengthened synapses among co-active neurons complete the pattern. ANNs copy this in associative memory networks (Unit IV). On recall, the cue activates part of the stored group of neurons, the strengthened synapses pass large net inputs to the remaining members, and they fire too, so the whole pattern returns; a cue that matches nothing exactly settles on the closest stored pattern.
+![[u1-02-synapse-memory.svg|720]]
 
-> [!example] ✏️ Draw this (Diagram 3: address-based fetch vs content-addressable recall)
-~~~
-   COMPUTER (by address)                  BRAIN / ANN (by content)
-   address 4096 ──► ┌──────────┐          partial cue        ┌───────────────┐
-                    │ RAM cell │ ──► data  "half a face" ──► │ strengthened  │──► whole face
-   address 4097 ──► │ RAM cell │ ──► other  (noisy, 50%)     │ synapses fill │    recalled
-   (1 bit wrong)    └──────────┘     data                    │ in the rest   │
-                                                             └───────────────┘
-   wrong key = wrong data                 partial key = closest stored pattern
-~~~
-Label: the key (address vs partial content), the store (cells vs synapse weights) and what a wrong or partial key returns.
+*(Draw the left half here: the synapse close-up.)*
+- Electric impulses pass between the synapse and the dendrites by a **chemical process**: specific **transmitter substances** are released from the sending side of the junction.
+- This **increases or decreases the electric potential** inside the receiving cell.
+- **Excitatory synapse:** passing impulses **cause** the receiving cell to fire (potential goes up).
+- **Inhibitory synapse:** passing impulses **hinder** the firing of the receiving cell (potential goes down).
 
-### 9. Comparison: biological memory vs computer memory
+### 5. How a biological neuron fires (prof p3–4, in order) ✏️ Diagram 3
+1. Electric impulses arrive from synapses onto the dendrites (chemical transmission).
+2. Transmitter substances raise or lower the electric potential inside the receiving cell.
+3. The soma adds these changes.
+4. If the potential **reaches a threshold**, the receiving cell **fires**.
+5. A **pulse or action potential of fixed strength and duration** is sent out through the axon to the synaptic junctions of other cells.
+6. After firing, the cell must wait for the **refractory period** before it can fire again.
 
-| Basis | Biological memory | Computer memory |
+Draw the potential-vs-time graph from Part 1: inputs add up → threshold → spike → refractory dip. *(Extra numbers if you want them: resting about −70 mV, threshold about −55 mV, peak about +30 mV, the whole spike about 1–2 ms.)*
+
+### 6. Key properties of the neuron's function *(beyond the prof's notes)*
+- **All-or-none:** if the threshold is reached, the pulse is always the same size; there is no "half spike". A stronger input shows up as more pulses per second.
+- **Refractory period:** caps how often a neuron can fire.
+- **Many inputs, one output:** thousands of inputs are reduced to one decision, which the branching axon sends to many neurons (fan-in and fan-out).
+- **Adaptive synapses:** synapse strengths change with experience; this is learning and memory.
+
+### 7. Memory mechanism ✏️ Diagram 4
+*(Draw the right half of the synapse/memory figure: weak → strong synapse.)*
+- **Memory is stored in the interconnections, that is, in synapse strength** (prof p7, "storage capacity"). There is no separate memory unit.
+- **Learning changes the synapses.** Hebb (1949): in the brain, **learning is performed by a change in the synaptic gap**. His statement: *"When an axon of cell A is near enough to excite cell B, and repeatedly or permanently takes place in firing it, some growth process or metabolic change takes place in one or both the cells such that A's efficiency, as one of the cells firing B, is increased."*
+- **New information is added by adjusting synapse strength without destroying old data** (prof p7).
+- *(Beyond the prof's notes)* **Distributed:** one memory is spread over many synapses, and each synapse takes part in many memories, so losing a few neurons does not erase a memory (this is the brain's fault tolerance, prof p8).
+- *(Beyond the prof's notes)* **Content-addressable:** the brain recalls a whole memory from a partial or noisy cue; a computer recalls by address. ANN associative memories copy this ([[NN-U4-01 Associative Memory and Its Types]]).
+
+### 8. Brain memory vs computer memory (prof p7–8)
+
+| Basis | Brain | Computer / ANN |
 |---|---|---|
-| Where stored | Synaptic strengths, distributed | Fixed addresses, localised |
-| Retrieved by | Content (associative) | Address |
-| Formed by | Learning (plasticity) | A program writing it |
-| Fault tolerance | High (graceful degradation) | Low |
-| Processing vs storage | Same place | Separate (CPU vs RAM) |
-| Exactness | Approximate | Exact |
+| Where information is kept | In the interconnections (synapse strength) | In contiguous memory locations |
+| Adding new information | By adjusting synapse strength | Written to new locations |
+| Effect on old information | Old data is not destroyed | Old data may be overwritten |
+| Adaptability | Highly adaptable | Less adaptable than the brain |
+| Recall *(extra)* | By content (partial cue) | By address |
+| Damage to some units | Still works (fault tolerant) | Processing may be corrupted |
 
-### 10. Conclusion
-Memory in the brain is the pattern of synaptic strengths across many neurons; Hebb's postulate explains how it forms, STM is temporary activity and LTM is lasting synaptic change. ANNs copy this directly: weights act as synapses, learning rules change them, and associative networks recall by content.
+### 9. Short-term and long-term memory *(beyond the prof's notes)*
+
+| | Short-term memory | Long-term memory |
+|---|---|---|
+| Lasts | Seconds to minutes | Days to a lifetime |
+| Capacity | Small (a few items) | Very large |
+| Mechanism | Temporary activity of neurons | Lasting change in synapse strength |
+| How it forms | Attention | Repetition (Hebbian strengthening) |
+
+### 10. Types of neurons by function *(beyond the prof's notes)*
+
+| Type | Role | ANN layer it inspired |
+|---|---|---|
+| Sensory (afferent) | Carry signals from sense organs to the brain | Input units |
+| Interneurons | Connect neurons inside the brain; do most of the computing | Hidden units |
+| Motor (efferent) | Carry signals from the brain to muscles and glands | Output units |
+
+### 11. Conclusion
+A biological neuron receives signals on its dendrites through excitatory or inhibitory synapses, adds them in the soma, and fires an action potential of fixed strength along its axon when the potential reaches a threshold, then rests for a refractory period. Memory is not kept in one place: it is the pattern of synapse strengths, changed by learning as Hebb described, and new information is added without destroying the old. An ANN copies all of this: inputs, weights (synapses), summation, threshold and weight-update learning ([[NN-U1-04 Biological Neuron Equivalencies]]).
 
 ---
 
-## Part D — 2-mark answers (each fills one page)
-Formula for every 2-marker: **definition (2–3 lines) → explanation (4–6 lines) → small diagram or table → 3–4 key points → one example → one-line conclusion.**
+## Part 3 · Shorter answers (built from Part 2)
 
-### (a) State Hebb's postulate of learning.
-**Statement.** Hebb (1949): "When an axon of cell A is near enough to excite a cell B and repeatedly or persistently takes part in firing it, some growth process or metabolic change takes place in one or both cells such that A's efficiency, as one of the cells firing B, is increased." In short: **cells that fire together, wire together.**
+### 7 marks · T-11771 Q2(b): biological neuron and memory + single neuron + equivalence
+One question, three notes, about 3½ pages:
+- **Biological neuron and memory (≈1½ pages):** §1, §3 (diagram + the four prof rows), §5 (steps), §7 (first three bullets + Hebb's statement), §8 (first three rows).
+- **Single neuron (≈1 page):** [[NN-U1-03 Structure and Function of a Single Neuron]] §3 (Fig. 2-1), §5 (the two equations).
+- **Equivalence (≈1 page):** [[NN-U1-04 Biological Neuron Equivalencies]] §4 (Table 2-1 + mapping figure).
 
-**Explanation.** If neuron A keeps helping neuron B to fire, the synapse from A to B becomes stronger, so later A alone can make B fire more easily. The change depends only on the activity of the two neurons joined by that synapse, so the rule is **local** and needs no teacher. For an ANN the postulate becomes a weight-update rule: the weight grows in proportion to the product of input and output activity.
+### 7 marks · PU Q2(a): biological neuron architecture with a neat diagram + mapping, role of weights and threshold/bias
+Biological half (≈1½ pages): §2, §3 (diagram + table), §4, §5. Mapping half: [[NN-U1-04 Biological Neuron Equivalencies]] Part 3.
 
-~~~
-   Δw = η · x · y          w(new) = w(old) + Δw
-   (A)── weak ──►(B)   ──repeated joint firing──►   (A)━━ STRONG ━━►(B)
-~~~
+### 2 marks · Likely: What is a synapse? Differentiate excitatory and inhibitory synapses
+A **synapse** is the small bulb-like organ at the end of each fine strand of an axon. Through it a neuron passes its signal to nearby neurons; the receiving ends lie on their dendrites or cell body. A human neuron has about **10⁴ synapses**. Transmission is chemical: transmitter substances released at the junction raise or lower the potential of the receiving cell.
 
-**Key points.**
-- Learning is **correlational**: only joint activity of A and B changes the weight.
-- It is **unsupervised** in the brain; the Hebb network uses y = target to make it supervised.
-- Pure Hebb only increases weights, so it needs decay or bipolar values to decrease them.
-- Biological evidence: **long-term potentiation (LTP)**.
-
-**Example.** η = 0.5, w = 0.2, x = y = 1: Δw = 0.5 × 1 × 1 = 0.5, so w becomes 0.7; after three joint firings w = 1.7. If y = 0, Δw = 0 and w stays the same.
-
-**Conclusion.** Hebb's postulate is the first learning rule: connections strengthen with joint activity.
-
-### (b) How is memory stored in biological neurons?
-**Definition.** Memory in the brain is stored as the **pattern of synaptic strengths** across many neurons. Learning changes these strengths (**synaptic plasticity**), and recall re-activates the same pattern.
-
-**Explanation.** There is no separate memory chip and no address. When an experience makes a group of neurons fire together, the synapses among exactly those neurons become stronger (Hebb's rule). Later, a partial cue activates some of the group, and the strengthened synapses drive the rest to fire, so the whole memory returns. A new memory first exists as ongoing activity (short-term); repetition makes the synaptic change structural and lasting (long-term, through LTP and new synapses).
-
-~~~
-   experience ──► neurons fire together ──► synapses strengthen ──► partial cue
-                                                                     ──► whole pattern recalled
-~~~
-
-**Key points.**
-- **Distributed:** one memory uses thousands of synapses; one synapse serves many memories (superposition).
-- **Content-addressable:** recalled by part of its content, not by an address.
-- **Fault tolerant:** losing a few neurons blurs a memory instead of erasing it.
-- Storage and processing happen in the same synapses.
-
-**Example.** Hearing the first few notes of a familiar song brings back the whole song and even where you first heard it.
-
-**Conclusion.** In the brain, memory = synaptic strengths; in an ANN, memory = weights.
-
-### (c) Differentiate short-term and long-term memory.
-**Definition.** **Short-term memory (STM)** holds a small amount of information for seconds to minutes as ongoing neural activity. **Long-term memory (LTM)** holds a very large amount of information for days to a lifetime as lasting changes in synaptic strength.
-
-**Explanation.** Information from the senses enters STM when we pay attention to it. STM is kept alive by neurons that keep firing in loops and by temporary changes in transmitter release, so a distraction wipes it out. If the information is rehearsed, **consolidation** turns it into a structural change: synapses are strengthened by long-term potentiation (LTP) and new synapses grow, which is LTM.
-
-Draw the STM vs LTM table from §7 (first 4 rows: duration, capacity, mechanism, disturbance).
-
-~~~
-   senses ──► STM (seconds, ~7 items) ──rehearsal──► LTM (lifetime, huge)
-                  ▲                                        │
-                  └──────────────── recall ────────────────┘
-~~~
-
-**Key points.**
-- STM capacity is about 7 ± 2 items (Miller, 1956); LTM capacity is very large.
-- STM = activity; LTM = structure (synapse strength).
-- ANN analogue: activations are short-term, trained weights are long-term.
-
-**Example.** An OTP is held in STM just long enough to type it and is then forgotten; your own phone number, rehearsed for years, is in LTM.
-
-**Conclusion.** STM is brief, small and fragile; LTM is lasting, large and stable.
-
-### (d) What is content-addressable memory?
-**Definition.** **Content-addressable (associative) memory** is memory that is retrieved by giving **part of its content** (a partial or noisy cue) instead of its storage address. It returns the stored pattern that best matches the cue.
-
-**Explanation.** In a computer, data is fetched from a numbered location; if the address is off by one bit, completely different data comes back. In the brain, a pattern is stored by strengthening the synapses among neurons that were active together. When a cue activates some of those neurons, the strong connections activate the rest, completing the pattern. ANNs build the same behaviour with a weight matrix formed by a Hebb-type rule (auto-associative, hetero-associative and BAM networks, Unit IV).
-
-| Basis | Address-based (computer) | Content-addressable (brain/ANN) |
+| | Excitatory synapse | Inhibitory synapse |
 |---|---|---|
-| Key used | Location number | Part of the content |
-| Noisy or partial key | Wrong data or failure | Closest stored pattern recalled |
-| Storage | One item per location | Many items superimposed |
+| Effect on receiving cell | Causes firing | Hinders firing |
+| Potential | Increases | Decreases |
+| ANN equivalent | Positive weight | Negative weight |
 
-**Key points.**
-- Retrieval by similarity, not by location.
-- Tolerates noise and missing parts.
-- Many patterns share the same weights, which limits capacity (crosstalk).
+### 2 marks · Likely: How is memory stored in a biological neural network?
+Memory is stored in the **strength of the synapses** (interconnections), not in a separate memory unit. Learning changes these strengths: by **Hebb's rule (1949)**, when neuron A repeatedly helps to fire neuron B, the synapse from A to B becomes more efficient. New information is added by adjusting synapse strengths **without destroying old data**. Storage is **distributed**, so losing some neurons does not erase a memory, and recall is **by content**, so a partial cue brings back the whole memory. In an ANN the weights play the role of synapse strengths. *Draw the weak → strong synapse (A → B) figure.*
 
-**Example.** Seeing half of a friend's face behind a door is enough to recall who it is; an auto-associative net recalls [1 1 1 −1] from [0 1 1 −1].
-
-**Conclusion.** Content-addressable memory recalls a whole pattern from a fragment.
-
----
-
-## How to stretch any point in the exam
-For every bullet, write three things: **what it is** (1 line) → **why it happens / how it works** (1 line) → **an example** (1 line). Four diagrams (two neurons, synapse, Hebb before/after, memory stages) + three tables (synapse types, STM vs LTM, brain vs computer memory) fill 4–5 pages.
-
-## Check your understanding
-1. If Hebb's rule only ever increases a weight (Δw = η·x·y with x, y ≥ 0), what happens to that weight after hundreds of joint firings, and what would you add to the rule to stop it? *Hint:* in the worked example each repetition adds 0.5 — follow that forward.
-2. Storing many memories in the same synapses lets a partial cue recall a whole memory, but also causes mix-ups. Why do both come from the same property? *Hint:* think about two stored patterns that share most of their active neurons.
-3. A patient remembers childhood events but forgets what they were told five minutes ago. Which memory stage is failing, and what does that suggest about the mechanism that is damaged? *Hint:* compare ongoing activity with lasting structural change.
-
-> [!tip] Remember (last-minute)
-> - Memory = pattern of **synaptic strengths**, distributed over many neurons.
-> - Synapse: spike → neurotransmitter → receptor → voltage shift; excitatory = +w, inhibitory = −w.
-> - **Hebb 1949:** fire together, wire together → **Δw = η·x·y**.
-> - STM: seconds, ~7 items, ongoing activity. LTM: lifetime, LTP + new synapses.
-> - Recall is **content-addressable** → associative memories in Unit IV.
-> - Always draw: two neurons + synapse, Hebb before/after. Always add: STM vs LTM table + conclusion.
+> [!tip] Remember
+> - Brain: ~10¹¹ neurons, ~10⁴ synapses per neuron, ~10¹⁵ interconnections.
+> - Three main parts: soma (nucleus), dendrites (receive), axon (carries impulse); synapse at the end of each strand.
+> - Firing: chemical transmitter → potential up/down → threshold → action potential (fixed strength and duration) → refractory period.
+> - Excitatory helps firing, inhibitory hinders it.
+> - Memory = synapse strength; Hebb: repeated joint firing strengthens the synapse; old data kept (a computer may overwrite).
+> - Draw: Fig. 2-4, synapse close-up, potential graph, weak → strong synapse.
 
 ---
 Previous: [[NN-U1-01 Need of ANN]] · Next: [[NN-U1-03 Structure and Function of a Single Neuron]] · [[NN-U1 - Quick Revision]]

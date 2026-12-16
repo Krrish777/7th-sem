@@ -15,7 +15,7 @@ tags:
 *Source: photographed university question paper, pages 2 and 4 (scans in `Papers/scans/`). The year isn't printed on these pages.* · [[NN - Home]]
 
 > [!important] What the real GU paper tells us
-> - **Pattern:** Q1 = 7 × 2 marks (compulsory). Q2-Q9 = two per unit, attempt one from each. **Q2-Q8 are whole 14-mark questions**; only Q9 is split 7 + 7. So the **14-mark answer (Part B of each topic note)** is the main thing to practise for the real exam. The pre-university paper split everything into 7-mark halves; the university paper didn't.
+> - **Pattern:** Q1 = 7 × 2 marks (compulsory). Q2-Q9 = two per unit, attempt one from each. **Q2-Q8 are whole 14-mark questions**; only Q9 is split 7 + 7. For a whole 14-mark question, join two 7-mark answers using the "For a 14-mark question" list in each topic note. The 2025 GU paper (T-11771) split every question 7 + 7: see [[NN - Exam Analysis and Priorities]].
 > - **Wording follows the syllabus closely**, often joining two syllabus topics in one question ("What is ANN? Why need of ANN? Also explain function of a single neuron").
 > - Every question maps onto the existing topic notes (table below).
 

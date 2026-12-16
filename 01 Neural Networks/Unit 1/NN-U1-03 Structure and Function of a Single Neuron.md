@@ -4,563 +4,170 @@ subject: "Neural Networks"
 unit: 1
 syllabus_topics:
   - "Structure & Function of a single Neuron"
-priority: "P1 — very high"
+priority: "P1 — asked in both GU papers"
 past_paper_count: 2
+prof_notes: "Unit I pp. 5–6"
+layout: "understand → 14-mark answer → shorter answers (2026-12-14)"
 tags:
   - "exam"
   - "7th-sem"
   - "neural-networks"
 ---
 
-# Unit I · Topic 3: Structure and Function of a Single Neuron (exam-answer format)
+# Unit 1 · Topic 3: Structure and Function of a Single Neuron
 
-*[outside prof's notes]: Sivanandam & Deepa ch. 2, Zurada ch. 2, Haykin ch. 1, Fausett ch. 1* · [[NN-U1 - Quick Revision]] · [[NN - Home]]
+> [!danger] ⭐ P1 — asked in both GU papers
+> **T-11680 Q3 [14]:** … also explain function of a single neuron (+ what is ANN, need). **T-11771 (2025) Q2(b) [7]:** structure and function of a single neuron with a neat diagram (+ biological neuron, + equivalence). **Pre-University:** not asked directly (its Q3(b) general model is in [[NN-U1-05 Models of Artificial Neuron]]).
+> Paper map: [[NN - Exam Analysis and Priorities]] · Unit sheet: [[NN-U1 - Quick Revision]]
 
-> [!danger] ⭐ PRIORITY 1: asked in the real GU university paper as a long answer, or in both papers. Study this first and write it at full length.
-> Asked in (GU = university paper T-11680, PU = pre-university 21-11-2026):
-> - GU Q3 … Also explain function of a single neuron [14]
-> - PU Q2(a) Biological neuron architecture with neat diagram [7]
-> Full analysis: [[NN - Exam Analysis and Priorities]]
-
-**How to use this note.** Part A is the idea in 2 minutes. Part B is the **14-mark answer**, written heading by heading in the order you write it in the exam; every bullet is one point to **expand into 2–3 lines** (say what it is → why → an example). Part C is a **standalone 7-mark answer** (3–3½ pages) you can write without looking at Part B. Part D gives **2-mark answers that fill one page each**.
+The professor teaches this topic under the heading **"Architecture of Artificial Neural Network"** (pp. 5–6). **Builds on:** [[NN-U1-02 Biological Neurons and Memory]]. **Leads to:** [[NN-U1-05 Models of Artificial Neuron]] and [[NN-U1-06 Activation Functions]].
 
 ---
 
-## Part A — Understand it
-**Builds on:** [[NN-U1-02 Biological Neurons and Memory]]
+## Part 1 · Understand it first
 
-**The problem.** A neuron receives signals from thousands of other neurons at once, some pushing it to act and some holding it back. It has to turn all of that into a single decision that it can pass on: fire, or stay quiet. How does one cell do that, and what does each of its parts contribute?
+### The whole topic in two equations
+One artificial neuron does only two things:
 
-**The core idea.** The neuron is a one-way **collect → add → decide → transmit** machine. **Dendrites** collect incoming signals, the **soma** (cell body) adds them up, the **axon hillock** compares the total with a **threshold**, and if the threshold is crossed the **axon** carries a pulse to the **synapses**, which pass it to the next neurons.
+**y_in = x₁w₁ + x₂w₂ + … + xₙwₙ = Σ xᵢwᵢ**  (add up the inputs, each scaled by its weight)
+**y = f(y_in)**  (pass the total through an activation function)
 
-**How it works inside.** At rest the inside of the cell sits at about **−70 mV**. Each incoming signal shifts this voltage a little: an **excitatory** synapse raises it, an **inhibitory** synapse lowers it. The soma adds these shifts — from different synapses at the same moment (**spatial summation**) and from the same synapse in quick succession (**temporal summation**). If the voltage at the axon hillock reaches about **−55 mV**, sodium channels open and the cell fires an **action potential**: the voltage shoots to about +30 mV and falls back within about 1–2 ms. The spike travels down the axon without shrinking (myelin makes it jump between gaps, which is faster) and releases neurotransmitter at the synapses.
+> [!tip] In terms you already know
+> y_in is a **dot product** w · x, and f is the non-linearity. One neuron is one row of a linear layer followed by an activation. A whole layer is many of these rows computed at once, which is the matrix multiply your GPU does.
 
-**Why it works.** The threshold turns a messy sum of many small inputs into one clean, **all-or-none** answer that can travel long distances without fading. Because every spike is the same size, the neuron signals "how strongly" by **how often** it fires (firing rate); a **refractory period** after each spike sets an upper limit on that rate. Weighted summation plus a threshold is exactly a decision rule — which is why the artificial neuron copies it as y = f(Σ wᵢxᵢ + b).
+### What the weight means: it is a slope
+The professor's Fig. 2-2 has one input and one weight m, so the neuron computes y = mx: the equation of a straight line whose **slope is m**. A big weight means a small change in the input moves the output a lot; a small weight, a little; a negative weight pushes the output the other way.
 
-**Where it breaks.** A single neuron is slow (about 1 ms per operation, against about 1 ns for a transistor) and noisy, so the brain's power comes from billions of neurons working in parallel, not from any one of them. Real neurons also use spike timing, many different chemicals and delays — details the simple artificial neuron throws away.
+![[u1-03-weight-slope.svg|720]]
+
+So "training changes the weights" literally means **adjusting how strongly each input is allowed to influence the output**. That is the intuition behind "feature importance".
+
+### Walk one example through
+Inputs x = (1, 0.5), weights w = (0.4, 0.6). Net input y_in = 1 × 0.4 + 0.5 × 0.6 = **0.7**. With a binary step at θ = 0.5, y = 1: the neuron fires. Change w₂ to −0.6 and y_in = 0.1, below θ, so it stays silent. The inputs didn't change; only a weight did.
+
+### Why the activation f matters
+Without f, a stack of neurons is still just one big linear function (a weighted sum of weighted sums is a weighted sum). The activation adds the "decide" step, the counterpart of the biological threshold, and makes non-linear behaviour possible. The types of f are in [[NN-U1-06 Activation Functions]].
+
+### Two small facts the professor stresses
+- Each neuron has an **internal state** called its **activation** (activity level), which depends on its inputs.
+- A neuron sends **only one signal at a time**, but that signal can go to **several** other neurons (fan-out).
 
 ---
 
-## Part B — 14-mark answer (about 7–8 pages)
+## Part 2 · The 14-mark answer
 
-> [!tip] Exam focus
-> **(a) Real questions on this topic:** GU Q3 "What is ANN? Why need of ANN? Also explain function of a single neuron." [14] · PU Q2(a) "Explain the biological neuron architecture with a neat diagram and map each anatomical component to the mathematical model of an Artificial Neuron (ANN). Highlight the role of synaptic weights and threshold/bias." [7].
-> **(b) How it can be asked as a 14-marker, and (c) what to write in which order:**
-> 1. **The GU Q3 form (joined with Need of ANN).** First half (about 4 pages) from [[NN-U1-01 Need of ANN]] Part B: definition of ANN, Diagram 1, limitations of conventional computers, need points. Second half (about 3-4 pages) from here: Definition → Diagram 1 (neuron) → parts table → Function steps with Diagram 2 (flow) → Diagram 5 (action potential) → Diagram 6 (bio → artificial mapping) → comparison table.
-> 2. **"Explain the structure and function of a biological neuron with a neat diagram."** Write this whole Part B in order.
-> 3. **"Explain the biological neuron and map it to the artificial neuron; role of weights and threshold/bias"** (the PU form at 14 marks). Introduction → Definition → Diagram 1 → parts table (its ANN column) → synapse (Diagram 3) → summation (Diagram 4) → worked illustration → Diagram 6 → comparison table; add the weights/bias points from [[NN-U1-04 Biological Neuron Equivalencies]].
-> 4. **"What is a biological neuron? Explain how it fires (action potential), with spatial and temporal summation."** Introduction → Definition → Diagram 1 → Function steps (Diagram 2) → synapse (Diagram 3) → summation table and Diagram 4 → action potential (Diagram 5) → worked illustration → characteristics → conclusion.
+> [!question] Typical 14-mark form (T-11771 Q2(b) single-neuron part, expanded; the second half of T-11680 Q3)
+> Explain the structure and function of a single artificial neuron with neat diagrams.
 
-
-**Likely questions [predicted]:** "Explain the structure and function of a biological neuron with a neat diagram." · "Describe the parts of a neuron and explain how a neuron fires (action potential)." · Often combined with memory (Topic 2) or with the biological–artificial mapping (Topic 4). · **Asked:** "Explain the biological neuron architecture with a neat diagram and map each anatomical component to the mathematical model of an Artificial Neuron (ANN). Highlight the role of synaptic weights and threshold/bias." [Pre-University 21-11-2026, Q2(a), 7 marks]
-
-**Page plan**
-
-| Page | Write |
-|---|---|
-| 1 | Introduction · Definition (boxed) · Diagram 1 (labelled neuron) |
-| 2 | Parts of the neuron — structure and function of each (table + points) |
-| 3 | Function: how the neuron fires — resting potential, summation, threshold · Diagram 2 (flow) |
-| 4 | Synaptic transmission · Diagram 3 (synapse close-up) · excitatory vs inhibitory table |
-| 5 | Spatial vs temporal summation table · Diagram 4 (summation to threshold) · Action potential, Diagram 5 (spike graph) |
-| 6 | Refractory period and rate coding · Worked illustration · Types of neurons |
-| 7 | Characteristics · Advantages/limitations · Applications |
-| 7½–8 | Diagram 6 (bio → artificial mapping) · Comparison table · Conclusion |
+*Page plan (about 6 pages, 5 diagrams):* p1 §1–3 · p2 §4–5 · p3 §6 · p4 §7 · p5 §8–9 · p6 §10–11.
 
 ### 1. Introduction
-- The **neuron** is the basic structural and functional unit of the nervous system, just as the transistor is for a computer chip.
-- The human brain contains about **10¹¹ neurons**, each connected to **10³–10⁴** others, giving about **10¹⁴–10¹⁵** connections.
-- Each neuron is slow (about **1 ms** per operation) but the brain is powerful because billions of them work **in parallel**.
-- A single neuron behaves like a tiny decision unit: it **adds** the signals it receives and **fires** only if the sum crosses a threshold.
-- Understanding this unit is the first step in designing an artificial neuron.
+An artificial neural network is built from many simple processing elements called neurons. Like a biological neuron, which receives signals on its dendrites, adds them in the soma and fires along its axon, an artificial neuron receives inputs through weighted links, adds them and produces one output. Understanding one neuron explains how the whole network works.
 
-### 2. Definition (draw a box around it)
+### 2. Definition (architecture of ANN, prof p5)
 > [!note] Definition
-> A **biological neuron** is a nerve cell that receives electrical and chemical signals from other neurons through its **dendrites**, integrates (sums) them in its **cell body (soma)**, and, if the combined signal exceeds a **threshold** at the **axon hillock**, generates an all-or-none electrical pulse (**action potential**) that travels along its **axon** to other neurons through **synapses**.
+> An **ANN** is an efficient information processing system that resembles a biological neural network. It has a **large number of highly interconnected processing elements** called **nodes, units or neurons**, which usually operate in parallel. Each neuron is connected to others by a **connection link**, and each link has a **weight** that contains information about the input signal; the neuron uses this information to solve the problem. An **artificial neuron** is one such processing element: it receives input signals through weighted links, computes a **net input**, and applies an **activation function** to produce a single output.
 
-### 3. Diagram 1 — Structure of a biological neuron
-> [!example] ✏️ Draw this in the exam
-~~~
-                 DENDRITES (receive inputs)
-              ╲   ╲  │  ╱   ╱
-               ╲   ╲ │ ╱   ╱
-                ┌───────────┐
-   dendrites ───│   SOMA    │───  dendrites
-                │ (nucleus) │
-                └─────┬─────┘
-                      ▼  AXON HILLOCK (threshold, spike starts here)
-                      ║
-                   ┌──╨──┐  MYELIN SHEATH (insulation, speeds signal)
-                   └──╥──┘
-                      ║   ← node of Ranvier (gap in myelin)
-                   ┌──╨──┐
-                   └──╥──┘
-                      ║   AXON (carries output spike)
-                ╱─────╨─────╲
-               ╱      │      ╲     AXON TERMINALS (branched ends)
-              ▷|     ▷|      ▷|    SYNAPSES (connect to next neurons)
-~~~
-Explain under it (3 lines): signals flow **one way** — dendrites → soma → axon hillock → axon → terminals → synapses; the soma adds, the hillock decides, the axon transmits; this one-way flow is what an artificial neuron copies.
+The collective behaviour of the neurons gives the ability to **learn, recall and generalise**, like the human brain; hence the processing elements are called (artificial) neurons.
 
-### 4. Parts of the neuron — structure and function
+### 3. Structure of a single neuron (Fig. 2-1) ✏️ Diagram 1
 
-| Part | Structure | Function | ANN equivalent |
-|---|---|---|---|
-| **Dendrites** | Thin, tree-like branching fibres around the soma | Receive signals from other neurons (thousands of inputs) | Inputs x₁ … xₙ |
-| **Soma (cell body)** | Contains the nucleus and cell machinery; 10–80 μm | Keeps the cell alive; **sums** incoming signals over space and time | Summing junction Σ |
-| **Nucleus** | Inside the soma | Holds genetic material, controls cell activity | — |
-| **Axon hillock** | Cone-shaped region where the axon leaves the soma | **Compares** the summed voltage with the threshold; starts the spike | Threshold θ / activation |
-| **Axon** | Single long fibre (from under 1 mm to over 1 m) | **Carries** the output spike away from the soma | Output line y |
-| **Myelin sheath** | Fatty insulating layer around the axon, with gaps (nodes of Ranvier) | **Speeds up** conduction (signal jumps node to node) | — (speed) |
-| **Axon terminals** | Branched endings of the axon | **Distribute** the output to many neurons (fan-out) | Output sent to many neurons |
-| **Synapse** | Tiny gap (≈ 20 nm) between terminal and next dendrite | **Passes** the signal chemically; its **strength** sets the influence | Weight wᵢ |
+![[u1-03-fig2-1.svg|400]]
 
-Write each part as a sub-point with 2 lines in the exam: what it looks like → what it does → its ANN equivalent.
+- **X₁ and X₂** are **input neurons**; they transmit the signals x₁, x₂.
+- **Y** is the **output neuron**; it receives the signals.
+- **w₁ and w₂** are the **weights** of the interconnections.
+- Each neuron has an **internal state** called its **activation (activity level)**, which depends on the input signals it receives.
+- A neuron sends **only one signal at a time**, which can be transmitted to **several other neurons**.
 
-### 5. Function — how a neuron processes signals
-> [!example] ✏️ Draw this in the exam
-~~~
-   signals from other neurons
-            │
-            ▼
-   ┌────────────────────┐
-   │ DENDRITES receive  │  each synapse adds a small + or − voltage
-   └─────────┬──────────┘
-             ▼
-   ┌────────────────────┐
-   │ SOMA sums them     │  spatial + temporal summation
-   └─────────┬──────────┘
-             ▼
-   ┌────────────────────┐     no (below −55 mV)
-   │ AXON HILLOCK:      │──────────────────────► stays at rest (−70 mV)
-   │ sum ≥ threshold?   │
-   └─────────┬──────────┘
-             │ yes
-             ▼
-   ┌────────────────────┐
-   │ ACTION POTENTIAL   │  all-or-none spike, ~+30 mV, ~1 ms
-   └─────────┬──────────┘
-             ▼
-   ┌────────────────────┐
-   │ AXON → SYNAPSES    │  neurotransmitter released to next neurons
-   └────────────────────┘
-~~~
-**Step by step (write as numbered points):**
-1. **Resting potential:** with no input, the inside of the neuron is about **−70 mV** compared to the outside. Ion pumps keep sodium (Na⁺) outside and potassium (K⁺) inside.
-2. **Receiving input:** at each synapse, neurotransmitter from the previous neuron opens ion channels on the dendrite. An **excitatory** input raises the voltage slightly (depolarisation); an **inhibitory** input lowers it (hyperpolarisation).
-3. **Summation:** the soma adds all these small changes.
-   - **Spatial summation:** inputs arriving at the **same time** from **different** synapses are added.
-   - **Temporal summation:** inputs arriving **quickly one after another** at the **same** synapse are added before they fade.
-4. **Threshold check:** if the voltage at the axon hillock reaches about **−55 mV**, the neuron fires; otherwise it stays quiet.
-5. **Action potential:** Na⁺ channels open, Na⁺ rushes in and the voltage shoots to about **+30 mV**; then K⁺ flows out and the voltage falls back, briefly dipping below −70 mV.
-6. **Propagation:** the spike travels down the axon without losing size; myelin makes it jump from node to node (**saltatory conduction**).
-7. **Transmission:** at the terminals the spike releases neurotransmitter into the synapses, and the cycle starts in the next neurons.
+### 4. Mathematical model of an artificial neuron (Fig. 2-5) ✏️ Diagram 2
 
-### 6. Synaptic transmission — how one neuron talks to the next
-The axon of one neuron does not touch the next neuron. Between them is a gap of about 20 nm, the **synaptic cleft**, and the electrical spike cannot jump it. The signal crosses chemically, in four steps:
-1. The spike arrives at the **presynaptic terminal** (the end of the sending axon).
-2. It makes small sacs (**vesicles**) release a chemical messenger, the **neurotransmitter**, into the cleft.
-3. The neurotransmitter crosses the cleft and binds to **receptors** on the dendrite of the receiving (**postsynaptic**) neuron.
-4. The receptors open ion channels, which push the receiving neuron's voltage up (excitatory) or down (inhibitory) by a small amount.
+![[u1-03-fig2-5.svg|620]]
 
-How much the voltage moves depends on how much transmitter is released and how many receptors there are. This amount is the **synaptic strength**, and it is the quantity that the artificial neuron calls the **weight**. Learning in the brain changes these strengths.
+Inputs X₁ … Xₙ arrive through weights w₁ … wₙ at the **processing element Y**. Its upper half (Σ) forms the net input y_in; its lower half shows y_in and the output y. The output branches, like an axon, to other neurons.
 
-> [!example] ✏️ Draw this (Diagram 3: a synapse, close-up)
-~~~
-        PRESYNAPTIC TERMINAL (end of sending axon)
-        ┌───────────────────────────┐
-        │   spike arrives  ▼        │
-        │   ○ ○ ○  vesicles full    │
-        │    ○ ○   of transmitter   │
-        └──────┬──────┬──────┬──────┘
-               ·  ·   ·  ·   ·  ·      ← neurotransmitter crosses
-          ═════════════════════════     SYNAPTIC CLEFT (≈ 20 nm)
-        ┌──▼▼──────▼▼──────▼▼───────┐
-        │  receptors open channels  │
-        │  voltage ↑ (excitatory)   │
-        │  or ↓ (inhibitory)        │
-        └───────────────────────────┘
-        POSTSYNAPTIC DENDRITE (receiving neuron)
-~~~
-Label the terminal, vesicles, cleft, receptors and the receiving dendrite; write "strength = weight" beside the cleft.
+### 5. Function: net input and output (prof p5–6)
+> [!note] The two equations of a neuron
+> **Net input:** y_in = x₁w₁ + x₂w₂;  for n inputs **y_in = Σᵢ₌₁ⁿ xᵢwᵢ**
+> **Output:** **y = f(y_in)**, where f is the **activation function** applied over the net input.
 
-| Basis | Excitatory synapse | Inhibitory synapse |
+- The calculation of the net input is like evaluating a **pure linear function**.
+- The activation function turns the net input into the output. For example, a binary step gives y = 1 if y_in ≥ θ, else 0; a sigmoid gives a graded output between 0 and 1.
+
+### 6. Working of a single neuron, step by step ✏️ Diagram 3
+
+```mermaid
+flowchart LR
+    A["Receive inputs<br/>x₁ … xₙ"] --> B["Weigh each<br/>xᵢ · wᵢ"]
+    B --> C["Sum<br/>y_in = Σ xᵢwᵢ"]
+    C --> D["Activate<br/>y = f(y_in)"]
+    D --> E["Transmit y<br/>to other neurons"]
+```
+
+1. **Receive** the input signals x₁ … xₙ from input neurons (or other neurons).
+2. **Weigh** each signal by its connection weight wᵢ (the information on the link).
+3. **Sum** them into the net input y_in = Σ xᵢwᵢ.
+4. **Activate:** apply f to get y = f(y_in), the neuron's activation level.
+5. **Transmit** the single output signal to one or more other neurons.
+
+### 7. Weight is equivalent to slope (Figs. 2-2 and 2-3) ✏️ Diagram 4
+Fig. 2-2 is the neural net of a **pure linear equation**: input x → neuron X → weight m → neuron Y → output **mx**. So y = mx: the **slope m is multiplied directly with the input**. When the slope and the input vary linearly, the output also varies linearly (Fig. 2-3, the graph of y = mx). Hence **the weight in an ANN is equivalent to the slope of a straight line**: it decides how strongly an input affects the output. A larger weight means a stronger effect; a negative weight reverses the effect. Learning means changing these slopes. *(Draw both panels of the slope figure in Part 1.)*
+
+### 8. Worked examples
+**(a) Two inputs, step activation (own numbers):** x = (1, 0.5), w = (0.4, 0.6): y_in = 1 × 0.4 + 0.5 × 0.6 = **0.7**. With a binary step at θ = 0.5, y = 1 (fires).
+
+**(b) Three inputs with a bias and an inhibitory weight** *(the general model with bias is in [[NN-U1-05 Models of Artificial Neuron]])*: x = (0.8, 0.6, 0.4), w = (0.1, 0.3, −0.2), b = 0.35.
+
+| Step | Calculation | Value |
 |---|---|---|
-| Effect on receiving neuron | Raises voltage (depolarises) | Lowers voltage (hyperpolarises) |
-| Moves neuron | Towards threshold, helps it fire | Away from threshold, blocks firing |
-| Typical transmitter | Glutamate | GABA |
-| ANN equivalent | Positive weight (+w) | Negative weight (−w) |
+| x₁w₁ | 0.8 × 0.1 | 0.08 |
+| x₂w₂ | 0.6 × 0.3 | 0.18 |
+| x₃w₃ (inhibitory) | 0.4 × (−0.2) | −0.08 |
+| y_in = b + Σ xᵢwᵢ | 0.35 + 0.08 + 0.18 − 0.08 | **0.53** |
+| Binary step (fire if y_in ≥ 0) | 0.53 ≥ 0 | **y = 1** |
+| Binary sigmoid | 1 / (1 + e^(−0.53)) | **y = 0.6295** |
 
-### 7. Spatial and temporal summation (how the soma adds)
-Each synaptic input moves the voltage by only a few millivolts, while the neuron needs a rise of about 15 mV (−70 mV to −55 mV) to fire. So a single input almost never fires a neuron; inputs must be **added**. The soma adds them in two ways:
+The negative weight reduced the sum by 0.08, just as an inhibitory synapse would.
 
-| Basis | Spatial summation | Temporal summation |
+### 9. Structure and function in one table
+
+| Part | Symbol | Function |
 |---|---|---|
-| What is added | Inputs from **different** synapses | Repeated inputs at the **same** synapse |
-| Timing | Arriving at the **same time** | Arriving **quickly one after another** |
-| Worked example | Two excitatory inputs of +8 mV and one inhibitory of −5 mV: −70 + 16 − 5 = −59 mV → silent; three excitatory + one inhibitory: −70 + 24 − 5 = −51 mV → fires | One input of +6 mV three times: −64, −58, −52 mV → fires on the third |
-| ANN equivalent | Σ over inputs, Σ xᵢwᵢ | Rate coding / real-valued input strength |
+| Input neuron | Xᵢ, signal xᵢ | Receives and passes the input |
+| Weight | wᵢ | Strength of the link; stores knowledge; acts as a slope |
+| Summation | Σ → y_in | Adds the weighted inputs (linear) |
+| Activation function | f | Converts the net input into the output |
+| Output | y = f(y_in) | One signal, sent to several neurons |
 
-> [!example] ✏️ Draw this (Diagram 4: temporal summation reaching threshold)
-~~~
-  voltage (mV)
-   −52 ┤                         ●  ← 3rd input: crosses threshold → SPIKE
-   −55 ┤- - - - - - - - - - - - -│- - - - - -  THRESHOLD
-   −58 ┤                 ●───────┘
-   −64 ┤         ●───────┘
-   −70 ┤━━━━━━━━━┘  RESTING
-       └─────────┼───────┼───────┼──────────► time
-              input 1  input 2  input 3   (each +6 mV)
-~~~
-Label resting (−70 mV), threshold (−55 mV) and each input's step of +6 mV; mark where the spike starts.
+### 10. Link to the biological neuron
+Each part copies a part of the real neuron: inputs and weights ↔ dendrites and synapses, Σ ↔ soma, f with threshold ↔ firing, output ↔ axon. The full mapping (Table 2-1 and figure) is in [[NN-U1-04 Biological Neuron Equivalencies]] §4. Write one line of it here.
 
-### 8. Diagram 5 — The action potential (spike)
-> [!example] ✏️ Draw this in the exam
-~~~
-  voltage (mV)
-   +30 ┤              ●  peak
-       │             ╱ ╲
-       │            ╱   ╲        ② repolarisation (K⁺ flows out)
-     0 ┤           ╱     ╲
-       │  ① depolarisation ╲
-       │  (Na⁺ rushes in)    ╲
-   −55 ┤- - - - - ●- - - - - -╲- - - - - - - -  THRESHOLD
-       │         ╱             ╲
-   −70 ┤━━━━━━━━╱               ╲         ╱━━━━━  RESTING
-       │                         ╲_______╱  ③ hyperpolarisation
-       │                        (refractory period)
-       └──────────────────────────────────────────► time (≈ 1–2 ms)
-~~~
-**Key properties of the spike:**
-- **All-or-none:** if threshold is reached, the spike is always the same size; if not, nothing happens. There is no "half spike".
-- **Refractory period** (a few ms after each spike): the neuron cannot fire again at once (absolute) or needs a stronger input (relative). This limits the maximum firing rate.
-- **Rate coding:** because spike size is fixed, a stronger input is signalled by **more spikes per second**. This is why artificial neurons use a real-valued output (like a sigmoid) — it represents the firing rate.
-
-### 9. Worked illustration — the neuron as a threshold unit
-Treat each active input as 1, give each synapse a strength (excitatory +, inhibitory −) and let the neuron fire if the sum ≥ 0.5. Synapse strengths: w₁ = +0.5, w₂ = +0.4 (excitatory), w₃ = −0.3 (inhibitory).
-
-| Active inputs (x₁, x₂, x₃) | Sum = 0.5x₁ + 0.4x₂ − 0.3x₃ | Sum ≥ 0.5? | Neuron |
-|---|---|---|---|
-| (1, 1, 0) | 0.9 | yes | fires |
-| (1, 1, 1) | 0.6 | yes | fires (inhibition not strong enough) |
-| (1, 0, 1) | 0.2 | no | silent |
-| (0, 1, 0) | 0.4 | no | silent |
-
-Temporal summation in numbers: if one excitatory input raises the voltage by 6 mV each time and the neuron starts at −70 mV with threshold −55 mV, it needs 3 quick inputs (−70 + 3 × 6 = −52 mV ≥ −55 mV) before it fires.
-Lesson: the neuron's decision depends on **which** inputs are active and **how strong** their synapses are — exactly a weighted sum with a threshold.
-
-### 10. Types of neurons (classification)
-
-| Basis | Type | Role / shape |
-|---|---|---|
-| Function | **Sensory (afferent)** | Carry signals from sense organs to the brain |
-| Function | **Motor (efferent)** | Carry signals from the brain to muscles and glands |
-| Function | **Interneurons** | Connect neurons inside the brain and spinal cord; do most of the "computing" |
-| Structure | **Multipolar** | One axon, many dendrites (most brain neurons) |
-| Structure | **Bipolar** | One axon, one dendrite (retina, smell) |
-| Structure | **Unipolar** | One process that splits in two (sensory neurons) |
-
-ANN link: input units ≈ sensory neurons, hidden units ≈ interneurons, output units ≈ motor neurons.
-
-### 11. Characteristics of a biological neuron
-1. **Many inputs, one output:** thousands of dendritic inputs, one axon (which then branches).
-2. **Integration:** adds excitatory and inhibitory inputs over space and time.
-3. **Threshold behaviour:** fires only above a threshold — a non-linear decision.
-4. **All-or-none spikes, rate-coded strength.**
-5. **Slow but parallel:** about 1 ms per operation, but billions operate together.
-6. **Adaptive synapses:** strengths change with experience (learning and memory, Topic 2).
-7. **Low power:** the whole brain uses about 20 W.
-
-### 12. Advantages and limitations of the neuron as a computing unit
-
-| Advantages | Limitations |
-|---|---|
-| Simple operation (sum + threshold) that is easy to copy | Very slow: ~1 ms per step vs ~1 ns for a transistor |
-| Massive fan-in and fan-out → huge connectivity | Fires only a few hundred times per second at most |
-| Learns by changing synapses | Real neurons are far more complex (timing, chemistry) than any model |
-| Fault tolerant in large numbers | Individual neurons are noisy and unreliable |
-| Very energy-efficient | Cannot be "re-programmed" directly |
-
-### 13. Applications of this knowledge (why engineers study it)
-- **Design of the artificial neuron:** the McCulloch–Pitts and perceptron models copy dendrites, sum, threshold and axon.
-- **Activation functions:** step functions copy all-or-none firing; sigmoids copy the firing **rate**.
-- **Spiking neural networks and neuromorphic chips** (e.g., event-driven hardware) copy spikes for low-power IoT and edge devices.
-- **Medicine:** understanding firing helps in brain–computer interfaces and in diagnosing disorders from EEG.
-
-### 14. Comparison: biological neuron vs artificial neuron
-
-| Basis | Biological neuron | Artificial neuron |
-|---|---|---|
-| Inputs | Dendrites (thousands) | Input lines x₁ … xₙ |
-| Connection strength | Synaptic strength | Weight wᵢ |
-| Processing | Soma sums potentials | Σ wᵢxᵢ + b |
-| Decision | Threshold at axon hillock (~−55 mV) | Activation function f with threshold θ |
-| Output | Spike train on axon (rate-coded) | A number y |
-| Speed | ~1 ms | ~1 ns |
-| Learning | Synaptic plasticity | Weight update rule |
-
-> [!example] ✏️ Draw this (Diagram 6: biological neuron mapped to the artificial neuron)
-~~~
-   BIOLOGICAL NEURON                         ARTIFICIAL NEURON
-   dendrites ─────────────────────────────►  inputs x₁ … xₙ
-   synapse strengths (+ excit., − inhib.) ►  weights w₁ … wₙ (+ / −)
-   soma (adds potentials) ────────────────►  Σ : y_in = Σ xᵢwᵢ + b
-   axon hillock (fires at −55 mV) ────────►  activation f with threshold θ
-   axon (spike train) ────────────────────►  output y = f(y_in)
-   synaptic change with experience ───────►  learning rule (Δw)
-
-        x₁ ──w₁──┐
-        x₂ ──w₂──┼──► [ Σ + b ] ──► [ f ] ──► y
-        xₙ ──wₙ──┘
-~~~
-Label each arrow with the pair it maps; the small neuron below shows where each part sits in the model.
-
-**Role of weights and threshold/bias.** The weight copies the synaptic strength: a large positive weight is a strong excitatory synapse, a negative weight an inhibitory one, and learning changes weights just as experience changes synapses. The threshold θ copies the firing level of the axon hillock; writing it as a **bias** b = −θ moves it into the weighted sum, so the neuron fires when y_in = Σxᵢwᵢ + b ≥ 0. Changing b shifts how easily the neuron fires, like a neuron that is already close to (or far from) its threshold.
-
-### 15. Conclusion
-- The neuron is the basic unit of the brain: **dendrites receive, soma sums, axon hillock decides, axon transmits, synapses pass on.**
-- It fires an all-or-none action potential when the summed input crosses a threshold, and codes strength by firing rate.
-- Its strength comes not from speed but from **massive parallelism and adaptive synapses**.
-- This simple "weighted sum + threshold" behaviour is the blueprint of the artificial neuron studied in the next topics.
+### 11. Conclusion
+A single artificial neuron receives inputs, weighs them, sums them into the net input y_in = Σ xᵢwᵢ and passes the sum through an activation function to give y = f(y_in), which it sends to several other neurons. Its weights act like the slopes of straight lines and hold the network's knowledge; many such neurons working in parallel form an ANN that can learn, recall and generalise.
 
 ---
 
-## Part C — The 7-mark answer (about 3.5-4 pages)
+## Part 3 · Shorter answers (built from Part 2)
 
-**Likely 7-mark question:** "Explain the structure and function of a biological neuron with a neat diagram. How does a neuron fire?" [predicted] · The first half of [Pre-University 21-11-2026, Q2(a)] asks the same ("Explain the biological neuron architecture with a neat diagram…"); for its mapping half, see [[NN-U1-04 Biological Neuron Equivalencies]] Part C.
+### 14 marks · T-11680 Q3 (function of a single neuron part)
+Write **§3, §4, §5, §6 and §8(a)** here, after the "what is ANN + need" sections listed in [[NN-U1-01 Need of ANN]] Part 3.
 
-*Page plan: Page 1: introduction, definition, Diagram 1 (labelled neuron) · Page 2: parts table, how the neuron processes signals (7 steps) · Page 3: Diagram 2 (action potential), properties of the spike, worked illustration · Page 3½–4: advantages and limitations, Diagram 3 (mapping to the artificial neuron), conclusion.*
+### 7 marks · T-11771 Q2(b): structure and function of a single neuron (+ biological neuron, + equivalence)
+The plan for the whole question is in [[NN-U1-02 Biological Neurons and Memory]] Part 3. This note's share (≈1 page): §3 (Fig. 2-1 + bullets) and §5 (the two equations), plus §8(a) if space allows.
 
-### 1. Introduction
-The neuron is the basic structural and functional unit of the nervous system. The human brain has about 10¹¹ neurons, each connected to 10³–10⁴ others, giving about 10¹⁴–10¹⁵ connections. Each neuron is slow (about 1 ms per operation), but billions work in parallel. A single neuron acts as a small decision unit: it adds the signals it receives and fires only if the sum crosses a threshold.
+### 2 marks · Likely: What is the net input of a neuron? How is the output obtained?
+The **net input** is the weighted sum of all inputs arriving at a neuron. For input neurons X₁, X₂ sending signals to Y through weights w₁, w₂: **y_in = x₁w₁ + x₂w₂**, and for n inputs **y_in = Σᵢ₌₁ⁿ xᵢwᵢ**. The **output** is obtained by applying an **activation function** over the net input: **y = f(y_in)**. The net input is a pure linear function of the inputs; the activation function decides the final response (for a step, fire if y_in ≥ θ). Example: x = (1, 0.5), w = (0.4, 0.6) gives y_in = 0.7. *Draw Fig. 2-1.*
 
-### 2. Definition
-> [!note] Definition
-> A **biological neuron** is a nerve cell that receives signals from other neurons through its **dendrites**, sums them in its **cell body (soma)**, and, if the total exceeds a **threshold** at the **axon hillock**, generates an all-or-none pulse (**action potential**) that travels along its **axon** to other neurons through **synapses**.
+### 2 marks · Likely: Why is a weight in an ANN said to be equivalent to a slope?
+For the net of a pure linear equation (Fig. 2-2), input x passes through a link of weight m to give **y = mx**, a straight line through the origin whose **slope is m** (Fig. 2-3). The input is multiplied directly by m, so when the input and the slope vary linearly, the output varies linearly. Hence the weight decides how steeply the output changes with the input: a large weight means a strong effect, a small weight a weak one, and a negative weight reverses it. Learning means changing these slopes. *Draw x → (X) → [m] → (Y) → mx and the y = mx graph.*
 
-### 3. Diagram 1: structure of a biological neuron
-> [!example] ✏️ Draw this
-~~~
-              DENDRITES (receive inputs)
-            ╲   ╲  │  ╱   ╱
-             ┌───────────┐
-             │   SOMA    │   sums the inputs
-             │ (nucleus) │
-             └─────┬─────┘
-                   ▼  AXON HILLOCK (threshold; spike starts here)
-                ┌──╨──┐  MYELIN SHEATH (insulation, speeds signal)
-                └──╥──┘
-                   ║   ← node of Ranvier
-                   ║   AXON (carries the output spike)
-             ╱─────╨─────╲
-            ▷|     ▷|     ▷|   AXON TERMINALS → SYNAPSES (to next neurons)
-~~~
-Signals flow one way: dendrites → soma → axon hillock → axon → terminals → synapses.
-
-### 4. Parts of the neuron and their functions
-
-| Part | Structure | Function |
-|---|---|---|
-| **Dendrites** | Tree-like fibres around the soma | Receive signals from thousands of neurons |
-| **Soma** | Cell body with the nucleus, 10–80 μm | Keeps the cell alive; sums incoming signals |
-| **Axon hillock** | Cone where the axon leaves the soma | Compares the sum with the threshold; starts the spike |
-| **Axon** | One long fibre (under 1 mm to over 1 m) | Carries the spike away from the soma |
-| **Myelin sheath** | Fatty layer with gaps (nodes of Ranvier) | Speeds conduction (signal jumps node to node) |
-| **Axon terminals** | Branched endings | Send the output to many neurons |
-| **Synapse** | Gap of about 20 nm | Passes the signal chemically; its strength sets the influence |
-
-### 5. Function: how a neuron fires
-1. **Resting potential:** with no input the inside is about **−70 mV**; ion pumps keep Na⁺ outside and K⁺ inside.
-2. **Input:** at each synapse, neurotransmitter opens ion channels; an **excitatory** input raises the voltage, an **inhibitory** input lowers it.
-3. **Summation:** the soma adds the changes. **Spatial summation** adds inputs arriving at the same time at different synapses; **temporal summation** adds inputs arriving quickly one after another at the same synapse.
-4. **Threshold check:** if the axon hillock reaches about **−55 mV**, the neuron fires; otherwise it stays at rest.
-5. **Action potential:** Na⁺ rushes in and the voltage rises to about **+30 mV**; K⁺ then flows out and the voltage falls, briefly dipping below −70 mV.
-6. **Propagation:** the spike travels down the axon without losing size, jumping between nodes (saltatory conduction).
-7. **Transmission:** at the terminals it releases neurotransmitter into the next synapses.
-
-### 6. Diagram 2: the action potential
-> [!example] ✏️ Draw this
-~~~
-  voltage (mV)
-   +30 ┤              ● peak
-       │             ╱ ╲        ② repolarisation (K⁺ out)
-     0 ┤            ╱   ╲
-       │ ① depolarisation ╲
-   −55 ┤- - - - - -●- - - -╲- - - - - - -  THRESHOLD
-   −70 ┤━━━━━━━━━━╱         ╲      ╱━━━━━  RESTING
-       │                     ╲____╱  ③ hyperpolarisation (refractory)
-       └──────────────────────────────────► time (≈ 1–2 ms)
-~~~
-- **All-or-none:** once the threshold is reached the spike always has the same size; below it, nothing is sent.
-- **Refractory period:** for a few ms after a spike the neuron cannot fire again (absolute) or needs a stronger input (relative); this limits the firing rate.
-- **Rate coding:** a stronger input gives more spikes per second, not bigger spikes, which is why artificial neurons use a real-valued (sigmoid) output.
-
-### 7. Worked illustration: the neuron as a threshold unit
-Synapse strengths w₁ = +0.5, w₂ = +0.4 (excitatory), w₃ = −0.3 (inhibitory); active input = 1; the neuron fires if the sum ≥ 0.5.
-
-| Active inputs (x₁, x₂, x₃) | Sum = 0.5x₁ + 0.4x₂ − 0.3x₃ | ≥ 0.5? | Neuron |
-|---|---|---|---|
-| (1, 1, 0) | 0.9 | yes | fires |
-| (1, 1, 1) | 0.6 | yes | fires (inhibition too weak) |
-| (1, 0, 1) | 0.2 | no | silent |
-| (0, 1, 0) | 0.4 | no | silent |
-
-**Temporal summation:** if one excitatory input adds 6 mV each time, starting at −70 mV with threshold −55 mV, three quick inputs give −70 + 3 × 6 = −52 mV ≥ −55 mV, so the neuron fires. The decision depends on which inputs are active and how strong their synapses are: exactly a weighted sum with a threshold.
-
-### 8. Advantages and limitations of the neuron as a computing unit
-
-| Advantages | Limitations |
-|---|---|
-| Simple operation (sum + threshold), easy to copy | Slow: ~1 ms per step vs ~1 ns for a transistor |
-| Huge fan-in and fan-out | Fires only a few hundred times per second |
-| Learns by changing synapses | Real neurons are far more complex than any model |
-| Very energy-efficient (brain ≈ 20 W) | Individual neurons are noisy |
-
-### 9. Link to the artificial neuron
-Dendrites become inputs xᵢ, synaptic strengths become weights wᵢ, the soma becomes the summing junction Σwᵢxᵢ + b, the axon hillock threshold becomes the activation function f with threshold θ, and the axon becomes the output y. The all-or-none spike is modelled by a step function and the firing rate by a sigmoid.
-
-> [!example] ✏️ Draw this (Diagram 3: biological neuron mapped to the artificial neuron)
-~~~
-   BIOLOGICAL NEURON                         ARTIFICIAL NEURON
-   dendrites ─────────────────────────────►  inputs x₁ … xₙ
-   synapse strengths (+ excit., − inhib.) ►  weights w₁ … wₙ (+ / −)
-   soma (adds potentials) ────────────────►  Σ : y_in = Σ xᵢwᵢ + b
-   axon hillock (fires at −55 mV) ────────►  activation f with threshold θ
-   axon (spike train) ────────────────────►  output y = f(y_in)
-   synaptic change with experience ───────►  learning rule (Δw)
-
-        x₁ ──w₁──┐
-        x₂ ──w₂──┼──► [ Σ + b ] ──► [ f ] ──► y
-        xₙ ──wₙ──┘
-~~~
-Label each arrow with the pair it maps; the small neuron below shows where each part sits in the model.
-
-### 10. Conclusion
-Dendrites receive, the soma sums, the axon hillock decides, the axon transmits and synapses pass the signal on. The neuron fires an all-or-none spike when the summed input crosses the threshold and codes strength by firing rate. This "weighted sum + threshold" behaviour is the blueprint of the artificial neuron.
-
----
-
-## Part D — 2-mark answers (each fills one page)
-Formula for every 2-marker: **definition (2–3 lines) → explanation (4–6 lines) → small diagram or table → 3–4 key points → one example → one-line conclusion.**
-
-### (a) Draw and label a biological neuron.
-**Definition.** A **biological neuron** is a nerve cell that receives signals at its dendrites, sums them in its soma and, if the sum crosses a threshold, sends an all-or-none spike along its axon to other neurons.
-
-~~~
-        dendrites
-      ╲  ╲ │ ╱  ╱
-       ┌────────┐
-       │  SOMA  │ ← nucleus
-       └───┬────┘
-           ▼ axon hillock (threshold)
-          ┌╨┐ myelin sheath
-          └╥┘
-           ║  axon   ← node of Ranvier between myelin segments
-       ╱───╨───╲
-      ▷|  ▷|   ▷|  axon terminals → synapses
-~~~
-
-**Labels and functions (write one line each).**
-- **Dendrites:** branched fibres that receive signals from thousands of other neurons.
-- **Soma (cell body):** contains the nucleus; adds up all incoming signals.
-- **Axon hillock:** the point where the summed voltage is compared with the threshold (about −55 mV) and the spike starts.
-- **Axon:** a single long fibre that carries the spike away from the soma.
-- **Myelin sheath and nodes of Ranvier:** insulation with gaps; the spike jumps from node to node, which makes it fast.
-- **Axon terminals and synapses:** pass the signal chemically to the next neurons; synaptic strength sets how much influence it has.
-
-**Explanation.** The signal always flows one way: dendrites → soma → axon hillock → axon → terminals → synapses. This one-way flow of "receive, add, decide, send" is what the artificial neuron copies: inputs, summing junction, activation function and output.
-
-**Example.** A motor neuron receives inputs from the spinal cord at its dendrites and sends spikes down an axon about a metre long to a muscle in the foot.
-
-**Conclusion.** The neuron's parts map to receive → sum → threshold → transmit.
-
-### (b) What is an action potential?
-**Definition.** An **action potential** is a brief, all-or-none electrical pulse (spike) of fixed size that a neuron generates when the voltage at its axon hillock reaches the threshold (about −55 mV). It lasts about 1–2 ms and travels down the axon without losing strength.
-
-**Explanation.** At rest the inside of the neuron is about −70 mV. When the summed input pushes the voltage to −55 mV, sodium channels open, Na⁺ rushes in and the voltage rises to about +30 mV (depolarisation). Potassium channels then open, K⁺ flows out and the voltage falls (repolarisation), briefly dipping below −70 mV (hyperpolarisation) before returning to rest.
-
-~~~
- +30 ┤      ●
-     │     ╱ ╲
- −55 ┤- - ●- -╲- - - threshold
- −70 ┤━━━╱     ╲__╱━━ rest
-     └───────────────► time (~1–2 ms)
-~~~
-
-**Key points.**
-- **All-or-none:** below threshold nothing is sent; above it the spike is always the same size.
-- **Refractory period:** for a few ms after a spike the neuron cannot fire again, which limits the firing rate.
-- **Rate coding:** a stronger stimulus is signalled by more spikes per second, not by bigger spikes.
-- **Saltatory conduction:** in myelinated axons the spike jumps from node to node.
-
-**Example.** Touching a hot surface makes sensory neurons fire many action potentials per second; a light touch gives only a few.
-
-**Conclusion.** The action potential is the neuron's binary output; ANNs model it with a step function and its rate with a sigmoid.
-
-### (c) Differentiate spatial and temporal summation.
-**Definition.** **Summation** is the way the soma adds the small voltage changes produced by incoming signals. **Spatial summation** adds inputs that arrive **at the same time at different synapses**; **temporal summation** adds inputs that arrive **quickly one after another at the same synapse**.
-
-**Explanation.** One input alone usually raises the voltage by only a few millivolts, far short of the 15 mV needed to go from −70 mV to the −55 mV threshold. The neuron reaches the threshold either because many synapses are active together (spatial) or because one synapse fires repeatedly before the earlier changes fade (temporal). Both are a form of weighted addition.
-
-| Basis | Spatial summation | Temporal summation |
-|---|---|---|
-| Inputs come from | Many different synapses | One synapse, repeatedly |
-| Timing | At the same time | In quick succession |
-| What is added | Contributions across space | Contributions across time |
-| ANN equivalent | Σwᵢxᵢ over inputs | Not modelled in basic ANNs |
-
-~~~
- spatial:  x₁ ─┐            temporal:  x₁ ─│─│─│─►  (3 quick pulses)
-           x₂ ─┼─► Σ                         └─┴─┴─► Σ
-           x₃ ─┘
-~~~
-
-**Key points.**
-- Both decide whether the threshold is crossed.
-- Spatial summation is what the ANN's weighted sum copies.
-- Temporal summation needs inputs faster than the decay time.
-
-**Example.** If one input adds 6 mV, three quick pulses give −70 + 18 = −52 mV ≥ −55 mV, so the neuron fires (temporal summation).
-
-**Conclusion.** Spatial adds across synapses; temporal adds across time.
-
-### (d) What is the function of a synapse?
-**Definition.** A **synapse** is the junction (a gap of about 20 nm) between the axon terminal of one neuron and a dendrite of the next. It passes the signal chemically, and its **strength** decides how much one neuron influences the other.
-
-**Explanation.** When a spike reaches the axon terminal, vesicles release a neurotransmitter into the gap. The chemical binds to receptors on the next neuron and opens ion channels, shifting its voltage. At an **excitatory** synapse the voltage rises (more likely to fire); at an **inhibitory** synapse it falls (less likely to fire). The amount released and the number of receptors set the synaptic strength, which changes with experience.
-
-~~~
-  axon terminal ▷ ○○○ vesicles ──► ~ ~ cleft ~ ~ ──► ▣▣ receptors (next dendrite)
-                    neurotransmitter            voltage up (+) or down (−)
-~~~
-
-**Functions (key points).**
-- **Transmission:** carries the signal from one neuron to the next, in one direction.
-- **Weighting:** strong synapses pass more signal; in an ANN this is the weight wᵢ.
-- **Excitation or inhibition:** the sign of the effect, i.e. a positive or negative weight.
-- **Learning and memory:** synaptic strength changes with use (Hebb's rule, LTP).
-
-**Example.** Practising a piano piece strengthens the synapses along the circuit that plays it, so the movement becomes easier.
-
-**Conclusion.** The synapse is the biological weight: it transmits, scales and stores.
-
----
-
-## How to stretch any point in the exam
-For every bullet, write three things: **what it is** (1 line) → **why it happens / how it works** (1 line) → **an example** (1 line). Three diagrams (neuron, firing flow, spike) + the parts table + the comparison table fill 4–5 pages.
-
-## Check your understanding
-1. If inhibitory synapses did not exist, what would happen to a neuron that receives many excitatory inputs, and why would that make it less useful as a decision unit? *Hint:* in the §9 table, look at what the −0.3 input changes.
-2. Every spike is the same size. How, then, can a neuron tell the next neuron that its input is "very strong" rather than "just strong"? *Hint:* the refractory period sets a maximum rate.
-3. Why does a neuron need temporal summation if spatial summation already adds all of its inputs? *Hint:* think of a single input that fires three times quickly, as in the §9 example.
-
-> [!tip] Remember (last-minute)
-> - Dendrites (in) → soma (sum) → axon hillock (threshold) → axon (out) → synapse (weight).
-> - Rest −70 mV, threshold −55 mV, peak +30 mV, ~1 ms; **all-or-none**; strength = **firing rate**.
-> - Spatial (many synapses at once) + temporal (one synapse, quickly) summation.
-> - Excitatory = up = +w; inhibitory = down = −w.
-> - ~10¹¹ neurons, 10³–10⁴ connections each, ~1 ms per step, ~20 W.
-> - Always draw: labelled neuron + spike graph. Always add: parts table + bio vs artificial table.
+> [!tip] Remember
+> - Prof's heading: "Architecture of Artificial Neural Network" (pp. 5–6).
+> - Fig. 2-1: X₁, X₂ (input neurons) → w₁, w₂ → Y (output neuron).
+> - y_in = x₁w₁ + x₂w₂ (Σ xᵢwᵢ for n) · y = f(y_in).
+> - Activation = internal state; one signal at a time, sent to many neurons.
+> - Weight = slope m of y = mx (Figs. 2-2, 2-3).
+> - Draw: Fig. 2-1, Fig. 2-5, the 5-step pipeline, the slope figure.
 
 ---
 Previous: [[NN-U1-02 Biological Neurons and Memory]] · Next: [[NN-U1-04 Biological Neuron Equivalencies]] · [[NN-U1 - Quick Revision]]
