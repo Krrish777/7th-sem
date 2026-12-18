@@ -56,12 +56,12 @@ Foremen, supervisors, section officers.
 - **Carries workers' problems and suggestions upwards.**
 - *Example:* the shift supervisor puts six workers on battery fitting, gets them the right tools and checks the day's output.
 
-| Basis | Top | Middle | Lower |
-|---|---|---|---|
-| Nature of work | Thinking, deciding | Coordinating | Doing, supervising |
-| Time horizon | Years | Months to a year | Days to weeks |
-| Main function | Planning, organizing | Organizing, coordinating | Directing, controlling |
-| Nature of problems | Unstructured, uncertain | Mixed | Structured, routine |
+| Basis              | Top                     | Middle                   | Lower                  |
+| ------------------ | ----------------------- | ------------------------ | ---------------------- |
+| Nature of work     | Thinking, deciding      | Coordinating             | Doing, supervising     |
+| Time horizon       | Years                   | Months to a year         | Days to weeks          |
+| Main function      | Planning, organizing    | Organizing, coordinating | Directing, controlling |
+| Nature of problems | Unstructured, uncertain | Mixed                    | Structured, routine    |
 
 ## 3. Managerial skills (Robert Katz)
 1. **Technical skill** is the ability to use the methods and tools of a specific job. It matters most at the lower level, because a supervisor must guide workers and spot mistakes. *Example:* a team lead can review code and find the bug.

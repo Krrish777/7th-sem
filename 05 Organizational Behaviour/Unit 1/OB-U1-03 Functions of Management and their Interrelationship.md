@@ -102,13 +102,13 @@ flowchart LR
   E -. next cycle .-> A
 ```
 
-| Step | In the restaurant |
-|---|---|
-| **1. Set performance standards** | Food should be served in 15 minutes |
-| **2. Measure actual performance** | Service time is noted for a week: 25 minutes |
-| **3. Compare with standards** | 10 minutes slower than planned |
-| **4. Analyse deviations** | The cause is one shared oven, not slow cooks |
-| **5. Take corrective action** | A second oven is bought and time is measured again |
+| Step                              | In the restaurant                                  |
+| --------------------------------- | -------------------------------------------------- |
+| **1. Set performance standards**  | Food should be served in 15 minutes                |
+| **2. Measure actual performance** | Service time is noted for a week: 25 minutes       |
+| **3. Compare with standards**     | 10 minutes slower than planned                     |
+| **4. Analyse deviations**         | The cause is one shared oven, not slow cooks       |
+| **5. Take corrective action**     | A second oven is bought and time is measured again |
 
 Step 4 is what makes control useful. Without it, the manager would have scolded the cooks and the delay would have continued. Managers should concentrate on **significant** deviations only (*management by exception*).
 

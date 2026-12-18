@@ -66,12 +66,12 @@ flowchart LR
 ## 4. Scope of management
 Scope has two sides: the **process** (planning, organising, staffing, directing, controlling) and the **branches** in which that process is applied.
 
-| Branch | What it deals with | Example |
-|---|---|---|
-| **Production / operations** | Production planning, plant location and layout, quality and inventory control | A car plant decides how many units to build per shift |
-| **Marketing** | Finding customer needs and meeting them through product, price, promotion and distribution | A soap company launches a small low-priced pack for villages |
-| **Financial** | Raising and allocating funds: investment, financing and dividend decisions | Choosing between a bank loan and issuing shares |
-| **Human resource** | Manpower planning, recruitment, training, appraisal and welfare | Campus hiring followed by three months of training |
+| Branch                      | What it deals with                                                                         | Example                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| **Production / operations** | Production planning, plant location and layout, quality and inventory control              | A car plant decides how many units to build per shift        |
+| **Marketing**               | Finding customer needs and meeting them through product, price, promotion and distribution | A soap company launches a small low-priced pack for villages |
+| **Financial**               | Raising and allocating funds: investment, financing and dividend decisions                 | Choosing between a bank loan and issuing shares              |
+| **Human resource**          | Manpower planning, recruitment, training, appraisal and welfare                            | Campus hiring followed by three months of training           |
 
 **The two sides meet:** every branch goes through all five functions. The marketing head *plans* a campaign, *organises* a team, *staffs* it, *directs* it and *controls* it against a sales target.
 
