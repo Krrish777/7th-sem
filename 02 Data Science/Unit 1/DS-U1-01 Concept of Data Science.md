@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 1
@@ -35,15 +37,43 @@ Every UPI payment, Swiggy order and YouTube view leaves a record. On their own t
 - **Works on all kinds of data.** Structured tables, text, images, audio and streams. *Example:* a bank analyses both transaction tables and customer complaint emails.
 - **Iterative.** Results lead to new questions and the process repeats. *Example:* a churn model reveals that network complaints matter, so the team collects tower data next.
 
+```mermaid
+flowchart TD
+  DS["Data science"]:::proc --> F1["Interdisciplinary"]:::inp
+  F1 --> F2["Data-driven<br/>decisions"]:::proc
+  F2 --> F3["All kinds<br/>of data"]:::proc
+  F3 --> F4["Iterative"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the four features, one under the other, are the four points to write under "Features".
+
 ## 3. Components of data science
 
 ```mermaid
 flowchart TD
-  M["Mathematics and<br/>Statistics"] --> DS["DATA SCIENCE"]
-  C["Computer Science and<br/>Programming"] --> DS
-  D["Domain<br/>Knowledge"] --> DS
-  DS --> K["Knowledge and<br/>Decisions"]
+  M["Maths and<br/>Statistics"]:::inp --> DS["DATA<br/>SCIENCE"]:::proc
+  C["Computer<br/>Science"]:::inp --> DS
+  D["Domain<br/>Knowledge"]:::inp --> DS
+  DS --> PR["Six-step<br/>process"]:::proc
+  PR --> V["Communication and<br/>Visualisation"]:::proc
+  V --> K["Knowledge and<br/>Decisions"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: three skills feed in at the top, and communication turns the result into a decision at the bottom.
+
+> [!example] Draw this in the exam
+> Draw the three input boxes, the central "Data Science" box and the output; or draw the three-circle Venn diagram below.
+
+![[data-science-venn-diagram.png|420]]
+*Figure: Venn diagram: data science sits where mathematics, computer science and domain expertise overlap, with machine learning, statistical research and data processing on the pairwise overlaps. Credit: Colohisto, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Data_science_disciplines_Venn_diagram_en.svg.*
 
 Drew Conway's well-known Venn diagram (2010) shows data science as the overlap of hacking skills, maths and statistics knowledge, and substantive expertise.
 
@@ -56,17 +86,30 @@ Drew Conway's well-known Venn diagram (2010) shows data science as the overlap o
 Cielen, Meysman and Ali describe six steps.
 
 ```mermaid
-flowchart LR
-  A["1 Set research goal"] --> B["2 Retrieve data"]
-  B --> C["3 Prepare data"]
-  C --> D["4 Explore data"]
-  D --> E["5 Build model"]
-  E --> F["6 Present and automate"]
+flowchart TD
+  A["1 Set the<br/>research goal"]:::inp --> B["2 Retrieve<br/>data"]:::proc
+  B --> C["3 Prepare<br/>data"]:::proc
+  C --> D["4 Explore<br/>data"]:::proc
+  D --> E["5 Build<br/>the model"]:::proc
+  E --> F["6 Present<br/>and automate"]:::out
   F -.-> A
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: the six steps run top to bottom, and the dotted arrow shows that results raise new questions, so the cycle repeats.
 
 > [!example] Draw this in the exam
 > Draw the six-step cycle above, with the dotted arrow from step 6 back to step 1 to show that the process repeats.
+
+
+![[crisp-dm-process.png|420]]
+*Figure: CRISP-DM, the industry standard version of the same cycle: business understanding, data understanding, preparation, modelling, evaluation and deployment around the data. Credit: Kenneth Jensen, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:CRISP-DM_Process_Diagram.png.*
+
+![[data-science-process-schutt.png|420]]
+*Figure: the data science process from O'Neil and Schutt, *Doing Data Science*: raw data is processed, cleaned, explored, modelled, then turned into a data product or a report for decisions. Credit: Farcaster at English Wikipedia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Data_visualization_process_v1.png.*
 
 Running example: a telecom operator wants to know which prepaid customers are likely to leave (churn) next month.
 
@@ -88,6 +131,23 @@ Running example: a telecom operator wants to know which prepaid customers are li
 
 Value and difficulty rise from descriptive to prescriptive.
 
+```mermaid
+flowchart TD
+  A1["Descriptive<br/>What happened?"]:::inp --> A2["Diagnostic<br/>Why did it happen?"]:::proc
+  A2 --> A3["Predictive<br/>What will happen?"]:::proc
+  A3 --> A4["Prescriptive<br/>What should we do?"]:::out
+  A4 -.- N["Value and difficulty<br/>rise downwards"]:::dec
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: each step down answers a harder question and is worth more to the business.
+
+> [!example] Draw this in the exam
+> Draw the four analytics as a ladder, descriptive at the top, prescriptive at the bottom.
+
 ## 6. Applications
 - **Recommendation systems.** Suggest items from past behaviour. *Example:* Netflix recommends shows from viewing history; its Netflix Prize (2006-2009) offered one million dollars for a 10% better recommendation algorithm.
 - **Healthcare.** Predict disease risk and read medical images. *Example:* models that screen retinal photographs for diabetic eye disease.
@@ -95,6 +155,25 @@ Value and difficulty rise from descriptive to prescriptive.
 - **E-commerce and retail.** Demand forecasting and pricing. *Example:* Amazon shows "customers who bought this also bought".
 - **Transport.** Route and arrival-time prediction. *Example:* Google Maps estimates travel time from live traffic data.
 - **Agriculture.** Yield and weather prediction. *Example:* advising farmers on sowing dates from rainfall records.
+
+```mermaid
+flowchart TD
+  DS["Data science<br/>applications"]:::proc --> S
+  subgraph S ["Where it is used"]
+  direction TB
+  P1["Recommendations: Netflix"]:::out ~~~ P2["Healthcare: eye screening"]:::out
+  P2 ~~~ P3["Banking: fraud alerts"]:::out
+  P3 ~~~ P4["Retail: Amazon"]:::out
+  P4 ~~~ P5["Transport: Google Maps"]:::out
+  P5 ~~~ P6["Agriculture: sowing dates"]:::out
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: one example per field is enough for the applications section.
 
 ## 7. Data science and related fields
 
@@ -105,6 +184,26 @@ Value and difficulty rise from descriptive to prescriptive.
 | Main question | Is the effect significant? | What happened? | What will happen and what to do? |
 | Tools | Tests, regression | Dashboards, SQL | Statistics, machine learning, programming |
 | Example | Testing a new fertiliser on 50 plots | Quarterly sales dashboard | Predicting which customer will churn |
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 25}}}%%
+flowchart TD
+  Q["Same data,<br/>different<br/>question"]:::inp --> S["Statistics"]:::proc
+  Q --> B["BI"]:::proc
+  Q --> D["Data<br/>science"]:::out
+  S --> S2["Is the effect<br/>significant?"]:::proc
+  B --> B2["What<br/>happened?"]:::proc
+  D --> D2["What will<br/>happen?"]:::out
+  S2 --> S3["Fertiliser<br/>trial"]:::proc
+  B2 --> B3["Sales<br/>dashboard"]:::proc
+  D2 --> D3["Churn<br/>prediction"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the three fields differ mainly in the question they answer; data science looks forward.
 
 ## 8. Conclusion
 Data science is the organised use of statistics, computing and domain knowledge to turn data into decisions. It follows a repeating process from a clear goal to an automated result, and its value is seen in every field from healthcare to retail. Its success depends less on tools and more on asking the right question and using clean data.

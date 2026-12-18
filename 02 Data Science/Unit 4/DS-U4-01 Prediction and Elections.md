@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 4
@@ -32,6 +34,20 @@ An election is a prediction problem with a hard deadline and a clear answer on r
 - **Forecasting the result** (media, analysts). *Example:* FiveThirtyEight's state-by-state win probabilities in US elections.
 - **Running the campaign** (parties). *Example:* deciding which voters to call and which areas to visit.
 
+```mermaid
+flowchart TD
+  E["Data science<br/>in elections"]:::inp --> F["Forecast<br/>the result"]:::pro
+  E --> C["Run the<br/>campaign"]:::pro
+  F --> F1["Media: win<br/>probability"]:::out
+  C --> C1["Parties: whom<br/>to call, where<br/>to go"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Two branches: the left predicts the outcome, the right tries to change it.
+
 ## 3. Key concepts
 1. **Population and sample.** The population is all voters; a poll asks a sample. *Example:* 1,000 people represent crores of voters.
 2. **Random and representative sampling.** Every voter should have a fair chance of being asked. *Example:* polling only through landline phones misses young people.
@@ -39,19 +55,45 @@ An election is a prediction problem with a hard deadline and a clear answer on r
 4. **Sampling bias.** The sample differs systematically from the population. *Example:* the **Literary Digest poll of 1936** collected about 2.4 million replies, mostly from car and telephone owners, and predicted that Alf Landon would beat Franklin Roosevelt. Roosevelt won in a landslide. George Gallup, with a much smaller but more representative sample, predicted correctly. **A large biased sample is worse than a small representative one.**
 5. **Probability vs certainty.** A forecast of 70% means the other side still wins 3 times in 10. *Example:* FiveThirtyEight's final 2016 forecast gave Donald Trump about a 29% chance; his win was unlikely, not impossible.
 
+```mermaid
+flowchart TD
+  P["Population:<br/>all voters"]:::inp --> Q{"How is the<br/>sample drawn?"}:::dec
+  Q -->|"random"| G["Small fair sample:<br/>Gallup 1936"]:::pro
+  Q -->|"biased"| L["Huge biased sample:<br/>Literary Digest 1936"]:::bad
+  G --> GO["Right forecast<br/>± margin of error"]:::out
+  L --> LO["Wrong forecast:<br/>Landon over Roosevelt"]:::bad
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The sampling method, not the sample size, decides whether the poll is right: compare the green and red paths.
+
+![[margin-of-error.png|420]]
+*Figure: margin of error shrinks as the sample grows: about ±3% at n = 1,067 and ±2% at n = 2,401 for a 50% result, which matches the formula 1.96 × √(0.25 / n). Credit: Fadethree at English Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Marginoferror95.PNG.*
+
+![[normal-distribution-sd.png|420]]
+*Figure: the normal curve behind the margin of error: about 95% of sample results fall within roughly 2 standard deviations (exactly 1.96) of the true value. Credit: M. W. Toews, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg.*
+
 ## 4. How an election is predicted
 
 > [!example] Draw this in the exam
 
 ```mermaid
 flowchart TD
-  D1["Opinion polls"] --> A["Aggregate and weight polls"]
-  D2["Past results and demographics"] --> F["Fundamentals model"]
-  D3["Economic data"] --> F
-  A --> C["Combine poll average with fundamentals"]
+  D1["Polls"]:::inp --> A["Aggregate and<br/>weight polls"]:::pro
+  D2["Past results,<br/>demographics"]:::inp --> F["Fundamentals<br/>model"]:::pro
+  D3["Economy"]:::inp --> F
+  A --> C["Combine poll average<br/>with fundamentals"]:::pro
   F --> C
-  C --> S["Simulate the election thousands of times"]
-  S --> O["Win probability and seat or vote share range"]
+  C --> S["Simulate the election<br/>thousands of times"]:::pro
+  S --> O["Win probability and<br/>seat or vote range"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 The forecast is not one poll: it is many polls corrected and combined with background data, then simulated to show the range of outcomes.
 
@@ -63,6 +105,22 @@ The forecast is not one poll: it is many polls corrected and combined with backg
 5. **Model correlation between regions.** If polls are wrong in one state, they are likely wrong in similar states. *Example:* states with similar demographics move together.
 6. **Simulate.** Run the election many times with random errors, and count wins. *Example:* if candidate A wins 7,000 of 10,000 simulations, the win probability is 70%.
 7. **Communicate uncertainty.** Give a range, not a single number. *Example:* "party X: 240–290 seats, most likely 265".
+
+```mermaid
+flowchart TD
+  S1["1 Collect polls"]:::inp --> S2["2 Aggregate and weight"]:::pro
+  S2 --> S3["3 Adjust for<br/>house effects"]:::pro
+  S3 --> S4["4 Add fundamentals:<br/>economy, incumbency"]:::pro
+  S4 --> S5["5 Model correlation<br/>between regions"]:::pro
+  S5 --> S6["6 Simulate many times,<br/>count wins"]:::pro
+  S6 --> S7["7 Communicate range<br/>and probability"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The seven steps as one column: learn it as the order of work in a forecast.
 
 ## 5. Data science in campaigns
 | Use | How it works | Example |
@@ -77,6 +135,9 @@ The forecast is not one poll: it is many polls corrected and combined with backg
 
 **Track record:** Nate Silver's FiveThirtyEight correctly called 49 of 50 US states in 2008 and all 50 in 2012, which made poll aggregation widely known.
 
+![[electoral-college-2012.png|420]]
+*Figure: the actual 2012 US Electoral College result (blue Obama, red Romney); FiveThirtyEight's poll-aggregation forecast called every one of these 50 states correctly. Credit: Gage, Public domain, https://commons.wikimedia.org/wiki/File:ElectoralCollege2012.svg.*
+
 ## 6. Challenges and limitations
 1. **Sampling and non-response bias.** People who answer polls differ from those who do not. *Example:* the Literary Digest 1936 failure.
 2. **Shy voters / social desirability.** People may hide an unpopular choice. *Example:* this is one of the explanations offered for poll errors in 2016.
@@ -86,6 +147,21 @@ The forecast is not one poll: it is many polls corrected and combined with backg
 6. **Complex electoral systems.** In first-past-the-post systems like India's, vote share does not convert simply to seats. *Example:* a party can gain votes and still lose seats.
 7. **Misreading probabilities.** *Example:* a 29% chance is often read as "no chance".
 8. **Ethical issues.** Micro-targeting and misuse of personal data. *Example:* the Cambridge Analytica controversy over Facebook data (2018).
+
+```mermaid
+flowchart TD
+  subgraph CH ["Why forecasts go wrong"]
+  direction TB
+  c1["Sampling and<br/>non-response bias"] ~~~ c2["Shy voters"] ~~~ c3["Turnout hard<br/>to predict"] ~~~ c4["Correlated errors"] ~~~ c5["Late swings"] ~~~ c6["Complex electoral<br/>systems"] ~~~ c7["Misread<br/>probabilities"] ~~~ c8["Ethical issues"]
+  end
+  CH --> E["Forecast error<br/>or misuse"]:::bad
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The eight limitations in one stack; any of them can push the forecast away from the result.
 
 | Basis | Single opinion poll | Data-science forecast |
 |---|---|---|

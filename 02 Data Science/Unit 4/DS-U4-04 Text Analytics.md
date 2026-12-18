@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 4
@@ -28,15 +30,22 @@ Emails, reviews, social-media posts, support tickets, contracts and news are **t
 > **Text analytics** (text mining) is the process of deriving useful, structured information from **unstructured text** by combining natural language processing (NLP), statistics and machine learning. Text is cleaned, converted into a numerical representation (such as TF-IDF vectors), and then analysed to classify documents, measure sentiment, extract entities, find topics or retrieve relevant documents.
 
 > [!example] Draw this (Diagram 1: text analytics pipeline)
-~~~
-  ┌────────────┐   ┌────────────────┐   ┌──────────────────┐   ┌──────────────────┐   ┌────────────┐
-  │ 1. Collect │──►│ 2. Pre-process │──►│ 3. Represent     │──►│ 4. Analyse       │──►│ 5. Insight │
-  │ reviews,   │   │ tokenise, case,│   │ bag of words,    │   │ classify, cluster│   │ dashboards,│
-  │ emails,    │   │ stop words,    │   │ TF-IDF, n-grams, │   │ sentiment, NER,  │   │ alerts,    │
-  │ web, docs  │   │ stem/lemmatise │   │ embeddings       │   │ topics, search   │   │ decisions  │
-  └────────────┘   └────────────────┘   └──────────────────┘   └──────────────────┘   └────────────┘
-       raw text           clean tokens         numbers (vectors)       patterns            action
-~~~
+
+```mermaid
+flowchart TD
+  C["1 Collect: reviews,<br/>emails, web, docs"]:::inp -->|"raw text"| P["2 Pre-process: tokenise,<br/>case, stop words,<br/>stem or lemmatise"]:::pro
+  P -->|"clean tokens"| R["3 Represent: bag of words,<br/>TF-IDF, n-grams,<br/>embeddings"]:::pro
+  R -->|"numbers: vectors"| A["4 Analyse: classify, cluster,<br/>sentiment, NER,<br/>topics, search"]:::pro
+  A -->|"patterns"| I["5 Insight: dashboards,<br/>alerts, decisions"]:::out
+  I --> ACT["Action"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read top to bottom: the edge labels show what the data looks like between stages, from raw text to action.
+
 
 ## 3. Importance of text analytics
 1. **Most organisational data is text.** Reviews, emails, chats and documents far outnumber structured records; ignoring them ignores most of what customers and staff say.
@@ -46,6 +55,21 @@ Emails, reviews, social-media posts, support tickets, contracts and news are **t
 5. **Search and knowledge:** information retrieval and question answering find the right document from a short query.
 6. **Risk and compliance:** detecting fraud signals, policy breaches or safety issues in claims, contracts and reports.
 7. **Better decisions:** text-derived features (sentiment, topics) can be joined with structured data in data-science models.
+
+```mermaid
+flowchart TD
+  subgraph W ["Why text analytics matters"]
+  direction TB
+  w1["Most data is text"] ~~~ w2["Scale: reads millions"] ~~~ w3["Customer insight"] ~~~ w4["Automation"] ~~~ w5["Search and knowledge"] ~~~ w6["Risk and compliance"] ~~~ w7["Better decisions"]
+  end
+  W --> V["Value from<br/>unstructured data"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Seven reasons in one stack: memorise the short labels, then expand each with its example.
 
 ## 4. Techniques used in analysing textual data
 **(a) Pre-processing (cleaning the text)**
@@ -59,16 +83,31 @@ Emails, reviews, social-media posts, support tickets, contracts and news are **t
 | Lemmatisation | Reduce to dictionary form using grammar | ran → run; better → good |
 | N-grams | Keep word sequences | "not good" as one bigram keeps the negation |
 
+```mermaid
+flowchart TD
+  S["Raw: The phone has<br/>a GREAT camera!"]:::inp --> T["Tokenise: The · phone · has<br/>· a · GREAT · camera · !"]:::pro
+  T --> L["Lower-case, drop punctuation:<br/>the · phone · has · a<br/>· great · camera"]:::pro
+  L --> SW["Remove stop words:<br/>phone · great · camera"]:::pro
+  SW --> ST["Stem or lemmatise:<br/>no change here"]:::pro
+  ST --> O["Clean tokens<br/>ready for TF-IDF"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+One sentence through the pre-processing steps of the table: each box shows the text after that step.
+
 **(b) Representation: turning text into numbers.** In the **bag-of-words / vector-space model** each document becomes a vector with one dimension per vocabulary term; word order is ignored.
 
 > [!example] Draw this (Diagram 2: term-document matrix for the example below)
-~~~
-                 battery  camera  great  phone  poor     ← terms (vocabulary)
-   D1  ────────►    0        1      1      1      0      raw counts
-   D2  ────────►    1        0      0      1      1
-   D3  ────────►    1        1      2      0      0
-   each row is a document vector; each column is a term
-~~~
+| Document | battery | camera | great | phone | poor |
+|---|---|---|---|---|---|
+| D1 | 0 | 1 | 1 | 1 | 0 |
+| D2 | 1 | 0 | 0 | 1 | 1 |
+| D3 | 1 | 1 | 2 | 0 | 0 |
+
+Raw counts. Each row is a document vector; each column is a term (the vocabulary).
 
 **(c) TF-IDF weighting (Manning, Raghavan & Schütze).** Raw counts over-weight words that appear everywhere. TF-IDF rewards words that are frequent **in a document** but rare **across documents**:
 - **tf(t, d)** = (count of t in d) / (number of terms in d)
@@ -86,6 +125,20 @@ One substitution: "poor" appears only in D2, so df = 1, idf = log₁₀(3/1) = 0
 | phone | 2 | 0.1761 | 0.0587 | 0.0587 | 0 |
 | poor | 1 | 0.4771 | 0 | **0.1590** | 0 |
 
+```mermaid
+flowchart TD
+  W["Term poor<br/>in document D2"]:::inp --> TF["tf = 1 / 3<br/>= 0.3333"]:::pro
+  TF --> DF["df = 1 of N = 3<br/>documents"]:::pro
+  DF --> IDF["idf = log10 of 3 / 1<br/>= 0.4771"]:::pro
+  IDF --> TI["tf-idf = 0.3333 × 0.4771<br/>= 0.1590"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The one-substitution calculation as steps; the green box is the answer to write.
+
 **Using the vectors: cosine similarity.** cos(d₁, d₂) = d₁·d₂ / (‖d₁‖ ‖d₂‖). Results: D1–D3 = **0.7071** (both about a great camera), D1–D2 = 0.1889, D2–D3 = 0.1336. For the search query "great camera", the scores are D3 = **0.8660**, D1 = 0.8165, D2 = 0, so D3 is ranked first. "poor" gets the highest weight in D2 because it is the word that makes D2 different.
 
 **(d) Analysis techniques**
@@ -100,6 +153,39 @@ One substitution: "poor" appears only in D2, so df = 1, idf = log₁₀(3/1) = 0
 | Information retrieval | Rank documents for a query | TF-IDF / BM25 + cosine similarity |
 | Summarisation, keyword extraction | Short version, key terms | Highest TF-IDF sentences or terms; neural models |
 | Word embeddings | Capture meaning ("good" ≈ "great") | word2vec, GloVe, transformer models |
+
+```mermaid
+flowchart TD
+  V["TF-IDF vectors<br/>or embeddings"]:::inp --> S1
+  V --> S2
+  subgraph S1 ["Need labels"]
+  direction TB
+  a1["Classification"] ~~~ a2["Sentiment"] ~~~ a3["NER"]
+  end
+  subgraph S2 ["No labels"]
+  direction TB
+  b1["Topic modelling"] ~~~ b2["Clustering"]
+  end
+  S1 ~~~ S3
+  S2 ~~~ S3
+  V --> S3
+  subgraph S3 ["Retrieval"]
+  direction TB
+  c1["Search: IR"] ~~~ c2["Summarisation"]
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The analysis techniques grouped by whether they need labels (top left), find structure without labels (top right) or rank and shorten text (bottom).
+
+![[ner-example.png|420]]
+*Figure: named entity recognition: each word is tagged, here John as a person (PER) and the two-word span New York as a location (LOC). Credit: Arthur-Kunst, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Simple_NER_example.png.*
+
+![[word-vector-illustration.jpg|420]]
+*Figure: word embeddings place words as points so that meaning becomes geometry: the step from man to woman is the same as from king to queen. Credit: Singerep, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Word_vector_illustration.jpg.*
 
 ## 5. Applications and challenges
 **Applications:** review and social-media sentiment monitoring, spam filtering, chatbots and ticket routing, resume screening, search engines, news categorisation, medical-record mining.

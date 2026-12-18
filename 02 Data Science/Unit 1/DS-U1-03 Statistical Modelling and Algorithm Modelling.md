@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 1
@@ -33,12 +35,20 @@ A bank wants to know whether a loan applicant will repay. One analyst writes an 
 > Leo Breiman's paper "Statistical Modeling: The Two Cultures" (2001) named these the **data modelling culture** and the **algorithmic modelling culture**.
 
 ```mermaid
-flowchart LR
-  X["Input x"] --> N["Nature:<br/>unknown process"]
-  N --> Y["Output y"]
-  N -.-> S["Statistical view:<br/>assume a model,<br/>estimate parameters"]
-  N -.-> A["Algorithmic view:<br/>treat as black box,<br/>learn to predict"]
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  X["Input x"]:::inp --> N["Nature:<br/>unknown process"]:::dec
+  N --> Y["Output y"]:::out
+  Y --> Q["How to fill<br/>the box?"]:::dec
+  Q --> S["Statistical view:<br/>assume a model,<br/>estimate parameters"]:::proc
+  Q --> A["Algorithmic view:<br/>black box,<br/>learn to predict"]:::proc
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: x goes in, y comes out, and the two cultures differ only in how they fill the unknown box in the middle.
 
 > [!example] Draw this in the exam
 > Draw Breiman's box: x goes into "Nature", y comes out. Show the two ways of filling the box below it.
@@ -51,6 +61,24 @@ flowchart LR
 - **Assumptions are checked.** Normality, independence and equal variance of errors. *Example:* plotting residuals to see whether errors grow with price.
 - **Validated by goodness of fit and tests.** R-squared, p-values, confidence intervals. *Example:* a p-value below 0.05 shows that area has a significant effect on price.
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  S1["Assume a form<br/>y = a + bx + error"]:::inp --> S2["Estimate a and b<br/>from data"]:::proc
+  S2 --> S3["Check assumptions:<br/>residual plots"]:::proc
+  S3 --> S4["Test significance:<br/>p-value, R-squared"]:::dec
+  S4 --> S5["Interpret: each sq ft<br/>adds Rs 5,000"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: statistical modelling starts from an assumed equation and ends with an interpretation of its parameters.
+
+> [!example] Draw this in the exam
+> Draw this five-step chain next to the algorithmic loop in section 4; together they show the two cultures side by side.
+
 **Common techniques**
 - **Linear regression.** Predicts a numeric output. *Example:* predicting a student's marks from hours of study.
 - **Logistic regression.** Predicts the probability of a yes/no outcome. *Example:* probability that a loan defaults.
@@ -58,6 +86,9 @@ flowchart LR
 - **Time-series models (ARIMA).** Forecast from past values. *Example:* forecasting monthly electricity demand of a city.
 
 **Merits:** easy to explain, works with small data, gives uncertainty (confidence intervals). **Limitations:** a wrong assumed form gives wrong conclusions; weak on images, text and complex interactions. Anscombe's quartet (1973) shows four datasets with almost the same means and regression line but very different shapes, so a fitted line alone can mislead.
+
+![[anscombes-quartet.png|420]]
+*Figure: Anscombe's quartet: four datasets with nearly the same mean, variance and fitted line, yet completely different shapes, so always plot the data before trusting a fit. Credit: Anscombe.svg: Schutz (label using subscripts): Avenue, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Anscombe%27s_quartet_3.svg.*
 
 ## 4. Algorithmic modelling
 
@@ -75,19 +106,61 @@ flowchart LR
 - **k-nearest neighbours.** Predict from the most similar past cases. *Example:* recommending a movie liked by viewers with similar ratings.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
 flowchart TD
-  D["Historical data"] --> T["Split into<br/>train and test"]
-  T --> L["Algorithm learns<br/>from train set"]
-  L --> E["Evaluate on<br/>test set"]
-  E --> G{"Accurate<br/>enough?"}
-  G -->|"No"| L
-  G -->|"Yes"| P["Use for prediction"]
+  MO["Modelling<br/>techniques"]:::inp --> ST["Statistical"]:::proc
+  MO --> AL["Algorithmic"]:::proc
+  ST --> SL
+  AL --> AG
+  subgraph SL [" "]
+  direction TB
+  s1["Linear regression"]:::out ~~~ s2["Logistic regression"]:::out
+  s2 ~~~ s3["Hypothesis tests, ANOVA"]:::out
+  s3 ~~~ s4["Time series, ARIMA"]:::out
+  end
+  subgraph AG [" "]
+  direction TB
+  a1["Decision trees"]:::out ~~~ a2["Random forests"]:::out
+  a2 ~~~ a3["SVM"]:::out
+  a3 ~~~ a4["Neural networks"]:::out
+  a4 ~~~ a5["k-nearest neighbours"]:::out
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: left column for the data modelling culture, right column for the algorithmic culture.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  D["Historical data"]:::inp --> T["Split into<br/>train and test"]:::proc
+  T --> L["Algorithm learns<br/>from train set"]:::proc
+  L --> E["Evaluate on<br/>test set"]:::proc
+  E --> G{"Accurate<br/>enough?"}:::dec
+  G -->|"No"| L
+  G -->|"Yes"| P["Use for<br/>prediction"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the loop back from "No" is the heart of algorithmic modelling: keep learning until the test score is good enough.
 
 **Merits:** high accuracy on large and complex data, no need to know the true form. **Limitations:** needs a lot of data, can overfit, hard to explain, may copy bias in the data.
 
 - **Overfitting.** The model memorises the training data, including its noise, and fails on new data. *Example:* a tree that scores 100% on last year's loans but only 65% on this year's has learnt chance details, not real patterns.
+
+![[overfitting.png|420]]
+*Figure: overfitting: the green boundary bends around every training point and will fail on new data, while the black boundary captures the real pattern. Credit: Chabacano, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Overfitting.svg.*
+
 - **Cross-validation as the cure.** The data is split into k parts; the model is trained k times, each time tested on a different part. *Example:* 5-fold cross-validation gives five accuracy figures, and their average is a fairer estimate than a single test.
+
+![[k-fold-cross-validation.png|420]]
+*Figure: k-fold cross-validation: in each iteration a different block of the data is held out as the test set and the rest is used for training. Credit: Gufosowa, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:K-fold_cross_validation_EN.svg.*
 
 ## 5. Comparison
 
@@ -106,6 +179,24 @@ flowchart TD
 - **Use statistical modelling when explanation is required.** *Example:* a drug trial must show the effect of the drug with a confidence interval for regulators.
 - **Use algorithmic modelling when prediction is the goal and data is plentiful.** *Example:* Netflix ranking shows for each user.
 - **Combine both.** Use a statistical model to understand drivers and an algorithmic one for accuracy. *Example:* a bank uses a random forest to score loans and logistic regression to explain decisions to customers.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 15, "rankSpacing": 35}}}%%
+flowchart TD
+  G["Purpose of<br/>the model"]:::inp --> Q{"What is the<br/>goal?"}:::dec
+  Q -->|"Explain"| S["Statistical<br/>model"]:::proc
+  Q -->|"Predict"| A["Algorithmic<br/>model"]:::proc
+  Q -->|"Both"| C["Combine<br/>both"]:::proc
+  S --> S2["Drug trial<br/>with CI"]:::out
+  A --> A2["Netflix<br/>ranking"]:::out
+  C --> C2["Bank loans:<br/>use both"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the choice is driven by the purpose, not by which method is newer.
 
 ## 7. Conclusion
 Statistical modelling assumes a form and explains; algorithmic modelling learns a form and predicts. Breiman argued that statisticians relied too much on the first and should adopt the second for complex problems. Modern data science uses both, choosing by the purpose: explanation, prediction or both.

@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 4
@@ -30,16 +32,26 @@ Amazon sells hundreds of millions of products and Netflix offers thousands of ti
 > - **Utility matrix:** a users × items table of known ratings; most cells are empty, and the system's job is to predict the empty cells. (Leskovec et al.)
 > - **Business analytics:** the use of data, statistics and models to understand business performance and to make better decisions.
 
+![[recommender-system-diagram.png|420]]
+*Figure: the basic recommender system: the user and the stored data feed the system, which outputs a ranked list of recommendations. Credit: unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Recommender-system-diagram.png.*
+
 ## 3. Types of recommendation systems
 
 ```mermaid
 flowchart TD
-  R["Recommendation systems"] --> CB["Content-based"]
-  R --> CF["Collaborative filtering"]
-  R --> HY["Hybrid"]
-  CF --> UB["User-based"]
-  CF --> IB["Item-based"]
-  CF --> MF["Model-based: matrix factorisation"]
+  R["Recommendation<br/>systems"]:::inp --> CB["Content-based"]:::pro
+  R --> CF["Collaborative<br/>filtering"]:::pro
+  R --> HY["Hybrid"]:::pro
+  CF --> T
+  subgraph T ["CF types"]
+  direction TB
+  UB["User-based"] ~~~ IB["Item-based"] ~~~ MF["Model-based:<br/>matrix factorisation"]
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 
 1. **Content-based filtering.** Recommends items **similar to what the user liked**, using item features (genre, actors, keywords). Each item gets a feature profile; the user's profile is built from the items they liked. *Example:* a user who watched three Christopher Nolan science-fiction films is shown *Interstellar*.
@@ -48,6 +60,21 @@ flowchart TD
    - **Item-based:** find items similar to the ones you liked, where similarity is computed from who rated them. *Example:* Amazon's "customers who bought this item also bought". Amazon described its item-to-item method in 2003.
    - **Model-based (matrix factorisation):** learn hidden "taste" factors for users and items. *Example:* this approach was central to the winning team of the **Netflix Prize** (2009), which offered US$1 million for improving Netflix's rating predictions by 10%.
 3. **Hybrid.** Combines the two to cover each other's weaknesses. *Example:* Netflix uses viewing history (collaborative) and genres and tags (content).
+
+```mermaid
+flowchart TD
+  U["User's history"]:::inp --> CB["Content-based:<br/>item features"]:::pro
+  U --> CF["Collaborative:<br/>similar users' ratings"]:::pro
+  CB --> H["Hybrid:<br/>combine the scores"]:::dec
+  CF --> H
+  H --> R["Final recommendations"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+A hybrid runs both methods and merges their scores, so each covers the other's blind spot.
 
 ## 4. Worked example: user-based collaborative filtering
 
@@ -74,11 +101,16 @@ prediction = (0.976 × 5 + 0.419 × 2) / (0.976 + 0.419) = **4.10**
 > [!example] Draw this in the exam
 
 ```mermaid
-flowchart LR
-  UM["Utility matrix: users x items"] --> SIM["Compute similarity between users"]
-  SIM --> NB["Pick most similar users: neighbours"]
-  NB --> PR["Weighted average of their ratings"]
-  PR --> TOP["Recommend items with highest predicted rating"]
+flowchart TD
+  UM["Utility matrix:<br/>users x items"]:::inp --> SIM["Compute similarity<br/>between users"]:::pro
+  SIM --> NB["Pick most similar<br/>users: neighbours"]:::pro
+  NB --> PR["Weighted average<br/>of their ratings"]:::pro
+  PR --> TOP["Recommend items with<br/>highest predicted rating"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 
 ## 5. Comparison and challenges
@@ -98,14 +130,37 @@ flowchart LR
 - **Filter bubble.** Users see only more of the same. *Example:* a news app showing one political view.
 - **Shilling attacks.** Fake ratings push a product. *Example:* sellers posting fake 5-star reviews.
 
+```mermaid
+flowchart TD
+  subgraph CH ["Challenges"]
+  direction TB
+  c1["Cold start:<br/>new user or item"] ~~~ c2["Sparsity:<br/>matrix mostly empty"] ~~~ c3["Scalability:<br/>millions x millions"] ~~~ c4["Filter bubble"] ~~~ c5["Shilling attacks"]
+  end
+  CH --> W["Weaker or biased<br/>recommendations"]:::bad
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Five problems, one result: poorer recommendations.
+
+![[recommender-feedback-loop.png|420]]
+*Figure: the recommender feedback loop: the platform's model recommends, the user interacts, and those interactions retrain the model, which is how a filter bubble builds up. Credit: Metalicat, CC0, https://commons.wikimedia.org/wiki/File:Recommender_feedback_loop.svg.*
+
 ## 6. Business analytics
 **Four types (in increasing value and difficulty)**
 
 ```mermaid
-flowchart LR
-  DE["Descriptive: what happened?"] --> DI["Diagnostic: why did it happen?"]
-  DI --> PR["Predictive: what will happen?"]
-  PR --> PS["Prescriptive: what should we do?"]
+flowchart TD
+  DE["Descriptive:<br/>what happened?"]:::inp --> DI["Diagnostic:<br/>why did it happen?"]:::pro
+  DI --> PR["Predictive:<br/>what will happen?"]:::pro
+  PR --> PS["Prescriptive:<br/>what should we do?"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 
 | Type | Question | Technique | Example |

@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "subject-home"
 subject: "Data Science"
 tags:

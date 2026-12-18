@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 3
@@ -24,6 +26,9 @@ tags:
 ## 1. Introduction
 Most data science projects that fail do not fail because the algorithm was weak. They fail because the team answered the wrong question, used the wrong data, or built a model nobody could use. A **methodology** is a fixed sequence of questions that stops this from happening. It tells the team what to ask at each step before moving to the next.
 
+![[data-science-process.png|420]]
+*Figure: the general data science process: raw data is collected, processed, explored, modelled, and turned into a data product or a report that feeds decisions; every methodology, IBM's included, refines this loop. Credit: Farcaster at English Wikipedia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Data_visualization_process_v1.png.*
+
 ## 2. Definition
 > [!note] Definition
 > **Data science methodology** is an iterative, step-by-step framework that guides a data scientist from a business problem to a deployed solution. It consists of ten stages: business understanding, analytic approach, data requirements, data collection, data understanding, data preparation, modeling, evaluation, deployment and feedback. (Rollins, IBM)
@@ -41,18 +46,23 @@ Most data science projects that fail do not fail because the algorithm was weak.
 
 ```mermaid
 flowchart TD
-  BU["1 Business Understanding"] --> AA["2 Analytic Approach"]
-  AA --> DR["3 Data Requirements"]
-  DR --> DC["4 Data Collection"]
-  DC --> DU["5 Data Understanding"]
-  DU --> DP["6 Data Preparation"]
-  DP --> MO["7 Modeling"]
-  MO --> EV["8 Evaluation"]
-  EV --> DE["9 Deployment"]
-  DE --> FB["10 Feedback"]
+  BU["1 Business<br/>Understanding"]:::inp --> AA["2 Analytic<br/>Approach"]:::dec
+  AA --> DR["3 Data<br/>Requirements"]:::pro
+  DR --> DC["4 Data<br/>Collection"]:::pro
+  DC --> DU["5 Data<br/>Understanding"]:::pro
+  DU --> DP["6 Data<br/>Preparation"]:::pro
+  DP --> MO["7 Modeling"]:::pro
+  MO --> EV["8 Evaluation"]:::dec
+  EV --> DE["9 Deployment"]:::out
+  DE --> FB["10 Feedback"]:::out
   FB --> BU
   DU -.-> DR
   MO -.-> DP
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 The solid arrows are the main path. The dotted arrows are the two most common loops back: data understanding → data requirements, and modeling → data preparation. Feedback restarts the cycle.
 
@@ -71,6 +81,23 @@ The solid arrows are the main path. The dotted arrows are the two most common lo
 
 The stages fall into four groups: **problem** (1–2), **data** (3–6), **model** (7–8) and **use** (9–10).
 
+```mermaid
+flowchart TD
+  G1["PROBLEM<br/>1 Business understanding<br/>2 Analytic approach"]:::inp --> G2["DATA<br/>3 Requirements · 4 Collection<br/>5 Understanding · 6 Preparation"]:::pro
+  G2 --> G3["MODEL<br/>7 Modeling<br/>8 Evaluation"]:::dec
+  G3 --> G4["USE<br/>9 Deployment<br/>10 Feedback"]:::out
+  G4 -.->|"new questions"| G1
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read top to bottom: the ten stages collapse into four blocks, and feedback sends the project back to the problem block.
+
+![[crisp-dm-process-diagram.png|420]]
+*Figure: CRISP-DM, the industry-standard six-phase cycle that IBM's ten stages expand; note the same two-way arrows between business and data understanding and between preparation and modeling. Credit: Kenneth Jensen, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:CRISP-DM_Process_Diagram.png.*
+
 ## 4. Stage 1: Business understanding
 This is the most important stage, because every later stage depends on it. The data scientist works with business stakeholders to turn a vague concern into a specific, measurable goal.
 
@@ -82,6 +109,22 @@ This is the most important stage, because every later stage depends on it. The d
 5. **Agree on success criteria.** *Example:* "readmissions of high-risk patients fall by a measurable amount within one year".
 6. **Note the constraints.** Budget, time, privacy law, available staff. *Example:* patient data must stay inside the hospital network.
 
+```mermaid
+flowchart TD
+  P["Vague concern:<br/>many CHF readmissions"]:::bad --> O["Set the objective:<br/>predict high-risk patients"]:::pro
+  O --> S["Find stakeholders<br/>and sponsor"]:::pro
+  S --> Q["Break into<br/>sub-questions"]:::pro
+  Q --> SC["Agree success criteria"]:::pro
+  SC --> CO["Note constraints:<br/>budget, time, privacy"]:::pro
+  CO --> OUT["Clear, measurable<br/>business objective"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The six activities turn a vague worry (red) into a measurable objective (green).
+
 **Why it matters:** a model that answers the wrong question is useless however accurate it is. *Example:* predicting the length of hospital stay very accurately does not help if the real goal is reducing readmissions.
 
 ## 5. Stage 2: Analytic approach
@@ -89,18 +132,24 @@ Once the problem is clear, the data scientist expresses it as a **statistical or
 
 ```mermaid
 flowchart TD
-  Q["What does the question ask?"] --> A1["How much or how many?"]
-  Q --> A2["Which category?"]
-  Q --> A3["Which items group together?"]
-  Q --> A4["What happened or what is the pattern?"]
-  Q --> A5["What should we do?"]
-  A1 --> M1["Regression"]
-  A2 --> M2["Classification"]
-  A3 --> M3["Clustering"]
-  A4 --> M4["Descriptive statistics"]
-  A5 --> M5["Optimisation or simulation"]
+  Q1{"Answer is<br/>a number?"}:::dec -->|"yes"| R["Regression"]:::out
+  Q1 -->|"no"| Q2{"Answer is<br/>a category?"}:::dec
+  Q2 -->|"yes"| C["Classification"]:::out
+  Q2 -->|"no"| Q3{"Natural groups,<br/>no labels?"}:::dec
+  Q3 -->|"yes"| CL["Clustering"]:::out
+  Q3 -->|"no"| Q4{"Best action<br/>needed?"}:::dec
+  Q4 -->|"yes"| OP["Optimisation<br/>or simulation"]:::out
+  Q4 -->|"no"| DS["Descriptive<br/>statistics"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
-The type of question decides the type of model.
+The type of question decides the type of model: ask the orange questions in order and stop at the first "yes".
+
+> [!example] Draw this in the exam
+> This question ladder is a quick way to justify the analytic approach in any Unit III answer.
 
 | Type of question | Approach | Example |
 |---|---|---|
@@ -124,6 +173,20 @@ The type of question decides the type of model.
 | People | Stakeholders + data scientist | Data scientist |
 | Output | Objective, success criteria | Model type |
 | CHF example | Reduce 30-day readmissions | Classification with a decision tree |
+
+```mermaid
+flowchart TD
+  P["Hospital concern:<br/>too many CHF readmissions"]:::inp --> BU["Business understanding:<br/>predict high-risk patients"]:::pro
+  BU --> SC["Success criterion:<br/>fewer readmissions in a year"]:::pro
+  SC --> AA["Analytic approach:<br/>classification"]:::dec
+  AA --> M["Decision tree:<br/>readable rules + probability"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The CHF case moves from business language (top) to statistical language (bottom).
 
 ## 7. Conclusion
 Data science methodology is a ten-stage, iterative path from problem to deployed solution. Its first two stages decide everything after them: business understanding fixes **what** is being solved and how success will be measured, and the analytic approach fixes **how** data will answer it. In the hospital case, "reduce CHF readmissions" became "classify patients by readmission risk with a decision tree".

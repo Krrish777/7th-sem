@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 2
@@ -40,6 +42,28 @@ A data scientist who stores one million sensor readings in a plain Python list a
 | **Scikit-learn** | Machine learning | Classifying iris flowers into 3 species |
 | **NLTK** | Text processing | Splitting a tweet into words |
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 15, "rankSpacing": 35}}}%%
+flowchart TD
+  NP["NumPy ndarray:<br/>the base layer"]:::inp --> PD["Pandas"]:::proc
+  NP --> MPL["Matplotlib"]:::proc
+  NP --> SK["Scikit-<br/>learn"]:::proc
+  MPL --> SNS["Seaborn"]:::out
+  SK --> NL["Models"]:::out
+  PD --> RP["Your analysis<br/>and report"]:::out
+  SNS --> RP
+  NL --> RP
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: everything else in the Python data science stack sits on NumPy arrays.
+
+> [!example] Draw this in the exam
+> Draw NumPy at the top with the libraries built on it underneath; it explains why NumPy is learnt first.
+
 ## 3. NumPy: features
 1. **ndarray (N-dimensional array).** It stores elements of one data type in a continuous block of memory, with a shape such as (rows, columns). *Example:* a greyscale image of 28 x 28 pixels, as in the MNIST digits dataset, is a 2-D array of shape (28, 28).
 2. **Vectorisation.** An operation is written once and applied to every element, with the loop running in compiled C code. *Example:* `prices * 1.18` adds 18% GST to every price in an array without a `for` loop.
@@ -49,12 +73,25 @@ A data scientist who stores one million sensor readings in a plain Python list a
 6. **Linear algebra and random numbers.** Sub-modules `np.linalg` and `np.random` give matrix products, inverses, eigenvalues and random samples. *Example:* `np.random.randint(1, 7, 1000)` simulates 1,000 dice throws.
 7. **Base for other libraries.** Pandas, Scikit-learn and Matplotlib all accept and return NumPy arrays. *Example:* Scikit-learn's `fit(X, y)` expects X as a 2-D NumPy array.
 
-```python
-import numpy as np
-marks = np.array([45, 78, 32, 90, 66])
-print(marks.mean())        # 62.2
-print(marks[marks >= 40])  # [45 78 90 66]
+*In code:* with `marks = np.array([45, 78, 32, 90, 66])`, `marks.mean()` gives 62.2 and `marks[marks >= 40]` gives `[45 78 90 66]`.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  X["ndarray x =<br/>np.arange 12,<br/>reshape 4 x 3"]:::inp --> D1["data: one<br/>memory block"]:::proc
+  D1 --> D2["dtype:<br/>8-byte integer"]:::proc
+  D2 --> D3["shape:<br/>4, 3"]:::proc
+  D3 --> D4["strides:<br/>24, 8 bytes"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: an array is one block of memory plus three facts that say how to read it; this is why it is fast.
+
+![[numpy-array-concepts-nature-2020.png|420]]
+*Figure: NumPy array concepts from the official NumPy paper: (a) data, dtype, shape and strides, (b, c) indexing and masks, (d) vectorisation, (e) broadcasting, (f) reduction along an axis. Credit: Harris et al., "Array programming with NumPy", Nature 585 (2020), Fig. 1, CC BY 4.0, https://www.nature.com/articles/s41586-020-2649-2.*
 
 ## 4. Python list vs NumPy array
 
@@ -67,6 +104,21 @@ print(marks[marks >= 40])  # [45 78 90 66]
 | Dimensions | Nested lists, awkward | Native N-D with `shape` |
 | Example | A to-do list of strings | A 1000 x 1000 matrix of pixel values |
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  L["Python list<br/>1, 2 times 2"]:::inp --> L2["Repeats:<br/>1, 2, 1, 2"]:::bad
+  A["NumPy array<br/>1, 2 times 2"]:::inp --> A2["Vectorised:<br/>2, 4"]:::out
+  L2 --> L3["Python loop,<br/>slow"]:::bad
+  A2 --> A3["Compiled C,<br/>fast"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the same expression means repetition for a list but element-wise maths for an array.
+
 ## 5. Matplotlib: structure and working
 **Key parts of a plot**
 - **Figure.** The whole window or page that holds everything. *Example:* one PNG file saved for a report.
@@ -74,27 +126,63 @@ print(marks[marks >= 40])  # [45 78 90 66]
 - **Axis, ticks and labels.** The number lines, their marks and their names. *Example:* x-axis labelled "Month", ticks Jan to Dec.
 - **Plot elements.** Lines, bars, markers, legend and title. *Example:* a red line for 2024 and a blue line for 2025, with a legend.
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  F["Figure:<br/>the whole page"]:::inp --> AX["Axes:<br/>one plot area"]:::proc
+  AX --> AXI["Axis: x and y<br/>number lines"]:::proc
+  AX --> EL["Plot elements:<br/>lines, bars, legend"]:::out
+  AXI --> TK["Ticks and<br/>tick labels"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: Figure contains Axes, Axes contains the two Axis lines and the drawn elements.
+
+![[matplotlib-anatomy-of-a-figure.png|420]]
+*Figure: the official "Anatomy of a figure": every labelled part (Figure, Axes, x and y Axis, ticks, labels, title, legend, line, markers, grid) with the Matplotlib call that controls it. Credit: The Matplotlib development team, Matplotlib licence (BSD-style), https://matplotlib.org/stable/gallery/showcase/anatomy.html.*
+
 **Two interfaces**
 - **pyplot (state-based).** Quick commands act on the current figure. *Example:* `plt.plot(x, y); plt.show()`.
 - **Object-oriented.** Create `fig, ax = plt.subplots()` and call methods on `ax`. *Example:* used when a dashboard has 4 sub-plots in a 2 x 2 grid.
 
-> [!example] Draw this in the exam
-> ```mermaid
-> flowchart TD
->   A["Import numpy and matplotlib.pyplot"] --> B["Prepare data as arrays"]
->   B --> C["Create figure: plt.figure or plt.subplots"]
->   C --> D["Plot: plot, bar, scatter, hist"]
->   D --> E["Add title, axis labels, legend"]
->   E --> F["Show with plt.show or save with plt.savefig"]
-> ```
-
-```python
-import matplotlib.pyplot as plt
-months = ["Jan", "Feb", "Mar", "Apr"]
-sales = [120, 150, 90, 180]          # sample values
-plt.plot(months, sales, marker="o"); plt.title("Monthly sales")
-plt.xlabel("Month"); plt.ylabel("Units"); plt.show()
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  I["Two ways to<br/>use Matplotlib"]:::inp --> P["pyplot<br/>state-based"]:::proc
+  I --> O["Object-oriented<br/>fig, ax"]:::proc
+  P --> P2["plt.plot x, y<br/>quick single chart"]:::out
+  O --> O2["ax.plot on each<br/>of 4 subplots"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: use pyplot for one quick chart and the object-oriented style for dashboards with several plots.
+
+> [!example] Draw this in the exam
+> Draw the six-step plotting flowchart below.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  A["Import numpy and<br/>matplotlib.pyplot"]:::inp --> B["Prepare data<br/>as arrays"]:::proc
+  B --> C["Create figure:<br/>plt.figure or plt.subplots"]:::proc
+  C --> D["Plot: plot, bar,<br/>scatter, hist"]:::proc
+  D --> E["Add title, axis<br/>labels, legend"]:::proc
+  E --> F["plt.show or<br/>plt.savefig"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: six steps from import to a finished chart; this is the order to write the code in.
+
+*In code:* `plt.plot(months, sales, marker="o")` with months Jan to Apr and sales 120, 150, 90, 180 (sample values), then `plt.title("Monthly sales")`, `plt.xlabel("Month")`, `plt.ylabel("Units")` and `plt.show()`.
 
 **Common plot functions**
 

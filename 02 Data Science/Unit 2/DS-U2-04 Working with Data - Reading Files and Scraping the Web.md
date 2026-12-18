@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 2
@@ -30,6 +32,32 @@ No analysis can begin until the data is inside the program. Some data already si
 > - **Delimited file:** a text file in which fields are separated by a fixed character, such as a comma (CSV) or a tab (TSV).
 > - **Web scraping** is the automatic extraction of data from web pages by downloading their HTML and parsing out the required parts.
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  G["Getting data<br/>into Python"]:::inp --> F["Files"]:::proc
+  G --> W["Web"]:::proc
+  F --> FL
+  W --> WL
+  subgraph FL [" "]
+  direction TB
+  f1["Text: open"]:::out ~~~ f2["CSV, TSV: csv"]:::out
+  f2 ~~~ f3["JSON: json"]:::out
+  f3 ~~~ f4["Excel: pandas"]:::out
+  end
+  subgraph WL [" "]
+  direction TB
+  w1["API: clean JSON"]:::out ~~~ w2["Scraping: requests<br/>+ BeautifulSoup"]:::out
+  w2 ~~~ w3["Selenium: JS pages"]:::out
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: files on the left, the web on the right, with the Python tool for each source.
+
 ## 3. Reading files
 ### 3.1 Text files
 1. **Open the file with a mode.** `open(name, mode)` returns a file object. *Example:* `open("marks.txt", "r")` opens for reading.
@@ -37,6 +65,24 @@ No analysis can begin until the data is inside the program. Some data already si
 3. **Read line by line.** Iterating over the file gives one line at a time, which saves memory. *Example:* counting lines that start with "ERROR" in a 2 GB server log without loading it all.
 4. **Strip and split.** `line.strip()` removes the newline; `split()` breaks the line into fields. *Example:* from a file of email addresses, `email.split("@")[1]` gives the domain, and a `Counter` counts how many are gmail.com.
 5. **Set the encoding.** *Example:* `encoding="utf-8"` reads Hindi text correctly.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  O["with open name,<br/>mode, encoding"]:::inp --> L["Loop over the<br/>file line by line"]:::proc
+  L --> S["strip newline,<br/>split into fields"]:::proc
+  S --> C["Convert and<br/>count or store"]:::proc
+  C --> X["File closes<br/>automatically"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: the five steps of reading a text file safely; the with block guarantees the last step.
+
+> [!example] Draw this in the exam
+> Draw this chain for a question on reading text files.
 
 | Mode | Meaning | Example |
 |---|---|---|
@@ -52,12 +98,22 @@ No analysis can begin until the data is inside the program. Some data already si
 - **`csv.writer`.** Writes rows back safely with correct quoting. *Example:* saving a cleaned student list.
 - **Pandas `read_csv`.** One call loads a whole CSV into a DataFrame. *Example:* `pd.read_csv("train.csv")` gives an 891-row table ready for analysis.
 
-```python
-import csv
-with open("train.csv", encoding="utf-8") as f:
-    for row in csv.DictReader(f):
-        print(row["Name"], row["Survived"])
+*In code:* `with open("train.csv", encoding="utf-8") as f:` then `for row in csv.DictReader(f): print(row["Name"], row["Survived"])` prints each passenger's name and survival flag.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  CSV["train.csv row:<br/>1, 0, Braund ..."]:::inp --> R["csv.reader"]:::proc
+  CSV --> D["csv.DictReader"]:::proc
+  R --> R2["List: row[3]<br/>by position"]:::out
+  D --> D2["Dict: row[Name]<br/>by header"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
+Read it: reader gives fields by position; DictReader uses the header row so fields are read by name.
 
 **Other common formats:** JSON from web APIs (read with the `json` module), Excel (`pd.read_excel`), and standard input, which lets a script work in a Unix pipe (`cat data.txt | python count.py`).
 
@@ -66,21 +122,38 @@ with open("train.csv", encoding="utf-8") as f:
 
 **Tools**
 - **requests.** Sends an HTTP GET request and returns the page. *Example:* `requests.get(url).text` gives the raw HTML.
+
+![[client-server-model.png|420]]
+*Figure: the client-server model behind `requests.get`: the client (your script) sends a request over the Internet and the web server sends back the page's HTML. Credit: Gnome-fs-client.svg: David Vignoni Gnome-fs-server.svg: David Vignoni derivative, LGPL, https://commons.wikimedia.org/wiki/File:Client-server-model.svg.*
+
 - **HTML structure.** Pages are made of nested tags with attributes such as `id` and `class`. *Example:* a price inside `<p class="price_color">`.
 - **Beautiful Soup (bs4).** Parses HTML into a tree and finds tags. *Example:* `soup.find_all("p", class_="price_color")` returns every price tag.
+
+![[html-dom-tree.png|420]]
+*Figure: an HTML page as a tree (the Document Object Model): html contains head and body, which contain elements, text and attributes; Beautiful Soup searches this tree with find and find_all. Credit: ‍Birger Eriksson, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:DOM-model.svg.*
+
 - **Selenium.** Drives a real browser for pages built by JavaScript. *Example:* product lists that load only on scroll.
 
 > [!example] Draw this in the exam
-> ```mermaid
-> flowchart TD
->   A["Check robots.txt and terms of use"] --> B["Send HTTP GET with requests"]
->   B --> C["Receive HTML"]
->   C --> D["Parse with BeautifulSoup"]
->   D --> E["Find tags by name, class, id"]
->   E --> F["Extract text and attributes"]
->   F --> G["Clean and convert types"]
->   G --> H["Store in CSV or database"]
-> ```
+> Draw the eight-step scraping flowchart below.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  A["Check robots.txt<br/>and terms of use"]:::dec --> B["Send HTTP GET<br/>with requests"]:::inp
+  B --> C["Receive HTML"]:::proc
+  C --> D["Parse with<br/>BeautifulSoup"]:::proc
+  D --> E["Find tags by<br/>name, class, id"]:::proc
+  E --> F["Extract text<br/>and attributes"]:::proc
+  F --> G["Clean and<br/>convert types"]:::proc
+  G --> H["Store in CSV<br/>or database"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: eight steps from permission to a stored table; permission (orange) always comes first.
 
 ### 4.1 Steps
 1. **Check permission.** Read the site's `robots.txt` and terms. *Example:* `example.com/robots.txt` lists the paths bots must not visit.
@@ -110,6 +183,22 @@ with open("train.csv", encoding="utf-8") as f:
 | Example | Titanic `train.csv` | Book prices from books.toscrape.com |
 
 **Better option where it exists:** an **API** returns clean JSON directly. *Example:* the GitHub API returns a user's repositories as JSON, so no HTML parsing is needed.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 35}}}%%
+flowchart TD
+  N["Need data<br/>from a website"]:::inp --> A{"Is there<br/>an API?"}:::dec
+  A -->|"Yes"| API["Use the API:<br/>clean JSON"]:::out
+  A -->|"No"| R{"robots.txt and<br/>terms allow it?"}:::dec
+  R -->|"Yes"| S["Scrape politely:<br/>delay between pages"]:::out
+  R -->|"No"| X["Do not scrape:<br/>ask permission"]:::bad
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef proc fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Read it: an API is always the first choice; scraping is allowed only when the site permits it.
 
 ## 7. Conclusion
 Getting data is the first step of every data science project. Files are read with `open` and the `csv` or `json` modules, or Pandas; data available only on web pages is collected by scraping with requests and Beautiful Soup, done politely and legally. When an API exists, it is preferred over scraping.

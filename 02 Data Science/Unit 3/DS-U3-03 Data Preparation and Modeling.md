@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - "exam-notes"
 type: "topic"
 subject: "Data Science"
 unit: 3
@@ -47,20 +49,57 @@ Raw data is rarely ready for a model: values are missing, codes are inconsistent
 
 ```mermaid
 flowchart TD
-  R["Raw data from many tables"] --> C["Clean: missing values, duplicates, errors"]
-  C --> I["Integrate: join and aggregate per patient"]
-  I --> T["Transform: scale, encode, log"]
-  T --> F["Feature engineering and selection"]
-  F --> S["Split: training and test sets"]
-  S --> M["Ready for modeling"]
+  R["Raw data from<br/>many tables"]:::inp --> C["Clean: missing values,<br/>duplicates, errors"]:::pro
+  C --> I["Integrate: join and<br/>aggregate per patient"]:::pro
+  I --> T["Transform:<br/>scale, encode, log"]:::pro
+  T --> F["Feature engineering<br/>and selection"]:::pro
+  F --> S["Split: training<br/>and test sets"]:::pro
+  S --> M["Ready for modeling"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 Read top to bottom: each step makes the data closer to the one clean table that the model needs.
+
+**Handling missing values (task 1) as a decision:**
+
+```mermaid
+flowchart TD
+  MV["Column has<br/>missing values"]:::bad --> Q1{"Only a few<br/>rows affected?"}:::dec
+  Q1 -->|"yes"| DEL["Delete those rows"]:::out
+  Q1 -->|"no"| Q2{"Numeric<br/>column?"}:::dec
+  Q2 -->|"yes"| MEAN["Impute mean<br/>or median"]:::out
+  Q2 -->|"no"| MODE["Impute mode or add<br/>a missing flag"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Ask the two orange questions in order; each green box is one of the three remedies listed in task 1.
 
 ## 4. Why preparation takes the most time
 - **Data comes from many systems** with different keys and formats. *Example:* lab results use a lab ID that must be mapped to patient ID.
 - **Quality problems are found one by one.** *Example:* fixing one date format reveals another.
 - **Feature engineering is a creative, repeated process.** *Example:* the team tries several definitions of "frequent visitor" before one helps.
 - **Mistakes here spread to every later stage** ("garbage in, garbage out"). *Example:* duplicated readmitted patients would make the model look more accurate than it is.
+
+```mermaid
+flowchart TD
+  subgraph W ["Why it is slow"]
+  direction TB
+  w1["Many systems,<br/>different keys"] ~~~ w2["Problems found<br/>one by one"] ~~~ w3["Feature engineering<br/>is trial and error"] ~~~ w4["Errors spread:<br/>garbage in, garbage out"]
+  end
+  W --> L["Preparation is the<br/>longest stage"]:::bad
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The four red-flag reasons stack up into the longest stage of the project.
 
 ## 5. Stage 7: Modeling
 **Steps**
@@ -69,6 +108,26 @@ Read top to bottom: each step makes the data closer to the one clean table that 
 3. **Tune parameters.** *Example:* the maximum depth of the tree, or the **relative cost** of a missed readmission versus a false alarm. In the CHF case the team built several trees with different cost settings, because missing a high-risk patient (false negative) is worse than an unnecessary follow-up call.
 4. **Validate and compare** on data not used for training (validation set or cross-validation). *Example:* 5-fold cross-validation gives an average accuracy for each tree.
 5. **Iterate with data preparation.** Modeling often shows a feature is missing or wrongly built, so the team returns to stage 6.
+
+```mermaid
+flowchart TD
+  C["Choose candidate<br/>algorithms"]:::inp --> TR["Train on the<br/>training set"]:::pro
+  TR --> TU["Tune parameters:<br/>depth, cost"]:::pro
+  TU --> V["Validate:<br/>5-fold cross-validation"]:::pro
+  V --> D{"Good enough?"}:::dec
+  D -->|"no: feature missing"| P["Back to data<br/>preparation"]:::bad
+  P --> TR
+  D -->|"yes"| E["Best model goes<br/>to evaluation"]:::out
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+The red loop is the preparation-modeling iteration shown with a dotted arrow in the ten-stage cycle.
+
+![[k-fold-cross-validation.png|420]]
+*Figure: k-fold cross-validation: the data is cut into k parts; each iteration holds out a different part as the test fold and trains on the rest, and the k scores are averaged. Credit: Gufosowa, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:K-fold_cross_validation_EN.svg.*
 
 **Types of model**
 
@@ -81,6 +140,26 @@ Read top to bottom: each step makes the data closer to the one clean table that 
 | Output | Groups, rules, patterns | Predicted class / probability / number |
 | Example | Group CHF patients into 3 profiles | Predict readmission yes/no for a new patient |
 
+```mermaid
+flowchart TD
+  M["Types of model"]:::inp --> D
+  M --> P
+  subgraph D ["Descriptive"]
+  direction TB
+  d1["Clustering"] ~~~ d2["Association<br/>rules"] ~~~ d3["Summary<br/>statistics"]
+  end
+  subgraph P ["Predictive"]
+  direction TB
+  p1["Classification"] ~~~ p2["Regression"] ~~~ p3["Random<br/>forest"]
+  end
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
+```
+Two families: the left one describes patterns, the right one predicts a labelled outcome.
+
 **Common modeling techniques**
 
 | Technique | Type | Example use |
@@ -92,16 +171,27 @@ Read top to bottom: each step makes the data closer to the one clean table that 
 | k-means clustering | Descriptive | Patient segments |
 | Association rules | Descriptive | Medicines often prescribed together |
 
+![[decision-tree-titanic.png|420]]
+*Figure: a real decision tree (Titanic survival): each internal node is a yes/no test on one variable and each leaf gives the predicted class with its probability, which is exactly the kind of readable rule path the CHF team wanted. Credit: Stephen Milborrow, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png.*
+
 ## 6. Training set vs test set
 ```mermaid
-flowchart LR
-  DATA["Prepared data 100%"] --> TR["Training set 70%"]
-  DATA --> TE["Test set 30%"]
-  TR --> MOD["Fit model"]
-  MOD --> EV["Evaluate on test set"]
+flowchart TD
+  DATA["Prepared data 100%"]:::inp --> TR["Training set 70%"]:::pro
+  DATA --> TE["Test set 30%<br/>kept aside"]:::pro
+  TR --> MOD["Fit model"]:::pro
+  MOD --> EV["Evaluate on test set"]:::out
   TE --> EV
+  classDef inp fill:#fff176,stroke:#000,color:#000
+  classDef pro fill:#90caf9,stroke:#000,color:#000
+  classDef out fill:#a5d6a7,stroke:#000,color:#000
+  classDef bad fill:#ef9a9a,stroke:#000,color:#000
+  classDef dec fill:#ffcc80,stroke:#000,color:#000
 ```
 The test set is kept aside so that the evaluation measures performance on data the model has never seen; otherwise the score is too optimistic (**overfitting**).
+
+![[overfitting.png|420]]
+*Figure: overfitting: the green boundary bends around every training point and scores perfectly on training data, while the smoother black boundary will do better on new data such as the test set. Credit: Chabacano, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Overfitting.svg.*
 
 ## 7. Conclusion
 Data preparation converts raw, scattered, imperfect data into a single clean, well-featured table, and is usually the longest stage. Modeling chooses algorithms suited to the analytic approach, trains them on the training set, tunes them and compares them, and often loops back to preparation. In the CHF case, preparation built one row per patient with features like previous admissions, and modeling produced decision trees tuned for the higher cost of missing a high-risk patient.
