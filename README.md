@@ -8,7 +8,8 @@ Exam-answer-format study notes, written as Obsidian Markdown.
 - **Papers/:** full solutions to a Gurugram University paper (T-11680) and a college pre-university paper (21-11-2026).
 
 ## Data Science (`02 Data Science/`)
-- `_past papers/`: solution to Q9 of paper T-11718.
+- **Start here:** `DS - Home.md`. 17 notes over Units I-IV, in the OB layout: each is one complete 14-mark answer with an example for every point. The professor's PDFs were empty, so the notes are built from the syllabus and standard references (IBM's data science methodology, Leskovec et al., Han et al., Manning et al.).
+- `_past papers/`: solution to Q9 of paper T-11718, the only page available.
 
 ## Organizational Behaviour (`05 Organizational Behaviour/`)
 - **Start here:** `OB - Home.md`. 17 notes over Units 1-4; each is one complete 14-mark answer with an example for every main point. No separate revision sheets or 2-mark answers. Follows the teacher's unit notes and answers the 2025 GU paper (T-11683); the Home page maps each paper question to its note.

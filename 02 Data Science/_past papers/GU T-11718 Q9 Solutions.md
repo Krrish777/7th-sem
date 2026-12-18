@@ -13,6 +13,8 @@ tags:
 
 # GU T-11718 (Data Science) · Q9 Solutions
 
+Topic notes with the full 14-mark versions: [[DS-U4-03 Clustering Techniques and Applications]] · [[DS-U4-04 Text Analytics]] · [[DS - Home]]
+
 > [!info] How to use this file
 > - **Source of the questions:** the photographed last page of the GU Data Science paper (code T-11718, scan `scans/GU T-11718 page 6.jpeg`); question wording is copied exactly. Only Q9 is visible on that page.
 > - **Length:** each 7-mark part fills **3.5-4 pages** (about 850-1,000 handwritten words plus the diagrams and tables).
